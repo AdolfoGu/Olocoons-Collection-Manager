@@ -1,2 +1,27 @@
-# Olocoons-Collection-Manager
-Administrador de colecciones Olocoons para Android. Catálogo histórico, variantes, inventario personal y progreso de colección sin conexión.
+# Olocoons Collection Manager
+
+APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
+
+## v0.1.0 RC2 — base técnica en validación
+
+RC2 corrige la opción --platform 26 de cargo-ndk 4.1.2 e integra el icono proporcionado por el propietario (WebP 144 × 144 derivado del original, con transparencia y versión adaptativa).
+
+Nueve generaciones preliminares, tarjetas navegables y temas claro/oscuro. Portadas y catálogo individual pendientes; no se inventan registros ni progreso. No incluye aún adquisiciones ni partidas SAV. Android 8+; arm64-v8a y x86_64.
+
+## Compilar en Windows
+
+Desde el repositorio clonado, con Docker Desktop abierto en modo Linux:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\compilar-android.ps1
+```
+
+La imagen se prepara automáticamente con SDK 35, NDK 28.2, JDK 17, Gradle 8.11.1 y Cargo NDK 4.1.2. La primera vez necesita internet y aceptación de las licencias. El script ejecuta pruebas Rust, compilación Android, lint, verificación de firma, alineación y ABIs. Solo copia una nueva APK si todas terminan correctamente. Un resultado anterior podría permanecer si falla.
+
+Salida: dist/android/Olocoons.apk y SHA-256. La firma debug se guarda en %LOCALAPPDATA%\Olocoons-Collection-Manager\android-firma; conservar en privado para actualizar instalaciones.
+
+Esta base todavía requiere compilación y prueba física. No es una publicación de Play Store. El target SDK 34 es provisional para la prueba inicial; compile SDK 35. Cargo.lock pendiente de fijar tras la primera resolución local.
+
+## Siguiente etapa
+
+Auditar generaciones y figuras, recuperar imágenes autorizadas, completar adquisiciones y respaldo SAV.
