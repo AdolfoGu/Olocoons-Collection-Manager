@@ -1,5 +1,19 @@
 # Imágenes del catálogo
 
+## Recuperación manual por colección (flujo preferido)
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preparar-colecciones.ps1
+```
+
+Crea nueve carpetas bajo media-local/files, con subcarpetas por tipo, y un CSV de referencia por colección bajo media-local/listas. Para preparar una sola, añade `-Coleccion olorocos-2002`. No requiere Docker ni red. Las listas se regeneran desde el catálogo y no deben usarse para guardar aprobaciones. No borra archivos de imágenes ni modifica aprobadas.csv.
+
+Guarda una portada como media-local/files/olorocos-2002/portada.jpg y una imagen de personaje, por ejemplo, como media-local/files/olorocos-2002/personaje/asustadox.png. Se admiten PNG/JPEG/WebP y la extensión real se conserva. Las imágenes adicionales o sin identificar se guardan en extras. No es necesario tener todas las imágenes para avanzar. Para el empaquetado, file en aprobadas.csv puede ser una ruta relativa con barras /, por ejemplo olorocos-2002/personaje/asustadox.png, siempre dentro de la generación correcta; los nombres planos previos siguen siendo compatibles.
+
+La portada y cada imagen se aprueban mediante su ID, fuente, crédito y derechos revisados. Las imágenes en carpetas no se empaquetan automáticamente. El listado actual no certifica que cada personaje tenga figura ni que no falten variantes.
+
+## Recuperación opcional desde la Wiki
+
 La Wiki de referencia es https://olocoons.fandom.com/es/wiki/Olocoons_Wiki. La API pública se consulta desde el entorno local habitual, sin eludir bloqueos ni autenticación. Si responde 403, detener y usar el navegador normalmente. El inventario no descarga. El script separado descargar-imagenes.ps1 guarda candidatos en local y sugiere coincidencias exactas de nombre, sin aprobarlas.
 
 Desde la raíz del repositorio, con la imagen Docker existente:

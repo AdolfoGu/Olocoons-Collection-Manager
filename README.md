@@ -4,7 +4,7 @@ APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, int
 
 ## v0.2.0 RC2 — soporte de imágenes locales (en validación)
 
-La RC1 fue validada 15/15. RC2 incorpora un inventario de medios de Fandom, descarga local por lotes, galería de revisión y empaquetado de archivos locales revisados. No incluye todavía fotografías reales. [Procedimiento](docs/catalog-media.md).
+La RC1 fue validada 15/15. RC2 incorpora un inventario de medios de Fandom, descarga local por lotes, galería de revisión, organización manual por colección y empaquetado de archivos locales revisados. No incluye todavía fotografías reales. [Procedimiento](docs/catalog-media.md).
 
 ## v0.2.0 RC1 — Catalog Recovery validada
 

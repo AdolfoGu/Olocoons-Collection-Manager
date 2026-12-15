@@ -113,9 +113,16 @@ def pack(root, catalog, output):
                 if row["rights"] not in {"propia","permiso","licencia-verificada","uso-personal-autorizado"}:
                     raise ValueError("Derechos no revisados: "+key)
                 filename=row["file"]
-                if pathlib.Path(filename).name!=filename or filename in {".",".."} or "\\" in filename:
-                    raise ValueError("Nombre de archivo no permitido")
-                path=files/filename
+                import re
+                parts=filename.split("/")
+                if not all(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_. -]*",part) and part not in {".",".."} for part in parts):
+                    raise ValueError("Ruta de archivo no permitida: "+filename)
+                generation=key.split("/")[1] if key.startswith("cover/") else key.split("/")[0]
+                if len(parts)>1 and parts[0]!=generation:
+                    raise ValueError("La imagen no pertenece a la carpeta de su generacion: "+key)
+                path=files.joinpath(*parts)
+                if any(files.joinpath(*parts[:i]).is_symlink() for i in range(1,len(parts)+1)):
+                    raise ValueError("No se permiten enlaces simbolicos: "+filename)
                 if not path.is_file() or path.is_symlink() or path.stat().st_size>MAX_BYTES:
                     raise ValueError("Archivo invalido o demasiado grande: "+filename)
                 image=path.read_bytes()
