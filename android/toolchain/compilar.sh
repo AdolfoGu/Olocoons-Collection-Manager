@@ -2,7 +2,7 @@
 set -euo pipefail
 cd /work
 cargo test
-cargo ndk -t arm64-v8a -t x86_64 -p 26 -o android/app/src/main/jniLibs build --release
+cargo ndk -t arm64-v8a -t x86_64 --platform 26 -o android/app/src/main/jniLibs build --release
 gradle -p android --no-daemon assembleDebug lintDebug
 apk=android/app/build/outputs/apk/debug/app-debug.apk
 apksigner verify --verbose "$apk"
