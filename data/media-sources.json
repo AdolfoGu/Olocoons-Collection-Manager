@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "wiki": "https://olocoons.fandom.com/es/wiki/Olocoons_Wiki",
+  "sources": [
+    {
+      "generation": "h2o-2005",
+      "kind": "portada",
+      "publisher": "Grupo Bimbo",
+      "url": "https://grupobimbo.com/index.php/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o",
+      "note": "Comunicado con imagen promocional; revisar derechos",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "o3-2006",
+      "kind": "referencia",
+      "publisher": "Grupo Bimbo",
+      "url": "https://grupobimbo.com/es/prensa/noticias/nuestras-marcas/bimbo-presenta-la-nueva-temporada-de-la-exitosa-promocion-olocoons",
+      "note": "Comunicado oficial",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "o2-2004",
+      "kind": "foto",
+      "publisher": "Mercado Libre",
+      "url": "https://www.mercadolibre.com.mx/coleccion-olocoons-o2-bimbo-con-dos-olorocas-2004/up/MLMU3150934042",
+      "note": "Colección anunciada 20/20, dos olorocas",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "o2-2023",
+      "kind": "foto",
+      "publisher": "Mercado Libre",
+      "url": "https://www.mercadolibre.com.mx/olocoons-o2-2023-bimbo-2-colecciones-completas-selladas-/up/MLMU3019561610",
+      "note": "Empaques y 16 piezas por colección",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "o2-2023",
+      "kind": "foto",
+      "publisher": "SDPnoticias",
+      "url": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "note": "Fotos de usuarios, seis figuras y diez llaveros",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "o2-2023",
+      "kind": "checklist",
+      "publisher": "URI Collector",
+      "url": "https://uricollector.blogspot.com/2025/07/checklist-olocoons-02-bimbo-2023-el.html",
+      "note": "Fase 1; checklist enlazada",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "nito-2025",
+      "kind": "checklist",
+      "publisher": "URI Collector",
+      "url": "https://uricollector.blogspot.com/2025/07/checklist-olocoons-o2-2025-la-promocion.html",
+      "note": "Fase 2 normal",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "nito-2025",
+      "kind": "checklist",
+      "publisher": "URI Collector",
+      "url": "https://uricollector.blogspot.com/2025/07/checklist-olocoons-o2-bimbo-2025-la.html",
+      "note": "Fase 3 normal",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "nito-2025",
+      "kind": "checklist",
+      "publisher": "URI Collector",
+      "url": "https://uricollector.blogspot.com/2026/03/checklist-olocoons-o2-fase-3-edicion.html",
+      "note": "Fase 3 especial",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "nito-2025",
+      "kind": "foto",
+      "publisher": "Mercado Libre",
+      "url": "https://www.mercadolibre.com.mx/coleccion-olocoons-02--edicion-especial-2025-bimbo-nito-18-p/up/MLMU3391764875",
+      "note": "Lote translúcido de 18; verificar fases",
+      "rights": "pending",
+      "image_verified": false
+    },
+    {
+      "generation": "bosque-2010",
+      "kind": "referencia",
+      "publisher": "Grupo Arco",
+      "url": "https://www.grupoarco.com.mx/portfolio-items/olocoons-secretos-del-bosque-2/",
+      "note": "Galería de botargas, no de figuras coleccionables",
+      "rights": "pending",
+      "image_verified": false
+    }
+  ]
+}
