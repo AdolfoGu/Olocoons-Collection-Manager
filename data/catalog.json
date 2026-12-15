@@ -1,0 +1,1294 @@
+{
+  "schema": 1,
+  "generations": {
+    "olorocos-2002": {
+      "note": "Promoción antecesora de 2002; no equivale a una temporada de la serie.",
+      "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o"
+    },
+    "o2-2004": {
+      "note": "Primera promoción Olocoons. Listado de personajes y dos figuras con referencia individual.",
+      "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o"
+    },
+    "h2o-2005": {
+      "note": "Bimbo anuncia 20 personajes nuevos. Identidad de figuras y variantes por cotejar.",
+      "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o"
+    },
+    "o3-2006": {
+      "note": "Se reportan saltarines, Olopoks y Giracoons; falta el inventario por presentación.",
+      "source": "https://olocoons.fandom.com/es/wiki/Olocoons_O3"
+    },
+    "tierra-2007": {
+      "note": "Lista parcial de personajes; la wiki menciona 23 figuras.",
+      "source": "https://olocoons.fandom.com/es/wiki/Olocoons_Misi%C3%B3n_Tierra_%2707"
+    },
+    "trilogia-2008": {
+      "note": "Se reportan 21 megacocos y 30 Giracoons; sólo dos identificaciones incorporadas.",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon"
+    },
+    "bosque-2010": {
+      "note": "Bimbo confirma tres fases; cinco figuras identificadas por fuente comercial.",
+      "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-presenta-olocoons-secretos-del-bosque"
+    },
+    "o2-2023": {
+      "note": "Se reportan seis figuras y diez llaveros. Variantes adicionales por revisar.",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/"
+    },
+    "nito-2025": {
+      "note": "Fuentes difieren en fases y cantidades. 15 nombres distintos, sin acreditar variantes.",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/"
+    }
+  },
+  "records": [
+    {
+      "id": "olorocos-2002/personaje/asustadox",
+      "generation": "olorocos-2002",
+      "name": "Asustadox",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/ossy",
+      "generation": "olorocos-2002",
+      "name": "Ossy",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/skli",
+      "generation": "olorocos-2002",
+      "name": "Skli",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/orquidea-oinsu",
+      "generation": "olorocos-2002",
+      "name": "Orquídea Oinsu",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/elvadon",
+      "generation": "olorocos-2002",
+      "name": "Elvadon",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/maforat",
+      "generation": "olorocos-2002",
+      "name": "Maforat",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/groatam",
+      "generation": "olorocos-2002",
+      "name": "Groatam",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/blorp",
+      "generation": "olorocos-2002",
+      "name": "Blorp",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/nauti",
+      "generation": "olorocos-2002",
+      "name": "Nauti",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/milma",
+      "generation": "olorocos-2002",
+      "name": "Milma",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/mossac",
+      "generation": "olorocos-2002",
+      "name": "Mossac",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/octipod",
+      "generation": "olorocos-2002",
+      "name": "Octipod",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/acibio",
+      "generation": "olorocos-2002",
+      "name": "Acibio",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/jabaleon",
+      "generation": "olorocos-2002",
+      "name": "Jabaleón",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/pleiton",
+      "generation": "olorocos-2002",
+      "name": "Pleitón",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/stang",
+      "generation": "olorocos-2002",
+      "name": "Stang",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/sucam",
+      "generation": "olorocos-2002",
+      "name": "Sucam",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/wextrex",
+      "generation": "olorocos-2002",
+      "name": "Wextrex",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/mentut",
+      "generation": "olorocos-2002",
+      "name": "Mentut",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "olorocos-2002/personaje/chorky",
+      "generation": "olorocos-2002",
+      "name": "Chorky",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/gruba",
+      "generation": "o2-2004",
+      "name": "Gruba",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/candorfli",
+      "generation": "o2-2004",
+      "name": "Candorfli",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/caramor",
+      "generation": "o2-2004",
+      "name": "Caramor",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/mondoclor",
+      "generation": "o2-2004",
+      "name": "Mondoclor",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/jabalor",
+      "generation": "o2-2004",
+      "name": "Jabalor",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/batski",
+      "generation": "o2-2004",
+      "name": "Batski",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/tamacoon",
+      "generation": "o2-2004",
+      "name": "Tamacoon",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/squalion",
+      "generation": "o2-2004",
+      "name": "Squalion",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/langalu",
+      "generation": "o2-2004",
+      "name": "Langalu",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/vegitelia",
+      "generation": "o2-2004",
+      "name": "Vegitelia",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/manguiblur",
+      "generation": "o2-2004",
+      "name": "Manguiblur",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/pifiux",
+      "generation": "o2-2004",
+      "name": "Pifiux",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/nulbee",
+      "generation": "o2-2004",
+      "name": "Nulbee",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/lagetar",
+      "generation": "o2-2004",
+      "name": "Lagetar",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/siley",
+      "generation": "o2-2004",
+      "name": "Siley",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/migo",
+      "generation": "o2-2004",
+      "name": "Migo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/boltalo",
+      "generation": "o2-2004",
+      "name": "Boltalo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/torgazu",
+      "generation": "o2-2004",
+      "name": "Torgazu",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/bashau",
+      "generation": "o2-2004",
+      "name": "Bashau",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o2-2004/personaje/mirkiux",
+      "generation": "o2-2004",
+      "name": "Mirkiux",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/rabak",
+      "generation": "h2o-2005",
+      "name": "Rabak",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/smolly",
+      "generation": "h2o-2005",
+      "name": "Smolly",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/leo",
+      "generation": "h2o-2005",
+      "name": "Leo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/drako",
+      "generation": "h2o-2005",
+      "name": "Drako",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/gloson",
+      "generation": "h2o-2005",
+      "name": "Gloson",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/malory",
+      "generation": "h2o-2005",
+      "name": "Malory",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/marly",
+      "generation": "h2o-2005",
+      "name": "Marly",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/rassnic",
+      "generation": "h2o-2005",
+      "name": "Rassnic",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/shez",
+      "generation": "h2o-2005",
+      "name": "Shez",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/ostrico",
+      "generation": "h2o-2005",
+      "name": "Ostrico",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/palantir",
+      "generation": "h2o-2005",
+      "name": "Palantir",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/stone",
+      "generation": "h2o-2005",
+      "name": "Stone",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/bruck",
+      "generation": "h2o-2005",
+      "name": "Bruck",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/longar",
+      "generation": "h2o-2005",
+      "name": "Longar",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/zax",
+      "generation": "h2o-2005",
+      "name": "Zax",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/randy",
+      "generation": "h2o-2005",
+      "name": "Randy",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/jagger",
+      "generation": "h2o-2005",
+      "name": "Jagger",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/warpig",
+      "generation": "h2o-2005",
+      "name": "Warpig",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/greco",
+      "generation": "h2o-2005",
+      "name": "Greco",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "h2o-2005/personaje/gordka",
+      "generation": "h2o-2005",
+      "name": "Gordka",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/dodi",
+      "generation": "o3-2006",
+      "name": "Dodi",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/quetzi",
+      "generation": "o3-2006",
+      "name": "Quetzi",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/aerius",
+      "generation": "o3-2006",
+      "name": "Aerius",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/guzzi",
+      "generation": "o3-2006",
+      "name": "Guzzi",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/plumetin",
+      "generation": "o3-2006",
+      "name": "Plumetin",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/azalea",
+      "generation": "o3-2006",
+      "name": "Azalea",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/luz",
+      "generation": "o3-2006",
+      "name": "Luz",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/cairel",
+      "generation": "o3-2006",
+      "name": "Cairel",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/velosico",
+      "generation": "o3-2006",
+      "name": "Velosico",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/rapidico",
+      "generation": "o3-2006",
+      "name": "Rapidico",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/iris",
+      "generation": "o3-2006",
+      "name": "Iris",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/silverio",
+      "generation": "o3-2006",
+      "name": "Silverio",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/b345",
+      "generation": "o3-2006",
+      "name": "B345",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/oracoonola",
+      "generation": "o3-2006",
+      "name": "Oracoonola",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/tenebrus",
+      "generation": "o3-2006",
+      "name": "Tenebrus",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/alacra",
+      "generation": "o3-2006",
+      "name": "Alacra",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/mefisto",
+      "generation": "o3-2006",
+      "name": "Mefisto",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/penumbro",
+      "generation": "o3-2006",
+      "name": "Penumbro",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/malix",
+      "generation": "o3-2006",
+      "name": "Malix",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "o3-2006/personaje/sipi-y-nopo",
+      "generation": "o3-2006",
+      "name": "Sipi y Nopo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/florencio",
+      "generation": "tierra-2007",
+      "name": "Florencio",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/tinjacoon",
+      "generation": "tierra-2007",
+      "name": "Tinjacoon",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/begonia",
+      "generation": "tierra-2007",
+      "name": "Begonia",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/supremo",
+      "generation": "tierra-2007",
+      "name": "Supremo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/zotron",
+      "generation": "tierra-2007",
+      "name": "Zotron",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/lola",
+      "generation": "tierra-2007",
+      "name": "Lola",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/pedro",
+      "generation": "tierra-2007",
+      "name": "Pedro",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/tenoch",
+      "generation": "tierra-2007",
+      "name": "Tenoch",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "tierra-2007/personaje/electron",
+      "generation": "tierra-2007",
+      "name": "Electron",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/morfea",
+      "generation": "bosque-2010",
+      "name": "Morfea",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/desgra",
+      "generation": "bosque-2010",
+      "name": "Desgra",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/ciado",
+      "generation": "bosque-2010",
+      "name": "Ciado",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/nectario",
+      "generation": "bosque-2010",
+      "name": "Nectario",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/nectaria",
+      "generation": "bosque-2010",
+      "name": "Nectaria",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física."
+    },
+    {
+      "id": "bosque-2010/personaje/rocio",
+      "generation": "bosque-2010",
+      "name": "Rocío",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría."
+    },
+    {
+      "id": "bosque-2010/personaje/cicuto",
+      "generation": "bosque-2010",
+      "name": "Cicuto",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría."
+    },
+    {
+      "id": "bosque-2010/personaje/c44",
+      "generation": "bosque-2010",
+      "name": "C44",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría."
+    },
+    {
+      "id": "bosque-2010/personaje/c45",
+      "generation": "bosque-2010",
+      "name": "C45",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría."
+    },
+    {
+      "id": "bosque-2010/personaje/arbol-sabio",
+      "generation": "bosque-2010",
+      "name": "Árbol sabio",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría."
+    },
+    {
+      "id": "o2-2004/figura/gruba",
+      "generation": "o2-2004",
+      "name": "Gruba",
+      "kind": "figura",
+      "source": "https://olocoons.fandom.com/es/wiki/Gruba",
+      "status": "documentada",
+      "note": "Ficha comunitaria menciona la figura física."
+    },
+    {
+      "id": "o2-2004/figura/candorfli",
+      "generation": "o2-2004",
+      "name": "Candorfli",
+      "kind": "figura",
+      "source": "https://olocoons.fandom.com/es/wiki/Candorfli",
+      "status": "documentada",
+      "note": "Ficha comunitaria describe la figura física."
+    },
+    {
+      "id": "trilogia-2008/megacoco/candorfli",
+      "generation": "trilogia-2008",
+      "name": "Candorfli",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "documentada",
+      "note": "Lista comunitaria de megacocos; cobertura parcial."
+    },
+    {
+      "id": "trilogia-2008/megacoco/gruba",
+      "generation": "trilogia-2008",
+      "name": "Gruba",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "documentada",
+      "note": "Lista comunitaria de megacocos; cobertura parcial."
+    },
+    {
+      "id": "bosque-2010/figura/azalea",
+      "generation": "bosque-2010",
+      "name": "Azalea",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "documentada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta."
+    },
+    {
+      "id": "bosque-2010/figura/tinjacoon",
+      "generation": "bosque-2010",
+      "name": "Tinjacoon",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "documentada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta."
+    },
+    {
+      "id": "bosque-2010/figura/pedro",
+      "generation": "bosque-2010",
+      "name": "Pedro",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "documentada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta."
+    },
+    {
+      "id": "bosque-2010/figura/lola",
+      "generation": "bosque-2010",
+      "name": "Lola",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "documentada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta."
+    },
+    {
+      "id": "bosque-2010/figura/tenoch",
+      "generation": "bosque-2010",
+      "name": "Tenoch",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "documentada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta."
+    },
+    {
+      "id": "o2-2023/figura/gruba",
+      "generation": "o2-2023",
+      "name": "Gruba",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/figura/candorfli",
+      "generation": "o2-2023",
+      "name": "Candorfli",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/figura/nulbee",
+      "generation": "o2-2023",
+      "name": "Nulbee",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/figura/lagetar",
+      "generation": "o2-2023",
+      "name": "Lagetar",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/figura/bashau",
+      "generation": "o2-2023",
+      "name": "Bashau",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/figura/jabalor",
+      "generation": "o2-2023",
+      "name": "Jabalor",
+      "kind": "figura",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/",
+      "status": "documentada",
+      "note": "Artículo posterior al lanzamiento; grafías Nullbee y Bashauu en esa fuente."
+    },
+    {
+      "id": "o2-2023/llavero/candorfli",
+      "generation": "o2-2023",
+      "name": "Candorfli",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/gruba",
+      "generation": "o2-2023",
+      "name": "Gruba",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/lagetar",
+      "generation": "o2-2023",
+      "name": "Lagetar",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/boltalo",
+      "generation": "o2-2023",
+      "name": "Boltalo",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/torgazu",
+      "generation": "o2-2023",
+      "name": "Torgazu",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/batski",
+      "generation": "o2-2023",
+      "name": "Batski",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/caramor",
+      "generation": "o2-2023",
+      "name": "Caramor",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/mondoclor",
+      "generation": "o2-2023",
+      "name": "Mondoclor",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/vegitelias",
+      "generation": "o2-2023",
+      "name": "Vegitelias",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "o2-2023/llavero/tamacoon",
+      "generation": "o2-2023",
+      "name": "Tamacoon",
+      "kind": "llavero",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "documentada",
+      "note": "Listado secundario; nombres individuales pendientes de contraste físico."
+    },
+    {
+      "id": "nito-2025/candidato/batski",
+      "generation": "nito-2025",
+      "name": "Batski",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/mondoclor",
+      "generation": "nito-2025",
+      "name": "Mondoclor",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/caramor",
+      "generation": "nito-2025",
+      "name": "Caramor",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/torgazu",
+      "generation": "nito-2025",
+      "name": "Torgazu",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/vegitelias",
+      "generation": "nito-2025",
+      "name": "Vegitelias",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/manguiblur",
+      "generation": "nito-2025",
+      "name": "Manguiblur",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/jabalor",
+      "generation": "nito-2025",
+      "name": "Jabalor",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/bashau",
+      "generation": "nito-2025",
+      "name": "Bashau",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/nulbee",
+      "generation": "nito-2025",
+      "name": "Nulbee",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/squalion",
+      "generation": "nito-2025",
+      "name": "Squalion",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/mirliux",
+      "generation": "nito-2025",
+      "name": "Mirliux",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/siley",
+      "generation": "nito-2025",
+      "name": "Siley",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/langalu",
+      "generation": "nito-2025",
+      "name": "Langalu",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/pifiux",
+      "generation": "nito-2025",
+      "name": "Pifiux",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "nito-2025/candidato/migo",
+      "generation": "nito-2025",
+      "name": "Migo",
+      "kind": "candidato",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
+      "status": "referencia",
+      "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    }
+  ]
+}

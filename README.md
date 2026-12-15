@@ -2,11 +2,15 @@
 
 APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
-## v0.1.0 RC2 — base técnica en validación
+## v0.2.0 RC1 — Catalog Recovery en validación
+
+25 piezas documentadas y 114 referencias pendientes, con buscador por generación, filtro y fuente individual. No es un inventario completo. [Auditoría y fuentes](docs/catalog-audit.md).
+
+## v0.1.0 RC2 — base técnica validada (12/12 pruebas locales)
 
 RC2 corrige la opción --platform 26 de cargo-ndk 4.1.2 e integra el icono proporcionado por el propietario (WebP 144 × 144 derivado del original, con transparencia y versión adaptativa).
 
-Nueve generaciones preliminares, tarjetas navegables y temas claro/oscuro. Portadas y catálogo individual pendientes; no se inventan registros ni progreso. No incluye aún adquisiciones ni partidas SAV. Android 8+; arm64-v8a y x86_64.
+Nueve generaciones preliminares, tarjetas navegables y temas claro/oscuro. Portadas y catálogo individual completo pendientes; no se inventan registros ni progreso. No incluye aún adquisiciones ni partidas SAV. Android 8+; arm64-v8a y x86_64.
 
 ## Compilar en Windows
 

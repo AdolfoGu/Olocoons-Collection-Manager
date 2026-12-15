@@ -24,12 +24,44 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
             ON CONFLICT(id) DO UPDATE SET year=excluded.year, name=excluded.name",
             rusqlite::params![id, year, name])?;
     }
+    tx.execute_batch("CREATE TABLE IF NOT EXISTS catalog_records (
+        id TEXT PRIMARY KEY, generation TEXT NOT NULL REFERENCES generations(id),
+        name TEXT NOT NULL, kind TEXT NOT NULL, source TEXT NOT NULL,
+        status TEXT NOT NULL, note TEXT NOT NULL
+    );")?;
+    let seed: Value = serde_json::from_str(include_str!("../data/catalog.json"))
+        .expect("catalog.json must be valid");
+    for item in seed["records"].as_array().expect("records must be an array") {
+        let field = |key: &str| item[key].as_str().expect("catalog field must be text");
+        tx.execute("INSERT INTO catalog_records (id,generation,name,kind,source,status,note)
+            VALUES (?1,?2,?3,?4,?5,?6,?7)
+            ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,name=excluded.name,
+            kind=excluded.kind,source=excluded.source,status=excluded.status,note=excluded.note",
+            rusqlite::params![field("id"),field("generation"),field("name"),field("kind"),
+                field("source"),field("status"),field("note")])?;
+    }
     tx.commit()?;
     let mut stmt = conn.prepare("SELECT id,year,name FROM generations ORDER BY year,id")?;
-    let rows = stmt.query_map([], |row| {
+    let mut rows = stmt.query_map([], |row| {
         Ok(json!({"id":row.get::<_,String>(0)?,"year":row.get::<_,i64>(1)?,
-            "name":row.get::<_,String>(2)?,"cover":null,"catalog_status":"pending"}))
+            "name":row.get::<_,String>(2)?,"cover":null,"catalog_status":"partial"}))
     })?.collect::<rusqlite::Result<Vec<_>>>()?;
+    drop(stmt);
+    for g in &mut rows {
+        let id = g["id"].as_str().expect("generation id").to_owned();
+        let mut items = conn.prepare("SELECT id,name,kind,source,status,note FROM catalog_records
+            WHERE generation=?1 ORDER BY kind,name,id")?;
+        let entries = items.query_map([&id], |row| Ok(json!({
+            "id":row.get::<_,String>(0)?,"name":row.get::<_,String>(1)?,
+            "kind":row.get::<_,String>(2)?,"source":row.get::<_,String>(3)?,
+            "status":row.get::<_,String>(4)?,"note":row.get::<_,String>(5)?,
+            "image":null,"aroma":null
+        })))?.collect::<rusqlite::Result<Vec<_>>>()?;
+        g["piece_count"] = json!(entries.iter().filter(|e| e["status"]=="documentada").count());
+        g["reference_count"] = json!(entries.iter().filter(|e| e["status"]=="referencia").count());
+        g["research"] = seed["generations"][&id].clone();
+        g["entries"] = json!(entries);
+    }
     Ok(json!({"generations":rows}))
 }
 
@@ -66,6 +98,22 @@ mod tests {
         assert_eq!(rows.len(), 9);
         let ids: std::collections::HashSet<_> = rows.iter().map(|r| r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), 9);
-        assert!(rows.iter().all(|r| r["catalog_status"] == "pending"));
+        assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
+        assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),114);
+        let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
+            .map(|r|r["id"].as_str().unwrap()).collect();
+        assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
+    }
+    #[test]
+    fn upgrades_existing_generation_database() {
+        let mut db = Connection::open_in_memory().unwrap();
+        db.execute_batch("CREATE TABLE generations (id TEXT PRIMARY KEY, year INTEGER NOT NULL, name TEXT NOT NULL);
+            INSERT INTO generations VALUES ('o2-2023',2023,'Old name');").unwrap();
+        let data = catalog(&mut db).unwrap();
+        let g = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="o2-2023").unwrap();
+        assert_eq!(g["piece_count"],16);
+        assert_eq!(g["reference_count"],0);
+        assert_eq!(g["entries"].as_array().unwrap().iter().filter(|r|r["kind"]=="llavero").count(),10);
     }
 }
