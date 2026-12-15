@@ -23,7 +23,9 @@ try {
     $tar = Join-Path $temp 'source.tar'
     & git archive --format=tar -o $tar HEAD
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo archivar HEAD.' }
-    & docker run --rm --platform linux/amd64 --mount "type=bind,source=$tar,target=/input/source.tar,readonly" --mount "type=bind,source=$out,target=/output" --mount "type=bind,source=$sign,target=/root/.android" --mount 'type=volume,source=olocoons-android-gradle,target=/root/.gradle' --mount 'type=volume,source=olocoons-android-cargo,target=/usr/local/cargo/registry' $image bash -ec 'tar -xf /input/source.tar -C /work; bash /work/android/toolchain/compilar.sh'
+    New-Item -ItemType Directory -Force -Path media-local,media-local/files | Out-Null
+    $media = (Resolve-Path media-local).Path
+    & docker run --rm --platform linux/amd64 --mount "type=bind,source=$media,target=/media,readonly" --mount "type=bind,source=$tar,target=/input/source.tar,readonly" --mount "type=bind,source=$out,target=/output" --mount "type=bind,source=$sign,target=/root/.android" --mount 'type=volume,source=olocoons-android-gradle,target=/root/.gradle' --mount 'type=volume,source=olocoons-android-cargo,target=/usr/local/cargo/registry' $image bash -ec 'tar -xf /input/source.tar -C /work; bash /work/android/toolchain/compilar.sh'
     if ($LASTEXITCODE -ne 0) { throw 'Compilacion o comprobaciones fallidas. No se publica un APK nuevo.' }
     foreach ($name in @('Olocoons.apk','Olocoons.apk.sha256')) {
         if (-not (Test-Path (Join-Path $out $name) -PathType Leaf)) { throw "Falta $name" }

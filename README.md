@@ -2,7 +2,11 @@
 
 APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
-## v0.2.0 RC1 — Catalog Recovery en validación
+## v0.2.0 RC2 — soporte de imágenes locales (en validación)
+
+La RC1 fue validada 15/15. RC2 incorpora un inventario de medios de Fandom y empaquetado de archivos locales revisados. No incluye todavía fotografías reales. [Procedimiento](docs/catalog-media.md).
+
+## v0.2.0 RC1 — Catalog Recovery validada
 
 25 piezas documentadas y 114 referencias pendientes, con buscador por generación, filtro y fuente individual. No es un inventario completo. [Auditoría y fuentes](docs/catalog-audit.md).
 

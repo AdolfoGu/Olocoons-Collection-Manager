@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /work
+python3 scripts/catalog_media.py pack --root /media --catalog data/catalog.json --output android/app/src/main/assets
 cargo test
 cargo ndk -t arm64-v8a -t x86_64 --platform 26 -o android/app/src/main/jniLibs build --release
 gradle -p android --no-daemon assembleDebug lintDebug

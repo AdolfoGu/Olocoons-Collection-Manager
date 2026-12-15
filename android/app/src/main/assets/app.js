@@ -1,6 +1,20 @@
 "use strict";
 const $ = id => document.getElementById(id);
 let selected = null;
+const media = window.catalogMedia || Object.create(null);
+function visual(key, label, cssClass) {
+  const info = media[key];
+  const box = node("div",undefined,cssClass);
+  const fallback = node("span",label,"image-placeholder");
+  box.append(fallback);
+  if (info && /^catalog-media\/[a-f0-9]{64}\.(png|jpg|webp)$/.test(info.path)) {
+    const img = node("img"); img.alt = label; img.loading="lazy";
+    img.addEventListener("load",()=>{fallback.hidden=true;});
+    img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false;});
+    img.src=info.path; box.append(img);
+  }
+  return box;
+}
 const kinds = {figura:"Figura",llavero:"Llavero",megacoco:"Megacoco",personaje:"Personaje",candidato:"Candidato"};
 const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function node(tag, text, cls) {
@@ -36,10 +50,16 @@ function openGeneration(g) {
     results.replaceChildren();
     for (const e of entries) {
       const item = node("article",undefined,"catalog-item");
+      const picture=visual(e.id,"Sin imagen","record-image");
+      const art=media[e.id];
       const info = node("div",undefined,"catalog-info");
       info.append(node("strong",e.name),node("span",kinds[e.kind]+" · "+(e.status==="documentada"?"Documentada":"Por confirmar"),"muted"));
       const details = node("details"); details.append(node("summary","Fuente y notas"),node("p",e.note,"muted"),node("p",e.source,"source"));
-      item.append(info,details); results.append(item);
+      if (art) {
+        info.append(node("span",art.kind==="foto"?"Fotografía de referencia":"Ilustración de referencia","muted"));
+        details.append(node("p",art.credit+" · "+art.rights,"muted"),node("p",art.source,"source"));
+      }
+      item.append(picture,info,details); results.append(item);
     }
     if (!entries.length) results.append(node("p","No hay registros para este filtro.","muted"));
   }
@@ -68,10 +88,10 @@ try {
   if (data.error) throw Error(data.error);
   for (const g of data.generations) {
     const card = node("button",undefined,"generation");
-    const cover = node("div",undefined,"cover");
-    cover.append(node("strong",String(g.year)),node("small","Portada pendiente"));
+    const cover = visual("cover/"+g.id,String(g.year)+" · Portada pendiente","cover");
     const body = node("div",undefined,"body");
     body.append(node("strong",g.name),node("span",g.piece_count+" piezas · "+g.reference_count+" referencias"),node("span","Ver catálogo ›"));
+    if(media["cover/"+g.id]) body.append(node("span","Portada: "+media["cover/"+g.id].credit));
     card.append(cover,body);
     card.addEventListener("click",()=>openGeneration(g));
     $("grid").append(card);
