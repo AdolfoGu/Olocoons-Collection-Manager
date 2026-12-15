@@ -128,15 +128,119 @@ def pack(root, catalog, output):
     print("Imagenes aprobadas incorporadas:",len(assets))
     return assets
 
+
+def safe_media_url(url):
+    parsed = urllib.parse.urlsplit(url)
+    host = parsed.hostname or ""
+    if (parsed.scheme != "https" or parsed.username or parsed.password or parsed.port not in (None,443)
+        or not (host == "olocoons.fandom.com" or host.endswith(".wikia.nocookie.net") or host.endswith(".fandom.com"))):
+        raise ValueError("URL fuera de los servidores de Fandom: "+url)
+    return url
+
+class MediaRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, safe_media_url(newurl))
+
+def save_csv(path, rows, fields):
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(path)
+
+def download(root, catalog, limit):
+    import html
+    import re
+    import unicodedata
+    import urllib.error
+    if limit < 0:
+        raise ValueError("Limite debe ser cero o positivo")
+    def norm(s):
+        return re.sub(r"[^a-z0-9]+","",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower())
+    data = json.loads(catalog.read_text(encoding="utf-8"))
+    with (root/"candidatas.csv").open(encoding="utf-8-sig",newline="") as f:
+        candidates = list(csv.DictReader(f))
+    # Store originals outside the APK. An existing verified file is reused.
+    folder = root/"descargadas"
+    folder.mkdir(parents=True,exist_ok=True)
+    report = root/"descargas.csv"
+    fields = FIELDS + ["file","sha256","status","suggested_ids"]
+    previous = {}
+    if report.exists():
+        with report.open(encoding="utf-8-sig",newline="") as f:
+            previous = {row["url"]:row for row in csv.DictReader(f)}
+    rows = []
+    attempts = 0
+    stopped = False
+    opener = urllib.request.build_opener(MediaRedirect())
+    def persist():
+        save_csv(report, rows, fields)
+        cards = []
+        for row in rows:
+            if row["status"] != "ok": continue
+            esc = html.escape
+            cards.append('<article><img loading="lazy" src="descargadas/'+esc(row["file"],quote=True)+'" alt=""><strong>'+esc(row["title"])+'</strong><small>'+esc(row["suggested_ids"] or "Sin coincidencia exacta")+'</small><small>'+esc(row["source"])+'</small></article>')
+        (root/"galeria.html").write_text('<!doctype html><html lang="es"><meta charset="utf-8"><title>Olocoons | revisión de imágenes</title><style>body{font:16px system-ui;margin:20px;background:#f2f7f5;color:#142b25}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}article{background:white;padding:12px;border-radius:12px;overflow-wrap:anywhere}img{width:100%;height:150px;object-fit:contain}strong,small{display:block;margin-top:6px}</style><h1>Imágenes candidatas de la Wiki</h1><p>No verificadas ni aprobadas para el APK. Las coincidencias de nombre requieren revisión.</p><main>'+''.join(cards)+'</main></html>',encoding="utf-8")
+    for candidate in candidates:
+        row = {k:candidate.get(k,"") for k in FIELDS}
+        row.update(file="",sha256="",status="pendiente",suggested_ids="")
+        name = norm(pathlib.PurePath(row["title"]).stem)
+        gens = set(row["pages"].split(";"))- {""}
+        row["suggested_ids"] = ";".join(record["id"] for record in data["records"]
+            if name and name == norm(record["name"]) and (not gens or record["generation"] in gens))
+        old = previous.get(row["url"],{})
+        filename = old.get("file","")
+        if re.fullmatch(r"[a-f0-9]{64}\.(png|jpg|webp)",filename):
+            path = folder/filename
+            if path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_BYTES:
+                raw = path.read_bytes()
+                digest = hashlib.sha256(raw).hexdigest()
+                if digest == old.get("sha256") and digest == filename.split(".")[0]:
+                    row.update(file=filename,sha256=digest,status="ok")
+        if row["status"] != "ok" and not stopped and (limit == 0 or attempts < limit):
+            attempts += 1
+            try:
+                url = safe_media_url(row["url"])
+                req = urllib.request.Request(url,headers={"User-Agent":"OlocoonsCatalogResearch/0.2 (manual catalog documentation)"})
+                with opener.open(req,timeout=30) as response:
+                    raw = response.read(MAX_BYTES+1)
+                if len(raw)>MAX_BYTES:
+                    raise ValueError("Archivo supera 8 MiB")
+                ext = image_format(raw)
+                digest = hashlib.sha256(raw).hexdigest()
+                filename = digest+"."+ext
+                (folder/filename).write_bytes(raw)
+                row.update(file=filename,sha256=digest,status="ok")
+            except urllib.error.HTTPError as e:
+                row["status"]="HTTP "+str(e.code)
+                if e.code in (401,403,429):
+                    stopped=True
+                    print("Servidor denego o limito solicitudes; se detiene la descarga.",file=sys.stderr)
+            except Exception as e:
+                row["status"]="error: "+str(e)[:180]
+            time.sleep(1)
+        rows.append(row)
+        if attempts and attempts % 25 == 0 and row["status"] != "pendiente":
+            save_csv(report, rows + [{**{k:x.get(k,"") for k in FIELDS},"file":"","sha256":"","status":"pendiente","suggested_ids":""} for x in candidates[len(rows):]],fields)
+    persist()
+    print("Descargadas o reutilizadas:",sum(r["status"]=="ok" for r in rows),"/",len(rows))
+    print("Nuevos intentos:",attempts,"| Informe: descargas.csv | Vista: galeria.html")
+    if stopped:
+        raise RuntimeError("Descarga interrumpida por el servidor; resultados parciales conservados.")
+
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["discover","pack"])
+    p.add_argument("mode",choices=["discover","download","pack"])
     p.add_argument("--root",type=pathlib.Path,required=True)
     p.add_argument("--catalog",type=pathlib.Path)
     p.add_argument("--output",type=pathlib.Path)
+    p.add_argument("--limit",type=int,default=50)
     args=p.parse_args()
     try:
         if args.mode=="discover": discover(args.root)
+        elif args.mode=="download": download(args.root,args.catalog,args.limit)
         else: pack(args.root,args.catalog,args.output)
     except Exception as e:
         print("Error de medios:",e,file=sys.stderr)
