@@ -6,7 +6,7 @@
       "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o"
     },
     "o2-2004": {
-      "note": "Primera promoción Olocoons. Listado de personajes y dos figuras con referencia individual.",
+      "note": "Primera promoción Olocoons. Listado de personajes y dos figuras con referencia individual. Incluye Olorroca como accesorio coleccionable provisional.",
       "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-lanza-la-promocion-olocoons-h2o"
     },
     "h2o-2005": {
@@ -947,6 +947,15 @@
       "source": "https://olocoons.fandom.com/es/wiki/Candorfli",
       "status": "documentada",
       "note": "Ficha comunitaria describe la figura física."
+    },
+    {
+      "id": "o2-2004/accesorio/olorroca",
+      "generation": "o2-2004",
+      "name": "Olorroca",
+      "kind": "accesorio",
+      "source": "https://www.mercadolibre.com.mx/figura-oloroca-olocoons-o2-bimbo-original/up/MLMU955370236",
+      "status": "referencia",
+      "note": "Accesorio incluido a solicitud del coleccionista; imagen aportada por el usuario y referencia comercial de 2004. Variantes, autenticidad y derechos pendientes de verificar."
     },
     {
       "id": "trilogia-2008/megacoco/candorfli",

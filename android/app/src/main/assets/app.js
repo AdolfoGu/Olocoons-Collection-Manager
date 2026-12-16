@@ -144,6 +144,7 @@ function mount(root) {
     ],
     kinds = {
       figura: "Figuras",
+      accesorio: "Accesorios",
       llavero: "Llaveros",
       megacoco: "Megacocos",
       personaje: "Personajes",
@@ -322,11 +323,11 @@ function mount(root) {
     for (let z of page === 9
       ? [g]
       : G.filter((z) => !group || z.id === group)) {
-      for (let k of Object.keys(kinds)) {
+      for (let k of simpleCatalog(z) ? [""] : Object.keys(kinds)) {
         let list = z.items.filter(
           (x) =>
-            x.kind === k &&
-            (!kind || kind === k) &&
+            (!k || x.kind === k) &&
+            (simpleCatalog(z) || !kind || kind === x.kind) &&
             norm(x.name).includes(norm(q.trim())) &&
             (page === 1 ? on(x) : !filter || on(x) === (filter === 1)),
         );
@@ -360,7 +361,7 @@ function mount(root) {
                   '" aria-label="' +
                   esc(x.name) +
                   " · " +
-                  k +
+                  esc(x.kind) +
                   " · " +
                   z.year +
                   " · " +
@@ -408,7 +409,7 @@ function mount(root) {
       '"></label>' +
       (page === 9
         ? chips("f", ["Todas", "Adquiridas", "Faltantes"], filter) +
-          (ks.length > 1
+          (!simpleCatalog(g) && ks.length > 1
             ? select(
                 "kind",
                 "Presentación",

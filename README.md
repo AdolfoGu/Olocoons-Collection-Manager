@@ -56,3 +56,5 @@ Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizada
 - O2 2004: las dos figuras documentadas se mantienen en el catálogo histórico y SAV, pero no aparecen como tarjetas adicionales, ni en Mi colección, cámara o contadores de colección. No se borran identificadores ni marcas previas.
 - Las imágenes locales se conservan; compilar con `-VistaPreviaImagenes`.
 - Validación física pendiente.
+
+- Olorroca O2 2004: nuevo ID `o2-2004/accesorio/olorroca`, estado histórico de referencia. Se muestra en la misma cuadrícula, sin filtro adicional, y conserva selección independiente. Catálogo: 140 registros históricos, 138 visibles; O2 2004: 21 tarjetas. Importar el manifiesto privado complementario para ver su imagen.

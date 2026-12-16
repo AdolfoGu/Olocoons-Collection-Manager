@@ -103,10 +103,25 @@ mod tests {
         assert_eq!(ids.len(), 9);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
         assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),114);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),115);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
+    }
+    #[test]
+    fn olorroca_is_collectible_and_preserves_existing_marks() {
+        let mut db = Connection::open_in_memory().unwrap();
+        catalog(&mut db).unwrap();
+        let old = "o2-2004/personaje/gruba";
+        let new = "o2-2004/accesorio/olorroca";
+        save_state(&mut db, &json!({"ids":[old]}).to_string()).unwrap();
+        let data = catalog(&mut db).unwrap();
+        let g = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="o2-2004").unwrap();
+        assert_eq!(g["entries"].as_array().unwrap().iter().filter(|r|r["kind"]!="figura").count(),21);
+        assert!(g["entries"].as_array().unwrap().iter().any(|r|r["id"]==new && r["kind"]=="accesorio"));
+        assert_eq!(data["state"]["ids"],json!([old]));
+        save_state(&mut db,&json!({"ids":[old,new]}).to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"]["ids"],json!([old,new]));
     }
     #[test]
     fn upgrades_existing_generation_database() {
