@@ -182,6 +182,10 @@ function mount(root) {
   const one = (x) => root.querySelector(x),
     on = (x) => s.ids.includes(x.id),
     count = (l) => l.filter(on).length,
+    progress = (items) => {
+      const total = items.length, owned = count(items);
+      return { total, owned, missing: total - owned, percent: total ? Math.round(100 * owned / total) : 0 };
+    },
     bar = (n, m) =>
       '<div class="bar"><i style="width:' +
       (100 * n) / (m || 1) +
@@ -260,22 +264,17 @@ function mount(root) {
     return true;
   }
   function total() {
-    let docs = V.filter((x) => !x.ref),
-      n = count(docs);
+    const p = progress(V);
     return (
-      '<section class="hero"><small>Piezas documentadas</small><div class="row"><div><strong>' +
-      n +
+      '<section class="hero"><small>Mi progreso de colección</small><div class="row"><div><strong>' +
+      p.owned +
       "</strong> / " +
-      docs.length +
-      "</div><b>" +
-      Math.round((100 * n) / docs.length) +
+      p.total +
+      " piezas</div><b>" +
+      p.percent +
       " %</b></div>" +
-      bar(n, docs.length) +
-      "<p>" +
-      (docs.length - n) +
-      " faltantes · " +
-      (count(V) - n) +
-      " referencias marcadas</p></section>"
+      bar(p.owned, p.total) +
+      "<p>" + p.owned + " adquiridas · " + p.missing + " faltantes</p></section>"
     );
   }
   function home() {
@@ -286,8 +285,7 @@ function mount(root) {
       '</div><p>Registros disponibles · Portadas faltantes ilustrativas</p><div class="grid">' +
       (rev ? [...G].reverse() : G)
         .map((z) => {
-          let n = count(z.items),
-            m = z.items.length;
+          const { owned: n, total: m } = progress(z.items);
           return btn(
             "g" + G.indexOf(z),
             '<div class="cover">' +
@@ -299,11 +297,11 @@ function mount(root) {
               '</span></div><div class="body"><b>' +
               z.name +
               "</b><small>" +
-              (n === m ? "✓ " : "") +
+              (m > 0 && n === m ? "✓ " : "") +
               n +
               " de " +
               m +
-              " </small>" +
+              " piezas</small>" +
               bar(n, m) +
               "</div>",
             "card",
@@ -435,30 +433,21 @@ function mount(root) {
     );
   }
   function stats() {
-    let n = G.filter((z) => count(z.items) === z.items.length).length;
+    const n = G.filter((z) => {
+      const p = progress(z.items);
+      return p.total > 0 && p.owned === p.total;
+    }).length;
     return (
       total() +
       row(n + " al día", G.length - n + " pendientes") +
-      "<p>Solo se mide el catálogo disponible. Las referencias siguen en revisión. Ninguna serie se considera cerrada históricamente.</p>" +
+      "<p>El progreso se calcula sobre las piezas visibles del catálogo actual, que sigue en ampliación.</p>" +
       G.map((z) => {
-        let m = count(z.items),
-          d = z.items.filter((x) => !x.ref);
+        const p = progress(z.items);
         return panel(
           row(z.name, z.year) +
-            bar(m, z.items.length) +
-            "<p>" +
-            m +
-            " / " +
-            z.items.length +
-            " marcados · " +
-            Math.round((m * 100) / (count(V) || 1)) +
-            " % de tus marcas</p><small>" +
-            count(d) +
-            " de " +
-            d.length +
-            " piezas · " +
-            (m - count(d)) +
-            " referencias marcadas</small>",
+            bar(p.owned, p.total) +
+            "<p>" + p.owned + " / " + p.total + " piezas · " + p.percent +
+            " %</p><small>" + p.missing + " faltantes</small>",
         );
       }).join("")
     );
@@ -480,8 +469,8 @@ function mount(root) {
     return (
       panel(
         '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>En este dispositivo</small></div></div>' +
-          row(count(V) + " en colección", "") +
-          bar(count(V), V.length),
+          row(progress(V).owned + " en colección", progress(V).total + " piezas") +
+          bar(progress(V).owned, progress(V).total),
       ) +
       panel(
         menu(4, "Ajustes", 10) +
@@ -491,7 +480,7 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
-      "<p>AROMA · v0.3.0 RC2</p>"
+      "<p>AROMA · v0.3.0 RC3</p>"
     );
   }
   function sync() {
@@ -800,7 +789,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC2<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC3<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +

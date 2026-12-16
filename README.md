@@ -58,3 +58,8 @@ Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizada
 - Validación física pendiente.
 
 - Olorroca O2 2004: nuevo ID `o2-2004/accesorio/olorroca`, estado histórico de referencia. Se muestra en la misma cuadrícula, sin filtro adicional, y conserva selección independiente. Catálogo: 140 registros históricos, 138 visibles; O2 2004: 21 tarjetas. Importar el manifiesto privado complementario para ver su imagen.
+
+
+### v0.3.0 RC3 — contadores unificados
+
+Generaciones, estadísticas y perfil calculan el progreso sobre las tarjetas visibles, incluidas las referencias coleccionables; no sobre las piezas históricamente documentadas ni sobre el número de imágenes. Olorocos 2002: 20; O2 2004: 21 (incluye Olorroca, excluye dos tarjetas duplicadas de figuras); total actual: 138 visibles de 140 registros históricos. Las marcas ocultas permanecen en SQLite y SAV. No se cambian imágenes ni identificadores. Validación física pendiente.
