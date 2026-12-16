@@ -18,7 +18,7 @@
       "source": "https://olocoons.fandom.com/es/wiki/Olocoons_O3"
     },
     "tierra-2007": {
-      "note": "Lista parcial de personajes; la wiki menciona 23 figuras.",
+      "note": "Guía comunitaria de Comunidad Nostalgia aportada por el usuario: 23 figuras individuales de la edición 2007. Se conservan los nueve IDs originales y se incorporan 14 nuevos; cobertura histórica de variantes provisional.",
       "source": "https://olocoons.fandom.com/es/wiki/Olocoons_Misi%C3%B3n_Tierra_%2707"
     },
     "trilogia-2008": {
@@ -796,22 +796,67 @@
       "note": "Figura individual incluida en la guía comunitaria de 23 figuras de 2006. Verificación histórica independiente pendiente."
     },
     {
+      "id": "tierra-2007/personaje/rabak",
+      "generation": "tierra-2007",
+      "name": "Rabak",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/gruba",
+      "generation": "tierra-2007",
+      "name": "Gruba",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/azalea",
+      "generation": "tierra-2007",
+      "name": "Azalea",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/dodi",
+      "generation": "tierra-2007",
+      "name": "Dodi",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/luz",
+      "generation": "tierra-2007",
+      "name": "Luz",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/cairel",
+      "generation": "tierra-2007",
+      "name": "Cairel",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
       "id": "tierra-2007/personaje/florencio",
       "generation": "tierra-2007",
       "name": "Florencio",
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "tierra-2007/personaje/tinjacoon",
-      "generation": "tierra-2007",
-      "name": "Tinjacoon",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
       "id": "tierra-2007/personaje/begonia",
@@ -820,34 +865,52 @@
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
-      "id": "tierra-2007/personaje/supremo",
+      "id": "tierra-2007/personaje/sipi",
       "generation": "tierra-2007",
-      "name": "Supremo",
+      "name": "Sipi",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/nopo",
+      "generation": "tierra-2007",
+      "name": "Nopo",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/tinjacoon",
+      "generation": "tierra-2007",
+      "name": "Tinjacoon",
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
-      "id": "tierra-2007/personaje/zotron",
+      "id": "tierra-2007/personaje/electron",
       "generation": "tierra-2007",
-      "name": "Zotron",
+      "name": "Elektrón",
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
-      "id": "tierra-2007/personaje/lola",
+      "id": "tierra-2007/personaje/quetzi",
       "generation": "tierra-2007",
-      "name": "Lola",
+      "name": "Quetzi",
       "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
     },
     {
       "id": "tierra-2007/personaje/pedro",
@@ -856,7 +919,16 @@
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
+    },
+    {
+      "id": "tierra-2007/personaje/lola",
+      "generation": "tierra-2007",
+      "name": "Lola",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
       "id": "tierra-2007/personaje/tenoch",
@@ -865,16 +937,70 @@
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
     },
     {
-      "id": "tierra-2007/personaje/electron",
+      "id": "tierra-2007/personaje/b345",
       "generation": "tierra-2007",
-      "name": "Electron",
+      "name": "B345",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/zotron",
+      "generation": "tierra-2007",
+      "name": "Zotrón",
       "kind": "personaje",
       "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
       "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
+    },
+    {
+      "id": "tierra-2007/personaje/supremo",
+      "generation": "tierra-2007",
+      "name": "Supremo",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "referencia",
+      "note": "Nombre en listado histórico; no acredita una pieza física. Incluido también en la guía de Comunidad Nostalgia aportada por el usuario."
+    },
+    {
+      "id": "tierra-2007/personaje/alacra",
+      "generation": "tierra-2007",
+      "name": "Alacra",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/mefisto",
+      "generation": "tierra-2007",
+      "name": "Mefisto",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/malix",
+      "generation": "tierra-2007",
+      "name": "Malix",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
+    },
+    {
+      "id": "tierra-2007/personaje/tenebrus",
+      "generation": "tierra-2007",
+      "name": "Tenebrus",
+      "kind": "personaje",
+      "source": "Guía Olocoons Misión Tierra 07 (2007) de Comunidad Nostalgia, imagen aportada por el usuario",
+      "status": "referencia",
+      "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
     },
     {
       "id": "bosque-2010/personaje/morfea",

@@ -73,3 +73,8 @@ El resumen global se traslada de Generaciones a Estadísticas, con anillo de ava
 ### v0.3.0 RC5 — catálogo O3 2006
 
 La guía comunitaria de 23 figuras aportada por el coleccionista permite añadir Rabak, Gruba, Sipi y Nopo como IDs propios de 2006. Se conserva el ID legado `o3-2006/personaje/sipi-y-nopo` para compatibilidad con SQLite y SAV, sin mostrarlo ni contabilizarlo. Una marca combinada anterior no se convierte automáticamente en dos adquisiciones; el perfil muestra un aviso para marcar las figuras reales. H2O y O3 adoptan la cuadrícula simplificada de las dos primeras generaciones. 144 registros históricos, 141 tarjetas visibles. Las ilustraciones y la guía son recursos locales en revisión privada; no se publican en GitHub. Validación física pendiente.
+
+
+### v0.3.0 RC6 — Misión Tierra 07
+
+23 figuras según la guía comunitaria aportada por el coleccionista, con 14 nuevos IDs y los nueve anteriores intactos. Elektrón y Zotrón conservan los identificadores electron y zotron. Cuadrícula simplificada, contadores dinámicos y adquisiciones independientes de otras generaciones. 158 registros históricos y 155 tarjetas visibles. Imágenes locales privadas, no distribuidas por GitHub. Incluye RC5 de O3; validación física pendiente.

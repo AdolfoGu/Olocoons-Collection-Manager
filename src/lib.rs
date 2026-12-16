@@ -103,7 +103,7 @@ mod tests {
         assert_eq!(ids.len(), 9);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
         assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),119);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),133);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
@@ -142,6 +142,20 @@ mod tests {
         let updated = json!({"ids":[legacy,other,"o3-2006/personaje/sipi"]});
         save_state(&mut db,&updated.to_string()).unwrap();
         assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+    }
+    #[test]
+    fn tierra_has_23_independent_figures_and_preserves_marks() {
+        let mut db = Connection::open_in_memory().unwrap();
+        catalog(&mut db).unwrap();
+        let previous = json!({"ids":["tierra-2007/personaje/electron","o3-2006/personaje/rabak"],"theme":2});
+        save_state(&mut db,&previous.to_string()).unwrap();
+        let data = catalog(&mut db).unwrap();
+        let generation = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="tierra-2007").unwrap();
+        assert_eq!(generation["entries"].as_array().unwrap().len(),23);
+        assert_eq!(data["state"],previous);
+        let selected = json!({"ids":["tierra-2007/personaje/electron","o3-2006/personaje/rabak","tierra-2007/personaje/rabak","tierra-2007/personaje/sipi","tierra-2007/personaje/nopo"]});
+        save_state(&mut db,&selected.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],selected);
     }
     #[test]
     fn upgrades_existing_generation_database() {

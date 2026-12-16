@@ -5,7 +5,7 @@ function mount(root) {
   if (!data.generations) throw Error("catalog");
   // Keep historical records and their saved IDs, but suppress duplicate
   // presentation cards and the legacy combined Sipi/Nopo record.
-  const simpleCatalog = (z) => ["olorocos-2002", "o2-2004", "h2o-2005", "o3-2006"].includes(z.id);
+  const simpleCatalog = (z) => ["olorocos-2002", "o2-2004", "h2o-2005", "o3-2006", "tierra-2007"].includes(z.id);
   const G = data.generations.map((z) => {
     const allItems = z.entries.map((x) => ({ ...x, ref: x.status === "referencia" }));
     return {
@@ -494,7 +494,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC5</p>"
+      "<p>AROMA · v0.3.0 RC6</p>"
     );
   }
   function sync() {
@@ -803,7 +803,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC5<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC6<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
