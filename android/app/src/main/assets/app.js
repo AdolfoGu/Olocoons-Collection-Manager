@@ -263,26 +263,27 @@ function mount(root) {
     Olocoons.setDark(dark());
     return true;
   }
+  function progressRing(p) {
+    const fraction = p.total ? 100 * p.owned / p.total : 0;
+    return '<svg class="stats-ring" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<circle class="ring-track" cx="50" cy="50" r="41" pathLength="100"/>' +
+      (p.owned ? '<circle class="ring-fill" cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="' +
+        fraction + ' 100" transform="rotate(-90 50 50)"/>' : '') +
+      '<text x="50" y="51" text-anchor="middle" dominant-baseline="central">' + p.percent + '%</text></svg>';
+  }
   function total() {
     const p = progress(V);
-    return (
-      '<section class="hero"><small>Mi progreso de colección</small><div class="row"><div><strong>' +
-      p.owned +
-      "</strong> / " +
-      p.total +
-      " piezas</div><b>" +
-      p.percent +
-      " %</b></div>" +
-      bar(p.owned, p.total) +
-      "<p>" + p.owned + " adquiridas · " + p.missing + " faltantes</p></section>"
-    );
+    return '<section class="hero stats-hero" aria-label="Progreso general">' +
+      '<small>Mi progreso de colección</small><div class="stats-hero-body"><div class="stats-hero-copy">' +
+      '<div class="stats-total"><strong>' + p.owned + '</strong><span> / ' + p.total + '</span></div>' +
+      '<small>Piezas adquiridas</small><span class="sr-only"> · ' + p.percent + '%</span></div>' +
+      progressRing(p) + '</div>' + bar(p.owned, p.total) + '</section>';
   }
   function home() {
     return (
-      total() +
-      '<div class="row"><h1>Generaciones</h1>' +
+      '<div class="row generations-heading"><h1>Generaciones</h1>' +
       btn("sort", icon(15) + (rev ? "Recientes" : "Por año"), "accent") +
-      '</div><p>Registros disponibles · Portadas faltantes ilustrativas</p><div class="grid">' +
+      '</div><div class="grid">' +
       (rev ? [...G].reverse() : G)
         .map((z) => {
           const { owned: n, total: m } = progress(z.items);
@@ -433,24 +434,34 @@ function mount(root) {
     );
   }
   function stats() {
-    const n = G.filter((z) => {
+    const overall = progress(V);
+    const completed = G.filter((z) => {
       const p = progress(z.items);
       return p.total > 0 && p.owned === p.total;
     }).length;
-    return (
-      total() +
-      row(n + " al día", G.length - n + " pendientes") +
-      "<p>El progreso se calcula sobre las piezas visibles del catálogo actual, que sigue en ampliación.</p>" +
+    const metrics = [
+      { icon: 8, value: overall.owned, label: "Adquiridas", tone: "owned" },
+      { icon: 1, value: overall.missing, label: "Faltantes", tone: "missing" },
+      { icon: 2, value: completed + "/" + G.length, label: "Al día", tone: "complete" },
+    ];
+    return '<div class="stats-dashboard">' + total() +
+      '<div class="stats-metrics" aria-label="Resumen de colección">' +
+      metrics.map((m) => '<div class="stats-metric ' + m.tone + '">' +
+        icon(m.icon, 22) + '<strong>' + m.value + '</strong><small>' + m.label + '</small></div>').join("") +
+      '</div><h2 class="stats-heading">Progreso por generación</h2>' +
+      '<div class="grid stats-grid">' +
       G.map((z) => {
         const p = progress(z.items);
-        return panel(
-          row(z.name, z.year) +
-            bar(p.owned, p.total) +
-            "<p>" + p.owned + " / " + p.total + " piezas · " + p.percent +
-            " %</p><small>" + p.missing + " faltantes</small>",
-        );
-      }).join("")
-    );
+        const done = p.total > 0 && p.owned === p.total;
+        return '<article class="stats-generation' + (done ? ' is-complete' : '') + '">' +
+          '<div class="row stats-year"><small>' + z.year + '</small>' +
+          (done ? '<span class="stats-complete" aria-label="Al día">' + icon(8, 17) + '</span>' : '') +
+          '</div><h3>' + esc(z.name) + '</h3>' +
+          '<div class="row stats-numbers"><strong>' + p.owned + '/' + p.total + '</strong><b>' + p.percent + '%</b></div>' +
+          bar(p.owned, p.total) +
+          '</article>';
+      }).join("") + '</div>' +
+      '<p class="stats-footnote">Progreso sobre el catálogo disponible. Las generaciones pueden ampliarse con nuevas piezas.</p></div>';
   }
   const menu = (i, t, n) => btn("p" + i, icon(n) + t + icon(7), "line"),
     faq = (a, b) =>
@@ -480,7 +491,7 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
-      "<p>AROMA · v0.3.0 RC3</p>"
+      "<p>AROMA · v0.3.0 RC4</p>"
     );
   }
   function sync() {
@@ -789,7 +800,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC3<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC4<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +

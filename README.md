@@ -63,3 +63,8 @@ Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizada
 ### v0.3.0 RC3 — contadores unificados
 
 Generaciones, estadísticas y perfil calculan el progreso sobre las tarjetas visibles, incluidas las referencias coleccionables; no sobre las piezas históricamente documentadas ni sobre el número de imágenes. Olorocos 2002: 20; O2 2004: 21 (incluye Olorroca, excluye dos tarjetas duplicadas de figuras); total actual: 138 visibles de 140 registros históricos. Las marcas ocultas permanecen en SQLite y SAV. No se cambian imágenes ni identificadores. Validación física pendiente.
+
+
+### v0.3.0 RC4 — panel de Estadísticas AROMA
+
+El resumen global se traslada de Generaciones a Estadísticas, con anillo de avance, indicadores de adquiridas, faltantes y generaciones al día, y una cuadrícula de progreso por generación. Generaciones conserva portadas, nombres, año, orden y avance compacto. Ambos temas comparten componentes y cálculos dinámicos sobre las tarjetas visibles (138 actualmente). El catálogo sigue en ampliación; «Al día» no implica cobertura histórica completa. Sin cambios en SQLite, SAV, cámara ni imágenes. Validación física pendiente.
