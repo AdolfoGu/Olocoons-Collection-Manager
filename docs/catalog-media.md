@@ -41,3 +41,13 @@ Cero significa sin límite de intentos nuevos. Se usa la API pública y los serv
 Para incorporar imágenes con derechos revisados: guardar el archivo PNG/JPEG/WebP (máximo 8 MiB) en media-local/files; agregar fila a aprobadas.csv con columnas id,file,kind,source,credit,rights. Para portadas: id cover/o2-2004, kind portada. Para registros: ID exacto en data/catalog.json, kind foto o ilustracion según corresponda. rights debe ser propia, permiso, licencia-verificada o uso-personal-autorizado; es una declaración del revisor, no prueba legal automática. No confundir licencia de texto de la Wiki con derechos de cada archivo. No redistribuir archivos de uso personal.
 
 La compilación normal incorpora exclusivamente archivos locales aprobados, conserva créditos y fuente, y no consulta la red para imágenes. Si no hay aprobaciones, genera un mapa vacío y muestra marcadores. No se han descargado ni validado imágenes en RC2. El empaquetado comprueba ID, tipo, tamaño y firma básica de archivo; no prueba identidad ni decodificación. No cambia el catálogo de 139 registros. No requiere reconstruir la imagen Docker.
+
+## RC3 — vista previa privada por colección
+
+El ZIP local de Olorocos 2002 contiene 21 WebP, auditoría de dimensiones y `media-local/revision/olorocos-2002.csv`. Extraer en la raíz del repositorio. Los 20 personajes se vinculan por ID y no se reclasifican como figuras físicas. Los originales, créditos y derechos se conservan como pendientes cuando no se conocen. Las imágenes no se suben a GitHub.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\compilar-android.ps1 -VistaPreviaImagenes
+```
+
+La opción es explícita y genera `dist/android/preview/Olocoons.apk`; los manifiestos de `revision` no se leen en una compilación normal. Una imagen aprobada tiene precedencia sobre la pendiente. La aplicación etiqueta el resultado como revisión privada; no distribuirlo. Para publicación, mover las filas revisadas a `aprobadas.csv` con fuente, crédito y derechos comprobados y compilar sin el indicador. El ZIP no modifica el catálogo ni el archivo de aprobaciones.

@@ -2,6 +2,11 @@
 const $ = id => document.getElementById(id);
 let selected = null;
 const media = window.catalogMedia || Object.create(null);
+if (Object.values(media).some(a=>a.rights==="pendiente")) {
+  const warning = document.createElement("p");
+  warning.className="muted"; warning.textContent="Vista previa privada de imágenes · fuentes y derechos pendientes · no distribuir";
+  document.querySelector("footer").append(warning);
+}
 function visual(key, label, cssClass) {
   const info = media[key];
   const box = node("div",undefined,cssClass);
@@ -57,7 +62,7 @@ function openGeneration(g) {
       const details = node("details"); details.append(node("summary","Fuente y notas"),node("p",e.note,"muted"),node("p",e.source,"source"));
       if (art) {
         info.append(node("span",art.kind==="foto"?"Fotografía de referencia":"Ilustración de referencia","muted"));
-        details.append(node("p",art.credit+" · "+art.rights,"muted"),node("p",art.source,"source"));
+        details.append(node("p",art.credit+" · "+(art.rights==="pendiente"?"Origen y derechos pendientes":art.rights),"muted"),node("p",art.source,"source"));
       }
       item.append(picture,info,details); results.append(item);
     }
@@ -91,7 +96,7 @@ try {
     const cover = visual("cover/"+g.id,String(g.year)+" · Portada pendiente","cover");
     const body = node("div",undefined,"body");
     body.append(node("strong",g.name),node("span",g.piece_count+" piezas · "+g.reference_count+" referencias"),node("span","Ver catálogo ›"));
-    if(media["cover/"+g.id]) body.append(node("span","Portada: "+media["cover/"+g.id].credit));
+    if(media["cover/"+g.id]) body.append(node("span",media["cover/"+g.id].rights==="pendiente"?"Portada en revisión":"Portada: "+media["cover/"+g.id].credit));
     card.append(cover,body);
     card.addEventListener("click",()=>openGeneration(g));
     $("grid").append(card);

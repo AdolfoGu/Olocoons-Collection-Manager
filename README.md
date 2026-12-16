@@ -2,6 +2,10 @@
 
 APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
+## v0.2.0 RC3 — primera colección visual en revisión privada
+
+Soporte explícito de manifiestos locales pendientes, excluidos de compilación normal. Usar `-VistaPreviaImagenes` para un APK privado separado en `dist/android/preview/`. Las imágenes de Olorocos 2002 se entregan por ZIP local, no en GitHub. Prueba física pendiente.
+
 ## v0.2.0 RC2 — soporte de imágenes locales (en validación)
 
 La RC1 fue validada 15/15. RC2 incorpora un inventario de medios de Fandom, descarga local por lotes, galería de revisión, organización manual por colección y empaquetado de archivos locales revisados. No incluye todavía fotografías reales. [Procedimiento](docs/catalog-media.md).

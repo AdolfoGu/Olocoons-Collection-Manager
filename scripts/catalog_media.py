@@ -84,17 +84,20 @@ def image_format(data):
     if len(data)>12 and data[:4]==b"RIFF" and data[8:12]==b"WEBP": return "webp"
     raise ValueError("Solo PNG, JPEG y WebP reales")
 
-def pack(root, catalog, output):
+def pack(root, catalog, output, preview=False):
     data=json.loads(catalog.read_text(encoding="utf-8"))
     allowed={r["id"]:r["kind"] for r in data["records"]}
     allowed.update({"cover/"+key:"portada" for key in data["generations"]})
     assets={}
     files=root/"files"
-    approvals=root/"aprobadas.csv"
+    manifests=[(root/"aprobadas.csv",False)]
+    if preview:
+        manifests.extend((p,True) for p in sorted((root/"revision").glob("*.csv")))
     output.mkdir(parents=True,exist_ok=True)
     dest=output/"catalog-media"
     dest.mkdir(exist_ok=True)
-    if approvals.exists():
+    for approvals,is_preview in manifests:
+        if not approvals.exists(): continue
         with approvals.open(encoding="utf-8-sig",newline="") as f:
             reader=csv.DictReader(f)
             if not set(APPROVED).issubset(reader.fieldnames or []):
@@ -103,6 +106,8 @@ def pack(root, catalog, output):
                 if not any(row.get(k,"").strip() for k in APPROVED): continue
                 row={k:row[k].strip() for k in APPROVED}
                 key=row["id"]
+                if is_preview and key in assets and assets[key]["rights"] != "pendiente":
+                    continue  # A reviewed image takes precedence over a candidate.
                 if key not in allowed or key in assets:
                     raise ValueError("ID inexistente o repetido: "+key)
                 valid_kinds={"portada"} if key.startswith("cover/") else {"foto","ilustracion"}
@@ -110,8 +115,9 @@ def pack(root, catalog, output):
                     raise ValueError("Tipo de imagen incorrecto: "+key)
                 if not all(row[k] for k in ("file","source","credit","rights")):
                     raise ValueError("Falta fuente, credito o permiso: "+key)
-                if row["rights"] not in {"propia","permiso","licencia-verificada","uso-personal-autorizado"}:
-                    raise ValueError("Derechos no revisados: "+key)
+                valid_rights = {"pendiente"} if is_preview else {"propia","permiso","licencia-verificada","uso-personal-autorizado"}
+                if row["rights"] not in valid_rights:
+                    raise ValueError("Estado de derechos no permitido en este manifiesto: "+key)
                 filename=row["file"]
                 import re
                 parts=filename.split("/")
@@ -132,7 +138,9 @@ def pack(root, catalog, output):
                 assets[key]={"path":"catalog-media/"+name,"kind":row["kind"],"source":row["source"],"credit":row["credit"],"rights":row["rights"]}
     payload=json.dumps(assets,ensure_ascii=True).replace("<","\\u003c")
     (output/"media-map.js").write_text("window.catalogMedia = "+payload+";\n",encoding="utf-8")
-    print("Imagenes aprobadas incorporadas:",len(assets))
+    pending=sum(a["rights"]=="pendiente" for a in assets.values())
+    print("Imagenes aprobadas incorporadas:",len(assets)-pending)
+    print("Imagenes de revision privada:",pending)
     return assets
 
 
@@ -244,11 +252,12 @@ def main():
     p.add_argument("--catalog",type=pathlib.Path)
     p.add_argument("--output",type=pathlib.Path)
     p.add_argument("--limit",type=int,default=50)
+    p.add_argument("--preview",action="store_true")
     args=p.parse_args()
     try:
         if args.mode=="discover": discover(args.root)
         elif args.mode=="download": download(args.root,args.catalog,args.limit)
-        else: pack(args.root,args.catalog,args.output)
+        else: pack(args.root,args.catalog,args.output,args.preview)
     except Exception as e:
         print("Error de medios:",e,file=sys.stderr)
         sys.exit(1)
