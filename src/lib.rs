@@ -62,7 +62,10 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
         g["research"] = seed["generations"][&id].clone();
         g["entries"] = json!(entries);
     }
-    Ok(json!({"generations":rows}))
+    conn.execute_batch("CREATE TABLE IF NOT EXISTS aroma_state (singleton INTEGER PRIMARY KEY CHECK(singleton=1), payload TEXT NOT NULL)")?;
+    let raw:String = conn.query_row("SELECT COALESCE((SELECT payload FROM aroma_state WHERE singleton=1),'{}')", [], |r|r.get(0))?;
+    let state:Value=serde_json::from_str(&raw).map_err(|_|rusqlite::Error::InvalidQuery)?;
+    Ok(json!({"generations":rows,"state":state}))
 }
 
 pub fn catalog_json(path: &Path) -> rusqlite::Result<Value> {
@@ -116,4 +119,46 @@ mod tests {
         assert_eq!(g["reference_count"],0);
         assert_eq!(g["entries"].as_array().unwrap().iter().filter(|r|r["kind"]=="llavero").count(),10);
     }
+}
+
+fn save_state(db: &mut Connection, raw: &str) -> rusqlite::Result<()> {
+    use rusqlite::Error::InvalidQuery;
+    if raw.len()>262144 {return Err(InvalidQuery);}
+    let value:Value=serde_json::from_str(raw).map_err(|_|InvalidQuery)?;
+    let ids=value["ids"].as_array().ok_or(InvalidQuery)?;
+    let tx=db.transaction()?;
+    {
+        let mut check=tx.prepare("SELECT 1 FROM catalog_records WHERE id=?1")?;
+        let mut seen=std::collections::HashSet::new();
+        for id in ids {
+            let id=id.as_str().ok_or(InvalidQuery)?;
+            if !seen.insert(id)||!check.exists([id])? { return Err(InvalidQuery); }
+        }
+    }
+    tx.execute("INSERT INTO aroma_state(singleton,payload) VALUES(1,?1) ON CONFLICT(singleton) DO UPDATE SET payload=excluded.payload",[raw])?;
+    tx.commit()
+}
+
+#[cfg(target_os="android")]
+#[no_mangle]
+pub extern "system" fn Java_mx_adolfogu_olocoons_MainActivity_nativeSave(
+    mut env:jni::JNIEnv, _class:jni::objects::JClass, path:jni::objects::JString, data:jni::objects::JString
+) -> jni::sys::jboolean {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+        let file:String=env.get_string(&path).ok()?.into();
+        let raw:String=env.get_string(&data).ok()?.into();
+        save_state(&mut Connection::open(file).ok()?,&raw).ok()
+    })).ok().flatten().is_some() as jni::sys::jboolean
+}
+
+#[test]
+fn collection_persists_and_rejects_bad_ids(){
+    let mut db=Connection::open_in_memory().unwrap();
+    catalog(&mut db).unwrap();
+    let data=json!({"ids":["olorocos-2002/personaje/acibio"],"theme":2});
+    save_state(&mut db,&data.to_string()).unwrap();
+    assert!(save_state(&mut db,r#"{"ids":["inexistente"]}"#).is_err());
+    assert_eq!(catalog(&mut db).unwrap()["state"],data);
+    save_state(&mut db,r#"{"ids":[]}"#).unwrap();
+    assert_eq!(catalog(&mut db).unwrap()["state"]["ids"],json!([]));
 }

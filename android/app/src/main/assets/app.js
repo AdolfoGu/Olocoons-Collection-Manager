@@ -1,104 +1,1155 @@
 "use strict";
-const $ = id => document.getElementById(id);
-let selected = null;
-const media = window.catalogMedia || Object.create(null);
-if (Object.values(media).some(a=>a.rights==="pendiente")) {
-  const warning = document.createElement("p");
-  warning.className="muted"; warning.textContent="Vista previa privada de imágenes · fuentes y derechos pendientes · no distribuir";
-  document.querySelector("footer").append(warning);
-}
-function visual(key, label, cssClass) {
-  const info = media[key];
-  const box = node("div",undefined,cssClass);
-  const fallback = node("span",label,"image-placeholder");
-  box.append(fallback);
-  if (info && /^catalog-media\/[a-f0-9]{64}\.(png|jpg|webp)$/.test(info.path)) {
-    const img = node("img"); img.alt = label; img.loading="lazy";
-    img.addEventListener("load",()=>{fallback.hidden=true;});
-    img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false;});
-    img.src=info.path; box.append(img);
+function mount(root) {
+  const shadow = document,
+    data = JSON.parse(Olocoons.catalog());
+  if (!data.generations) throw Error("catalog");
+  const G = data.generations.map((z) => ({
+    ...z,
+    items: z.entries.map((x) => ({ ...x, ref: x.status === "referencia" })),
+  }));
+  const media = window.catalogMedia || {};
+  function asset(key) {
+    const path = media[key]?.path;
+    return /^catalog-media\/[a-f0-9]{64}[.](png|jpg|webp)$/.test(path)
+      ? path
+      : "";
   }
-  return box;
-}
-const kinds = {figura:"Figura",llavero:"Llavero",megacoco:"Megacoco",personaje:"Personaje",candidato:"Candidato"};
-const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-function node(tag, text, cls) {
-  const n = document.createElement(tag);
-  if (text !== undefined) n.textContent = text;
-  if (cls) n.className = cls;
-  return n;
-}
-function theme(dark) {
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  $("theme").textContent = dark ? "Claro" : "Oscuro";
-}
-function openGeneration(g) {
-  selected = g.id;
-  $("title").textContent = g.name;
-  $("intro").textContent = String(g.year);
-  $("grid").hidden = true;
-  $("back").hidden = false;
-  $("detail").hidden = false;
-  const search = node("input");
-  search.type = "search"; search.placeholder = "Buscar nombre o tipo"; search.setAttribute("aria-label","Buscar en esta generación");
-  const filter = node("select"); filter.setAttribute("aria-label","Tipo de registro");
-  for (const [value,label] of [["all","Todos"],["documentada","Piezas documentadas"],["referencia","Referencias pendientes"]]) {
-    const option = node("option",label); option.value=value; filter.append(option);
+  const logo =
+    "data:image/webp;base64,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";
+  const paths = [
+    "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+    "M4 4h16v17l-8-5-8 5z",
+    "M4 20V10h3v10z M11 20V4h3v16z M18 20v-7h3v7z",
+    "M3 21a9 7 0 0 1 18 0 M12 3a4 4 0 1 0 .01 0",
+    "M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11",
+    "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
+    "M20 12H4m7-7-7 7 7 7",
+    "M9 5l7 7-7 7",
+    "M4 12l5 5L20 6",
+    "M17 17l5 5M10 3a7 7 0 1 0 .01 0",
+    "M4 6h16M4 18h16M8 4v4m8 8v4",
+    "M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6",
+    "M3 10A9 9 0 0 1 20 8m0-5v6h-6M21 14A9 9 0 0 1 4 16m0 5v-6h6",
+    "M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.2",
+    "M12 2a10 10 0 1 0 .01 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.2",
+    "M5 4v16m-3-3 3 3 3-3M12 6h9m-9 6h6m-6 6h3",
+  ];
+  const icon = (n, w = 22) =>
+    '<svg aria-hidden="true" width="' +
+    w +
+    '" height="' +
+    w +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    paths[n] +
+    '"/></svg>';
+  const palettes = [
+    "ffce84 fff0bb f88e55 bd5240 174f42",
+    "b4edcd fffaac 66c2a0 208277 06483f",
+    "a7e4fb fffbcf 59b5da 2677b7 164478",
+    "c8bdf7 ffe6b8 998cdf 6655aa 343778",
+    "e3ed9d fff5ac a7c56a 528952 194c3e",
+    "ffc0aa fff4c3 e98277 9a4865 4a304f",
+    "7cd4ab e0ffb8 49af83 087261 053d3c",
+    "99efe6 fff69f 56bbcb 287c99 1c4058",
+    "ffce94 fff2c2 dc915e 944c38 482d33",
+  ];
+  function cover(i) {
+    const [sky, sun, far, mid, near] = palettes[i]
+        .split(" ")
+        .map((x) => "#" + x),
+      x = 202 + ((i * 37) % 75);
+    return (
+      '<svg aria-hidden="true" viewBox="0 0 320 200"><path fill="' +
+      sky +
+      '" d="M0 0h320v200H0z"/><circle cx="' +
+      x +
+      '" cy="74" r="44" fill="' +
+      sun +
+      '"/><g fill="none" stroke="' +
+      near +
+      '" stroke-width="3" stroke-linecap="round"><path d="M132 61q9-3 14 5q4-10 12-9m8-19q6-2 11 4q3-7 9-7"/></g><g transform="' +
+      (i % 2 ? "translate(320 0) scale(-1 1)" : "") +
+      '"><path fill="' +
+      far +
+      '" d="M0 88Q55 54 119 104T246 93T340 95V200H0Z"/><path fill="' +
+      mid +
+      '" d="M0 110Q90 82 157 132T320 93V200H0Z"/><path fill="' +
+      sun +
+      '" d="M183 134Q60 150 153 165T115 200H230Q235 168 165 160T183 134"/><g fill="' +
+      near +
+      '"><path d="M0 135Q72 148 121 200H0M320 119Q268 171 206 200H320"/>' +
+      [0, 1, 2, 3, 4, 5]
+        .map(
+          (j) =>
+            '<path transform="translate(' +
+            (j < 3 ? 12 + j * 23 : 306 - (j - 3) * 25) +
+            " 184) rotate(" +
+            (j < 3 ? 1 : -1) * ((j % 3) * 22 - 7) +
+            ") scale(" +
+            (1.15 - (j % 3) * 0.25 + (i % 3) * 0.06) +
+            ')" d="M0 0Q-34-53 2-94Q35-48 0 0"/>',
+        )
+        .join("") +
+      "</g></g></svg>"
+    );
   }
-  const controls = node("div",undefined,"catalog-controls"); controls.append(search,filter);
-  const results = node("div",undefined,"catalog-items");
-  const count = node("p",undefined,"muted"); count.setAttribute("aria-live","polite");
-  function render() {
-    const q = normalize(search.value.trim());
-    const entries = g.entries.filter(e => (filter.value === "all" || filter.value === e.status) && normalize(e.name+" "+kinds[e.kind]).includes(q));
-    count.textContent = entries.length+" resultados";
-    results.replaceChildren();
-    for (const e of entries) {
-      const item = node("article",undefined,"catalog-item");
-      const picture=visual(e.id,"Sin imagen","record-image");
-      const art=media[e.id];
-      const info = node("div",undefined,"catalog-info");
-      info.append(node("strong",e.name),node("span",kinds[e.kind]+" · "+(e.status==="documentada"?"Documentada":"Por confirmar"),"muted"));
-      const details = node("details"); details.append(node("summary","Fuente y notas"),node("p",e.note,"muted"),node("p",e.source,"source"));
-      if (art) {
-        info.append(node("span",art.kind==="foto"?"Fotografía de referencia":"Ilustración de referencia","muted"));
-        details.append(node("p",art.credit+" · "+(art.rights==="pendiente"?"Origen y derechos pendientes":art.rights),"muted"),node("p",art.source,"source"));
-      }
-      item.append(picture,info,details); results.append(item);
+  function stamp(t, i) {
+    let c = palettes[i].split(" "),
+      a = t
+        .split(" ")
+        .map((s) => s[0])
+        .slice(0, 2)
+        .join("");
+    if (a.length === 1) a = t.slice(0, 2);
+    return (
+      '<svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#' +
+      c[0] +
+      '" d="M50 8C75 8 92 28 92 53S73 92 48 92 8 75 8 51 25 8 50 8"/><circle cx="50" cy="50" r="35" stroke="#' +
+      c[4] +
+      '" stroke-dasharray="1 4" stroke-width="2" fill="none"/><path fill="#' +
+      c[4] +
+      '" d="M50 32Q38 34 35 23Q48 23 50 32Q52 21 65 22Q63 33 50 32"/><text x="50" y="64" fill="#' +
+      c[4] +
+      '" font-size="30" font-weight="800" text-anchor="middle">' +
+      a +
+      "</text></svg>"
+    );
+  }
+  const A = G.flatMap((g) => g.items),
+    titles = [
+      "Generaciones",
+      "Mi colección",
+      "Estadísticas",
+      "Mi perfil",
+      "Ajustes",
+      "Datos y respaldo",
+      "Sincronización",
+      "Información",
+      "Ayuda",
+      "Catálogo",
+      "Bienvenida",
+      "Preparando",
+      "Catálogo local",
+      "Cámara",
+    ],
+    kinds = {
+      figura: "Figuras",
+      llavero: "Llaveros",
+      megacoco: "Megacocos",
+      personaje: "Personajes",
+      candidato: "Candidatos",
+    },
+    themes = ["Sistema", "Claro", "Oscuro"],
+    states = [
+      "Modo local",
+      "Vinculada",
+      "Sesión caducada",
+      "Cuenta desconectada",
+      "Sin conexión",
+      "Error de sincronización",
+      "Conflicto de versiones",
+    ],
+    repo = "https://github.com/AdolfoGu/Olocoons-Collection-Manager";
+  let s = Object.assign(
+      { ids: [], theme: Olocoons.dark() ? 2 : 0 },
+      data.state,
+    ),
+    last = JSON.stringify(s),
+    volatile = false;
+
+  let page = 0,
+    g = G[0],
+    q = "",
+    filter = 0,
+    group = "",
+    kind = "",
+    rev = false,
+    msg = "",
+    pending,
+    clock,
+    homeY = 0;
+  const one = (x) => root.querySelector(x),
+    on = (x) => s.ids.includes(x.id),
+    count = (l) => l.filter(on).length,
+    bar = (n, m) =>
+      '<div class="bar"><i style="width:' +
+      (100 * n) / (m || 1) +
+      '%"></i></div>',
+    btn = (a, t, c = "soft", attrs = "") =>
+      '<button class="' +
+      c +
+      '" data-act="' +
+      a +
+      '" ' +
+      attrs +
+      ">" +
+      t +
+      "</button>",
+    panel = (t) => '<div class="panel">' + t + "</div>",
+    row = (a, b) =>
+      '<div class="row"><b>' + a + "</b><small>" + b + "</small></div>",
+    select = (id, label, opts, value) =>
+      '<select id="' +
+      id +
+      '" aria-label="' +
+      label +
+      '">' +
+      opts
+        .map(
+          ([a, b]) =>
+            '<option value="' +
+            a +
+            '" ' +
+            (String(a) == String(value) ? "selected" : "") +
+            ">" +
+            b +
+            "</option>",
+        )
+        .join("") +
+      "</select>",
+    chips = (act, options, value) =>
+      '<div class="chips">' +
+      options
+        .map((t, i) =>
+          btn(act + i, t, "", 'aria-pressed="' + (value == i) + '"'),
+        )
+        .join("") +
+      "</div>",
+    toggle = (k, t) =>
+      '<label class="row">' +
+      t +
+      '<input type="checkbox" role="switch" id="' +
+      k +
+      '" ' +
+      (s[k] ? "checked" : "") +
+      "></label>",
+    same = (a, b) => a.length == b.length && a.every((x) => b.includes(x)),
+    now = () => new Date().toLocaleString("es-MX"),
+    esc = (t) =>
+      String(t)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;"),
+    dark = () =>
+      s.theme === 2 ||
+      (!s.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+  function persist() {
+    const next = JSON.stringify(s);
+    if (next !== last && !Olocoons.save(next)) {
+      s = JSON.parse(last);
+      volatile = true;
+      render();
+      note("No se guardó el cambio. Intenta de nuevo.");
+      return false;
     }
-    if (!entries.length) results.append(node("p","No hay registros para este filtro.","muted"));
+    last = next;
+    volatile = false;
+    Olocoons.setDark(dark());
+    return true;
   }
-  search.addEventListener("input",render); filter.addEventListener("change",render);
-  $("detail").replaceChildren(node("h2","Catálogo histórico"),node("p",g.piece_count+" piezas documentadas · "+g.reference_count+" referencias","muted"),node("p",g.research.note,"muted"),controls,count,results);
+  function total() {
+    let docs = A.filter((x) => !x.ref),
+      n = count(docs);
+    return (
+      '<section class="hero"><small>Piezas documentadas</small><div class="row"><div><strong>' +
+      n +
+      "</strong> / " +
+      docs.length +
+      "</div><b>" +
+      Math.round((100 * n) / docs.length) +
+      " %</b></div>" +
+      bar(n, docs.length) +
+      "<p>" +
+      (docs.length - n) +
+      " faltantes · " +
+      (s.ids.length - n) +
+      " referencias marcadas</p></section>"
+    );
+  }
+  function home() {
+    return (
+      total() +
+      '<div class="row"><h1>Generaciones</h1>' +
+      btn("sort", icon(15) + (rev ? "Recientes" : "Por año"), "accent") +
+      '</div><p>Registros disponibles · Portadas faltantes ilustrativas</p><div class="grid">' +
+      (rev ? [...G].reverse() : G)
+        .map((z) => {
+          let n = count(z.items),
+            m = z.items.length;
+          return btn(
+            "g" + G.indexOf(z),
+            '<div class="cover">' +
+              (asset("cover/" + z.id)
+                ? '<img alt="" src="' + asset("cover/" + z.id) + '">'
+                : cover(G.indexOf(z))) +
+              '<span class="year">' +
+              z.year +
+              '</span></div><div class="body"><b>' +
+              z.name +
+              "</b><small>" +
+              (n === m ? "✓ " : "") +
+              n +
+              " de " +
+              m +
+              " </small>" +
+              bar(n, m) +
+              "</div>",
+            "card",
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+  const norm = (t) =>
+    t
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  function results() {
+    let out = "";
+    for (let z of page === 9
+      ? [g]
+      : G.filter((z) => !group || z.id === group)) {
+      for (let k of Object.keys(kinds)) {
+        let list = z.items.filter(
+          (x) =>
+            x.kind === k &&
+            (!kind || kind === k) &&
+            norm(x.name).includes(norm(q.trim())) &&
+            (page === 1 ? on(x) : !filter || on(x) === (filter === 1)),
+        );
+        if (!list.length) continue;
+        out +=
+          "<h2>" +
+          (page === 1 ? z.name + " · " + z.year + " / " : "") +
+          kinds[k] +
+          "</h2><small>" +
+          (list[0].ref ? "Referencias por confirmar" : "Piezas documentadas") +
+          '</small><div style="margin-top:10px" class="grid pieces ' +
+          (s.large ? "large" : "") +
+          '">' +
+          list
+            .map((x) =>
+              btn(
+                "x" + A.indexOf(x),
+                '<div class="stamp">' +
+                  photoFor(x, z) +
+                  "</div><span>" +
+                  esc(x.name) +
+                  '</span><span class="tick">' +
+                  (on(x) ? icon(8, 16) : "") +
+                  "</span>",
+                "tile",
+                'aria-pressed="' +
+                  on(x) +
+                  '" aria-label="' +
+                  esc(x.name) +
+                  " · " +
+                  k +
+                  " · " +
+                  z.year +
+                  " · " +
+                  (on(x) ? "Adquirida" : "Faltante") +
+                  '"',
+              ),
+            )
+            .join("") +
+          "</div>";
+      }
+    }
+    return (
+      out ||
+      '<div class="empty">' +
+        icon(1, 42) +
+        "<h2>" +
+        (page === 1 && !s.ids.length
+          ? "Tu colección empieza aquí"
+          : "Sin coincidencias") +
+        "</h2>" +
+        btn(
+          page === 1 && !s.ids.length ? "p0" : "clear",
+          page === 1 && !s.ids.length
+            ? "Explorar generaciones"
+            : "Limpiar filtros",
+        ) +
+        "</div>"
+    );
+  }
+  function catalog() {
+    let ks = [...new Set(g.items.map((x) => x.kind))];
+    return (
+      (page === 9
+        ? panel(
+            row(
+              g.year + " · " + count(g.items) + " de " + g.items.length,
+              "Marcados",
+            ) + bar(count(g.items), g.items.length),
+          )
+        : "<p>" + "Total de marcas · " + s.ids.length + "</p>") +
+      '<label class="search">' +
+      icon(9) +
+      '<input id="query" type="search" aria-label="Buscar nombre" placeholder="Buscar por nombre" value="' +
+      esc(q) +
+      '"></label>' +
+      (page === 9
+        ? chips("f", ["Todas", "Adquiridas", "Faltantes"], filter) +
+          (ks.length > 1
+            ? select(
+                "kind",
+                "Presentación",
+                [
+                  ["", "Todas las presentaciones"],
+                  ...ks.map((k) => [k, kinds[k]]),
+                ],
+                kind,
+              )
+            : "")
+        : select(
+            "group",
+            "Generación",
+            [
+              ["", "Todas las generaciones"],
+              ...G.map((z) => [z.id, z.name + " · " + z.year]),
+            ],
+            group,
+          )) +
+      '<small>Un toque marca o desmarca. Las iniciales indican fotos pendientes.</small><div id="results">' +
+      results() +
+      "</div>"
+    );
+  }
+  function stats() {
+    let n = G.filter((z) => count(z.items) === z.items.length).length;
+    return (
+      total() +
+      row(n + " al día", G.length - n + " pendientes") +
+      "<p>Solo se mide el catálogo disponible. Las referencias siguen en revisión. Ninguna serie se considera cerrada históricamente.</p>" +
+      G.map((z) => {
+        let m = count(z.items),
+          d = z.items.filter((x) => !x.ref);
+        return panel(
+          row(z.name, z.year) +
+            bar(m, z.items.length) +
+            "<p>" +
+            m +
+            " / " +
+            z.items.length +
+            " marcados · " +
+            Math.round((m * 100) / (s.ids.length || 1)) +
+            " % de tus marcas</p><small>" +
+            count(d) +
+            " de " +
+            d.length +
+            " piezas · " +
+            (m - count(d)) +
+            " referencias marcadas</small>",
+        );
+      }).join("")
+    );
+  }
+  const menu = (i, t, n) => btn("p" + i, icon(n) + t + icon(7), "line"),
+    faq = (a, b) =>
+      "<details><summary>" + a + "</summary><p>" + b + "</p></details>",
+    link = (href, t) =>
+      '<a target="_self" rel="noopener noreferrer" href="' +
+      esc(href) +
+      '">' +
+      t +
+      " ↗</a>",
+    brand =
+      '<div class="brand"><img width="40" height="40" alt="" src="' +
+      logo +
+      '">Olocoons</div>';
+  function profile() {
+    return (
+      panel(
+        '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>En este dispositivo</small></div></div>' +
+          row(s.ids.length + " en colección", "") +
+          bar(s.ids.length, A.length),
+      ) +
+      panel(
+        menu(4, "Ajustes", 10) +
+          menu(5, "Datos y respaldo", 11) +
+          menu(6, "Sincronización", 12) +
+          menu(12, "Catálogo local", 0) +
+          menu(7, "Información", 13) +
+          menu(8, "Ayuda y soporte", 14),
+      ) +
+      "<p>AROMA · v0.3.0 RC1</p>"
+    );
+  }
+  function sync() {
+    return panel(
+      "<b>Modo local</b><p>Google Drive aún no está disponible. Puedes guardar una partida en tu dispositivo.</p>" +
+        btn("p5", "Datos y respaldo"),
+    );
+  }
+
+  function backup() {
+    return (
+      panel(
+        "<b>olocoons.sav</b><p>Último respaldo · " +
+          esc(s.backupTime || "Sin respaldo") +
+          "</p>" +
+          btn("save", "Exportar partida", "primary") +
+          btn("import", "Importar partida"),
+      ) +
+      (s.previous ? btn("undo", "Revisar copia anterior") : "") +
+      btn("reset", "Restablecer colección", "danger")
+    );
+  }
+  const camIcon =
+    '<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2v-10q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>';
+  function navItems(tab) {
+    return [0, 1, 13, 2, 3]
+      .map((i) =>
+        btn(
+          "p" + i,
+          "<span>" +
+            (i === 13 ? camIcon : icon(i)) +
+            "</span>" +
+            (i === 13 ? "Cámara" : i === 1 ? "Colección" : titles[i]),
+          i === 13 ? "lens" : "",
+          (tab === i ? 'aria-current="page" ' : "") +
+            'aria-label="' +
+            (i === 13 ? "Cámara" : titles[i]) +
+            '"',
+        ),
+      )
+      .join("");
+  }
+  const refs = new Map();
+  let targetPic = null;
+  let scan = "",
+    photo = "",
+    info = "",
+    matches = [],
+    job = 0,
+    returnPage = 0,
+    returnY = 0;
+  function clearScan() {
+    job++;
+    targetPic = null;
+    scan = photo = info = "";
+    matches = [];
+  }
+  function cameraBack() {
+    if (scan || photo) {
+      clearScan();
+      render(true);
+    } else {
+      clearScan();
+      page = returnPage;
+      render(true);
+      one("main").scrollTop = returnY;
+    }
+  }
+  function photoFor(x, z) {
+    return asset(x.id)
+      ? '<img alt="" loading="lazy" src="' + asset(x.id) + '">'
+      : stamp(esc(x.name), G.indexOf(z));
+  }
+  function camera() {
+    const inputs = "";
+
+    if (scan === "busy")
+      return '<div class="empty" role="status">Procesando imágenes en el dispositivo…</div>';
+    if (scan === "real") {
+      return (
+        inputs +
+        '<div class="shot">' +
+        ('<img alt="Tu foto" src="' + photo + '">') +
+        "</div><h2>" +
+        (matches.length
+          ? "Posibles coincidencias"
+          : "Sin coincidencias claras") +
+        "</h2><p>" +
+        ("Comparación experimental con " +
+          refs.size +
+          " fotos por color y forma.") +
+        " " +
+        (matches.length
+          ? "Toca una tarjeta para marcar o desmarcar."
+          : "Prueba otra vista con un fondo liso.") +
+        "</p>" +
+        matches
+          .map((x) => {
+            let z = G.find((v) => v.items.includes(x));
+            if (!z) return "";
+            return btn(
+              "x" + A.indexOf(x),
+              photoFor(x, z) +
+                "<div><b>" +
+                esc(x.name) +
+                "</b><small>" +
+                z.name +
+                " · " +
+                z.year +
+                "</small><small>" +
+                kinds[x.kind] +
+                (x.ref ? " · Por confirmar" : "") +
+                "</small><em>" +
+                (on(x) ? "Adquirida" : "Faltante") +
+                '</em></div><span class="tick">' +
+                (on(x) ? icon(8, 16) : "") +
+                "</span>",
+              "match",
+              'aria-pressed="' + on(x) + '"',
+            );
+          })
+          .join("") +
+        btn("rescan", "Escanear otra pieza", "primary") +
+        btn("p0", "Buscar por generación")
+      );
+    }
+    return (
+      inputs +
+      '<div class="tag">Identificar figura</div><p>Fotografía una sola pieza de frente, con buena luz y un fondo liso.</p><div class="finder">' +
+      (photo ? '<img alt="Foto seleccionada" src="' + photo + '">' : "") +
+      '<svg viewBox="0 0 240 210" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 45V23Q8 8 23 8H46 M194 8H217Q232 8 232 23V45M8 165V187Q8 202 23 202H46M194 202H217Q232 202 232 187V165"/>' +
+      (photo
+        ? ""
+        : '<g transform="translate(83 67) scale(3)" color="#c5e86c">' +
+          camIcon +
+          "</g>") +
+      "</svg></div>" +
+      (info ? '<p role="status">' + esc(info) + "</p>" : "") +
+      '<div class="scanActions">' +
+      btn("take", camIcon + "Tomar foto", "primary") +
+      btn("choose", "Elegir foto") +
+      "</div>" +
+      "<p>Comparación experimental · " +
+      A.filter((x) => asset(x.id)).length +
+      " imágenes disponibles. Las fotos se procesan en el dispositivo.</p>"
+    );
+  }
+  async function readPic(file) {
+    if (
+      !file ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+      file.size > 15000000
+    )
+      throw Error();
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement("canvas"),
+      ctx = canvas.getContext("2d", { willReadFrequently: true });
+    canvas.width = canvas.height = 320;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, 320, 320);
+    const k = 320 / Math.max(bitmap.width, bitmap.height),
+      w = bitmap.width * k,
+      h = bitmap.height * k;
+    ctx.drawImage(bitmap, (320 - w) / 2, (320 - h) / 2, w, h);
+    bitmap.close();
+    const image = canvas.toDataURL("image/jpeg", 0.88);
+    const p = ctx.getImageData(0, 0, 320, 320).data;
+    let vec = [];
+    for (let j = 0; j < 16; j++)
+      for (let i = 0; i < 16; i++) {
+        let rgb = [0, 0, 0];
+        for (let y = j * 20; y < j * 20 + 20; y++)
+          for (let x = i * 20; x < i * 20 + 20; x++) {
+            let off = (320 * y + x) * 4;
+            for (let c = 0; c < 3; c++) rgb[c] += p[off + c] / 102000;
+          }
+        vec.push(...rgb);
+      }
+    let mean = vec.reduce((a, b) => a + b, 0) / vec.length;
+    let sd = Math.sqrt(
+      vec.reduce((a, b) => a + (b - mean) ** 2, 0) / vec.length,
+    );
+    if (sd < 0.025) throw Error();
+    return { image, vec };
+  }
+  async function handleFiles(id, files) {
+    const version = ++job;
+    scan = "busy";
+    render(true);
+    try {
+      for (const x of A) {
+        if (job !== version) return;
+        const path = asset(x.id);
+        if (!path || refs.has(x.id)) continue;
+        try {
+          const ref = await readPic(
+            decodePic(
+              Olocoons.reference(path),
+              path.endsWith(".webp")
+                ? "webp"
+                : path.endsWith(".png")
+                  ? "png"
+                  : "jpeg",
+            ),
+          );
+          refs.set(x.id, ref);
+        } catch {}
+      }
+
+      let shot = await readPic(files[0]);
+      if (job !== version) return;
+      targetPic = shot;
+      photo = shot.image;
+      info = "";
+
+      scan = "";
+      if (photo && refs.size) {
+        let target = targetPic;
+        if (job !== version) return;
+        matches = A.filter((x) => refs.has(x.id))
+          .map((x) => ({
+            x,
+            d: Math.sqrt(
+              refs
+                .get(x.id)
+                .vec.reduce((v, c, i) => v + (c - target.vec[i]) ** 2, 0) /
+                target.vec.length,
+            ),
+          }))
+          .filter((r) => r.d < 0.29)
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 5)
+          .map((r) => r.x);
+        scan = "real";
+      } else if (photo)
+        info = "Faltan imágenes de referencia para comparar esta foto.";
+    } catch {
+      if (job !== version) return;
+      scan = "";
+      info = "Usa una imagen JPG, PNG o WebP con contraste, de hasta 15 MB.";
+    }
+    render(true);
+  }
+  function decodePic(raw, kind) {
+    const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
+    return new Blob([bytes], { type: "image/" + kind });
+  }
+  window.aromaResult = (type, value) => {
+    if (type === "error") return note(value);
+    if (type === "photo" && page === 13)
+      return handleFiles("choose", [decodePic(value, "jpeg")]);
+    if (type === "saved") {
+      s.backupTime = now();
+      persist();
+      render();
+      return note("Partida exportada");
+    }
+    if (type === "import") {
+      try {
+        const r = JSON.parse(value);
+        if (r.format !== "olocoons" || r.version !== 1)
+          return note("Partida incompatible");
+        if (
+          !Array.isArray(r.ids) ||
+          new Set(r.ids).size !== r.ids.length ||
+          !r.ids.every((id) => A.some((x) => x.id === id))
+        )
+          return note("Partida inválida o catálogo incompatible");
+        compare({
+          ids: r.ids,
+          time: typeof r.time === "string" ? r.time.slice(0, 45) : "",
+        });
+      } catch {
+        return note("Archivo inválido");
+      }
+    }
+  };
+  function content() {
+    if (page === 13) return camera();
+    switch (page) {
+      case 0:
+        return home();
+      case 1:
+      case 9:
+        return catalog();
+      case 2:
+        return stats();
+      case 3:
+        return profile();
+      case 4:
+        return (
+          "<h2>Apariencia</h2>" +
+          chips("t", themes, s.theme) +
+          panel(
+            toggle("large", "Tarjetas grandes") +
+              toggle("haptic", "Respuesta háptica") +
+              toggle("reduce", "Reducir movimiento"),
+          ) +
+          "<p>La vibración depende del dispositivo.</p>"
+        );
+      case 5:
+        return backup();
+      case 6:
+        return sync();
+      case 7:
+        return (
+          panel(
+            brand +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              link(repo, "Repositorio") +
+              "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
+          ) +
+          panel(
+            faq(
+              "Créditos de imágenes",
+              "Icono del proyecto. Portadas conceptuales y monogramas AROMA. Las imágenes en revisión son de uso privado. No distribuir.",
+            ) +
+              faq(
+                "Fuentes históricas",
+                G.map((z) =>
+                  /^https:\/\//.test(z.source)
+                    ? link(z.source, z.name + " " + z.year)
+                    : z.name,
+                ).join(""),
+              ) +
+              faq(
+                "Licencias de terceros",
+                "Rust, SQLite y dependencias Android. Inventario de licencias pendiente de verificación para distribución.",
+              ) +
+              faq(
+                "Historial",
+                "RC1 · auditoría del catálogo. RC2 · medios locales. RC3 · vista previa privada. RC1 de 0.3 · selección, cámara y respaldo local.",
+              ),
+          )
+        );
+      case 8:
+        return (
+          panel(
+            faq(
+              "¿Cómo registro una pieza?",
+              "Entra en su generación y tócala. Vuelve a tocarla para quitar la marca.",
+            ) +
+              faq(
+                "¿Cómo guardo una partida?",
+                "En Mi perfil abre Datos y respaldo y elige Exportar partida.",
+              ) +
+              faq(
+                "¿Cómo recupero mis datos?",
+                "Importa una partida, revisa las diferencias y confirma solo si deseas reemplazar tu selección.",
+              ) +
+              faq(
+                "¿Necesito internet?",
+                "Puedes consultar y marcar sin cuenta. Drive aún no está disponible.",
+              ) +
+              faq(
+                "¿Qué significa referencia?",
+                "Hay un registro histórico, pero falta verificar la pieza física. Se cuenta por separado.",
+              ),
+          ) +
+          "<h2>Reportar en GitHub</h2>" +
+          ["Imagen incorrecta", "Pieza faltante", "Problema técnico"]
+            .map((t) =>
+              link(repo + "/issues/new?title=" + encodeURIComponent(t), t),
+            )
+            .join("") +
+          "<small>Requiere conexión. No incluyas datos personales.</small>"
+        );
+
+      case 12:
+        return (
+          panel(
+            "<b>Catálogo integrado · Esquema 1</b><p>" +
+              G.length +
+              " generaciones · " +
+              A.length +
+              " registros</p><small>Actualización con el APK. Las marcas se conservan por identificador.</small>",
+          ) +
+          panel(
+            "<b>Imágenes · " +
+              Object.keys(media).length +
+              "</b><p>" +
+              (Object.values(media).some((x) => x.rights === "pendiente")
+                ? "Revisión privada · Derechos pendientes. No distribuir."
+                : "Recursos integrados.") +
+              "</p>",
+          ) +
+          panel(
+            G.map((z) =>
+              faq(
+                z.name + " · " + z.year,
+                z.items
+                  .map(
+                    (x) =>
+                      "<b>" +
+                      esc(x.name) +
+                      "</b> · " +
+                      esc(x.note) +
+                      "<br>" +
+                      esc(media[x.id]?.credit || "") +
+                      " " +
+                      esc(x.source),
+                  )
+                  .join("<br><br>"),
+              ),
+            ).join(""),
+          )
+        );
+    }
+  }
+  function render(reset = false) {
+    let y = reset ? 0 : one("main")?.scrollTop || 0,
+      tab = page === 13 ? 13 : page === 9 ? 0 : page > 3 ? 3 : page,
+      welcome = [10, 11].includes(page);
+    root.innerHTML =
+      '<div lang="es" class="app ' +
+      (dark() ? "dark " : "") +
+      (s.reduce ? "reduce" : "") +
+      '"><main tabindex="-1">' +
+      (page === 11
+        ? ""
+        : '<div class="top">' +
+          (page === 0 || welcome
+            ? brand
+            : (page > 3
+                ? btn("back", icon(6), "icon", 'aria-label="Volver"')
+                : "") +
+              '<h1 style="flex:1" tabindex="-1">' +
+              (page === 9 ? g.name : titles[page]) +
+              "</h1>") +
+          btn(
+            "theme",
+            icon(dark() ? 5 : 4),
+            "icon",
+            'aria-label="Cambiar tema"',
+          ) +
+          "</div>") +
+      (volatile
+        ? '<p role="alert">No se pudo guardar. Se conserva el último estado.</p>'
+        : "") +
+      content() +
+      "</main>" +
+      (welcome
+        ? ""
+        : '<nav aria-label="Secciones">' + navItems(tab) + "</nav>") +
+      '<dialog aria-labelledby="question"></dialog><div role="status" aria-live="polite"></div></div>';
+    one("main").scrollTop = y;
+    if (reset) (one("h1") || one("main")).focus({ preventScroll: true });
+  }
+  function go(n) {
+    if (n === 13) {
+      if (page === 13) return;
+      returnPage = page;
+      returnY = one("main").scrollTop;
+      page = 13;
+      render(true);
+      return;
+    }
+    if (page === 13) clearScan();
+    if (page === 0) homeY = one("main").scrollTop;
+    let restore = page === 9 && n === 0;
+    page = n;
+    filter = 0;
+    q = group = kind = "";
+    render(true);
+    if (restore) one("main").scrollTop = homeY;
+  }
+  function note(t) {
+    let el = one("[role=status]");
+    el.className = "notice";
+    el.textContent = t;
+    setTimeout(() => el.remove(), 2500);
+  }
+  function ask(t, body, ok = "", fn = () => {}) {
+    pending = fn;
+    let d = one("dialog");
+    d.innerHTML =
+      '<h2 id="question">' +
+      t +
+      "</h2><p>" +
+      body +
+      "</p>" +
+      btn("cancel", ok ? "Cancelar" : "Cerrar") +
+      (ok ? btn("confirm", ok, "primary") : "");
+    d.showModal();
+  }
+  function compare(r) {
+    if (!r) return note("Primero genera un respaldo");
+    if (same(r.ids, s.ids)) return note("Partida idéntica. Sin cambios.");
+    let diff = (a, b) =>
+      a
+        .filter((x) => !b.includes(x))
+        .map((id) => {
+          let x = A.find((v) => v.id === id);
+          if (!x) return "Registro pendiente";
+          return (
+            esc(x.name) +
+            " · " +
+            x.kind +
+            " " +
+            G.find((z) => z.items.includes(x))?.year
+          );
+        })
+        .join(", ") || "Ninguna";
+    ask(
+      "Partida diferente",
+      "olocoons.sav · " +
+        esc(r.time) +
+        "<br>Local · " +
+        s.ids.length +
+        " marcas<br>" +
+        "Respaldo" +
+        " · " +
+        r.ids.length +
+        " marcas<br>Se agregan · " +
+        diff(r.ids, s.ids) +
+        "<br>Se quitan · " +
+        diff(s.ids, r.ids) +
+        "<br>Guardaremos una copia anterior.",
+      "Reemplazar local",
+      () => {
+        s.previous = { ids: [...s.ids], time: now() };
+        s.ids = [...r.ids];
+        if (!persist()) return;
+        render();
+        note("Recuperación exitosa");
+      },
+    );
+  }
+
+  function act(a) {
+    if (page === 13) {
+      if (a === "back") return cameraBack();
+      if (a === "take" || a === "choose")
+        return Olocoons.action(a === "take" ? 1 : 2, "");
+      if (a === "rescan") {
+        clearScan();
+        return render(true);
+      }
+    }
+    let n = Number(a.slice(1));
+    if (/^p\d+$/.test(a)) return go(n);
+    if (/^g\d+$/.test(a)) {
+      g = G[n];
+      return go(9);
+    }
+    if (/^x\d+$/.test(a)) {
+      let x = A[n];
+      s.ids = on(x) ? s.ids.filter((y) => y !== x.id) : [...s.ids, x.id];
+      if (s.haptic) Olocoons.haptic();
+
+      if (!persist()) return;
+      let focused = shadow.activeElement?.dataset.act === a;
+      render();
+      if (focused)
+        (one('[data-act="' + a + '"]') || one(".tile") || one("h1")).focus({
+          preventScroll: true,
+        });
+      one("[role=status]").style.cssText =
+        "position:absolute;clip-path:inset(100%)";
+      one("[role=status]").textContent =
+        x.name +
+        (on(x) ? " adquirida" : " faltante") +
+        " · " +
+        s.ids.length +
+        " marcas";
+      return;
+    }
+    if (/^f\d$/.test(a)) filter = n;
+    if (/^t\d$/.test(a)) s.theme = n;
+    switch (a) {
+      case "theme":
+        s.theme = dark() ? 1 : 2;
+        break;
+      case "back":
+        return go(page === 9 ? 0 : 3);
+      case "sort":
+        rev = !rev;
+        break;
+      case "clear":
+        q = group = kind = "";
+        filter = 0;
+        break;
+      case "cancel":
+        return one("dialog").close();
+      case "confirm":
+        one("dialog").close();
+        return pending?.();
+
+      case "save":
+        return Olocoons.action(
+          3,
+          JSON.stringify({
+            format: "olocoons",
+            version: 1,
+            ids: s.ids,
+            time: now(),
+          }),
+        );
+      case "import":
+        return Olocoons.action(4, "");
+      case "undo":
+        return compare(s.previous);
+
+      case "reset":
+        return ask(
+          "¿Restablecer la colección?",
+          "Se quitarán todas tus marcas locales. Se conservará una copia anterior.",
+          "Quitar todas las marcas",
+          () => {
+            s.previous = { ids: [...s.ids], time: now() };
+            s.ids = [];
+            if (!persist()) return;
+            render();
+            note("Colección restablecida");
+          },
+        );
+    }
+    persist();
+    render();
+  }
+  root.onclick = (e) => {
+    let b = e.target.closest("button[data-act]");
+    if (b) act(b.dataset.act);
+  };
+  root.oninput = (e) => {
+    if (e.target.id === "query") {
+      q = e.target.value;
+      one("#results").innerHTML = results();
+    }
+  };
+  root.onchange = (e) => {
+    const { id, value, checked } = e.target;
+    if (id === "group") group = value;
+    else if (id === "kind") kind = value;
+    else if (["haptic", "large", "reduce"].includes(id)) s[id] = checked;
+    else return;
+    persist();
+    render();
+  };
+  root.onkeydown = (e) => {
+    if (e.key === "Escape" && page === 13) return cameraBack();
+    if (e.key === "Escape" && !one("dialog").open && page)
+      go(page === 9 || page < 4 ? 0 : 3);
+  };
+  window.backToGenerations = () => {
+    if (one("dialog")?.open) {
+      one("dialog").close();
+      return true;
+    }
+    if (page === 13) {
+      cameraBack();
+      return true;
+    }
+    if (!page) return false;
+    go(page === 9 || page < 4 ? 0 : 3);
+    return true;
+  };
+  const mq = matchMedia("(prefers-color-scheme:dark)");
+  mq.addEventListener("change", () => {
+    if (!s.theme) {
+      Olocoons.setDark(dark());
+      render();
+    }
+  });
+  Olocoons.setDark(dark());
   render();
 }
-window.backToGenerations = () => {
-  if (!selected) return false;
-  selected = null;
-  $("title").textContent = "Generaciones";
-  $("intro").textContent = "Explora la historia de tu colección.";
-  $("grid").hidden = false;
-  $("back").hidden = true;
-  $("detail").hidden = true;
-  return true;
-};
-$("back").addEventListener("click",window.backToGenerations);
+
 try {
-  theme(Olocoons.dark());
-  $("theme").addEventListener("click", () => {
-    const dark = document.documentElement.dataset.theme !== "dark";
-    Olocoons.setDark(dark); theme(dark);
-  });
-  const data = JSON.parse(Olocoons.catalog());
-  if (data.error) throw Error(data.error);
-  for (const g of data.generations) {
-    const card = node("button",undefined,"generation");
-    const cover = visual("cover/"+g.id,String(g.year)+" · Portada pendiente","cover");
-    const body = node("div",undefined,"body");
-    body.append(node("strong",g.name),node("span",g.piece_count+" piezas · "+g.reference_count+" referencias"),node("span","Ver catálogo ›"));
-    if(media["cover/"+g.id]) body.append(node("span",media["cover/"+g.id].rights==="pendiente"?"Portada en revisión":"Portada: "+media["cover/"+g.id].credit));
-    card.append(cover,body);
-    card.addEventListener("click",()=>openGeneration(g));
-    $("grid").append(card);
-  }
-} catch(e) { $("error").textContent = "No se pudo cargar el catálogo local. " + e.message; }
+  mount(document.querySelector("#host"));
+} catch (e) {
+  document.body.style.color = "white";
+  document.body.textContent =
+    "No se pudo abrir el catálogo local. Reinicia la aplicación.";
+}

@@ -2,6 +2,16 @@
 
 APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
+## v0.3.0 RC1 — AROMA
+
+- Cinco accesos alineados. Generaciones, Colección, Cámara, Estadísticas y Mi perfil.
+- Cada tarjeta alterna una adquisición. Rust valida los IDs y guarda la colección y las preferencias en SQLite. Las referencias históricas tienen un conteo separado.
+- El buscador visual experimental compara hasta cinco candidatos usando color y disposición espacial. Utiliza la miniatura de la cámara del sistema o una imagen elegida con el selector de Android. La búsqueda solo considera registros con imagen local. Una coincidencia nunca registra la adquisición por sí sola.
+- Datos y respaldo permite crear e importar olocoons.sav mediante el selector de documentos. La restauración requiere confirmación. No hay sesión de Google ni sincronización remota en esta versión.
+- Para el paquete privado de Olorocos, coloca la carpeta media-local de la importación junto a Cargo.toml, conserva el manifiesto de revisión y usa el parámetro -VistaPreviaImagenes. La portada y las 20 imágenes de personajes no se distribuyen desde GitHub.
+- La compilación local con Docker conserva el identificador y la firma de tu entorno. Una APK de evaluación firmada por separado con el sufijo .preview usa datos aislados. Para trasladar el avance entre instalaciones compatibles exporta e importa una partida.
+- Pruebas pendientes en dispositivo físico: WebView actualizado, tema de Android, botones de retroceso, cámara, comparación con figuras físicas, almacenamiento y restauración con el proveedor de documentos del teléfono.
+
 ## v0.2.0 RC3 — primera colección visual en revisión privada
 
 Soporte explícito de manifiestos locales pendientes, excluidos de compilación normal. Usar `-VistaPreviaImagenes` para un APK privado separado en `dist/android/preview/`. Las imágenes de Olorocos 2002 se entregan por ZIP local, no en GitHub. Prueba física pendiente.
@@ -32,8 +42,8 @@ La imagen se prepara automáticamente con SDK 35, NDK 28.2, JDK 17, Gradle 8.11.
 
 Salida: dist/android/Olocoons.apk y SHA-256. La firma debug se guarda en %LOCALAPPDATA%\Olocoons-Collection-Manager\android-firma; conservar en privado para actualizar instalaciones.
 
-Esta base todavía requiere compilación y prueba física. No es una publicación de Play Store. El target SDK 34 es provisional para la prueba inicial; compile SDK 35. Cargo.lock pendiente de fijar tras la primera resolución local.
+Esta base todavía requiere compilación y prueba física. No es una publicación de Play Store. El target SDK 34 es provisional para la prueba inicial; compile SDK 35. Cargo.lock incluido desde la RC1 de v0.3.0.
 
 ## Siguiente etapa
 
-Auditar generaciones y figuras, recuperar imágenes autorizadas, completar adquisiciones y respaldo SAV.
+Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizadas y medir la precisión de la cámara por generación.
