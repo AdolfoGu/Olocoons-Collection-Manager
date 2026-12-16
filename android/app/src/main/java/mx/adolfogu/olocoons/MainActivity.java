@@ -2,6 +2,15 @@ package mx.adolfogu.olocoons;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ContentValues;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.media.MediaScannerConnection;
+import android.Manifest;
+import android.annotation.TargetApi;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.provider.MediaStore;
@@ -22,9 +31,101 @@ public final class MainActivity extends Activity {
     private WebView web;
     private static native boolean nativeSave(String path,String json);
     private String pendingSave;
-    private boolean checklistPicker;
     private boolean checklistPreparing;
-    private File checklistFile(){ return new File(getCacheDir(),"aroma-checklist.png"); }
+    private String pendingChecklistData;
+    private String pendingChecklistName;
+    private static final int CHECKLIST_PERMISSION=51;
+    private void checklistFailure(String message){
+        checklistPreparing=false;
+        respond("checklist_error",message);
+    }
+    private void checklistReady(Uri uri,String name){
+        checklistPreparing=false;
+        if(isFinishing()||isDestroyed())return;
+        respond("checklist_saved","Descargas/Olocoons/"+name);
+        if(uri==null){
+            respond("checklist_share_error","PNG guardado en Descargas/Olocoons. No se pudo abrir el menú de compartir.");
+            return;
+        }
+        Intent send=new Intent(Intent.ACTION_SEND);
+        send.setType("image/png");
+        send.putExtra(Intent.EXTRA_STREAM,uri);
+        send.setClipData(ClipData.newUri(getContentResolver(),name,uri));
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try{
+            Intent chooser=Intent.createChooser(send,"Compartir checklist");
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(chooser);
+        }catch(RuntimeException e){
+            respond("checklist_share_error","PNG guardado en Descargas/Olocoons. No hay una aplicación disponible para compartir.");
+        }
+    }
+    @TargetApi(29)
+    private Uri saveModernChecklist(byte[] png,String name) throws IOException{
+        ContentValues values=new ContentValues();
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME,name);
+        values.put(MediaStore.MediaColumns.MIME_TYPE,"image/png");
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/Olocoons/");
+        values.put(MediaStore.MediaColumns.IS_PENDING,1);
+        Uri uri=getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
+        if(uri==null)throw new IOException();
+        boolean complete=false;
+        try{
+            try(OutputStream out=getContentResolver().openOutputStream(uri,"w")){
+                if(out==null)throw new IOException();
+                out.write(png);
+            }
+            ContentValues published=new ContentValues();
+            published.put(MediaStore.MediaColumns.IS_PENDING,0);
+            if(getContentResolver().update(uri,published,null,null)<=0)throw new IOException();
+            complete=true;
+            return uri;
+        }finally{
+            if(!complete)try{getContentResolver().delete(uri,null,null);}catch(RuntimeException ignored){}
+        }
+    }
+    @SuppressWarnings("deprecation")
+    private void saveLegacyChecklist(byte[] png,String name) throws IOException{
+        File dir=new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),"Olocoons");
+        if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException();
+        File file=new File(dir,name);
+        if(!file.createNewFile())throw new IOException();
+        boolean complete=false;
+        try{
+            try(FileOutputStream out=new FileOutputStream(file)){out.write(png);}
+            complete=true;
+        }finally{if(!complete)file.delete();}
+        try{
+            MediaScannerConnection.scanFile(this,new String[]{file.getAbsolutePath()},new String[]{"image/png"},
+                (path,uri)->runOnUiThread(()->checklistReady(uri,name)));
+        }catch(RuntimeException e){runOnUiThread(()->checklistReady(null,name));}
+    }
+    private void writeChecklist(String encoded,String name){
+        new Thread(()->{
+            try{
+                byte[] png=Base64.decode(encoded,Base64.NO_WRAP);
+                if(png.length<24||png.length>18000000||png[0]!=(byte)137||png[1]!=80||png[2]!=78||png[3]!=71||png[4]!=13||png[5]!=10||png[6]!=26||png[7]!=10)throw new IOException();
+                BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
+                BitmapFactory.decodeByteArray(png,0,png.length,options);
+                if(options.outWidth<=0||options.outHeight<=0||(long)options.outWidth*options.outHeight>16000000L||!"image/png".equals(options.outMimeType))throw new IOException();
+                String unique=name.substring(0,name.length()-4)+"-"+new java.text.SimpleDateFormat("yyyyMMdd-HHmmss",java.util.Locale.ROOT).format(new java.util.Date())+"-"+java.util.UUID.randomUUID().toString().substring(0,8)+".png";
+                if(Build.VERSION.SDK_INT>=29){
+                    Uri uri=saveModernChecklist(png,unique);
+                    runOnUiThread(()->checklistReady(uri,unique));
+                }else saveLegacyChecklist(png,unique);
+            }catch(Exception e){runOnUiThread(()->checklistFailure("No se pudo guardar el checklist en Descargas. Revisa el espacio y los permisos."));}
+        }).start();
+    }
+    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(request,permissions,results);
+        if(request!=CHECKLIST_PERMISSION)return;
+        String encoded=pendingChecklistData,name=pendingChecklistName;
+        pendingChecklistData=null;pendingChecklistName=null;
+        if(encoded==null||name==null||results.length==0||results[0]!=PackageManager.PERMISSION_GRANTED){
+            checklistFailure("Permite guardar archivos para exportar a Descargas en Android 8 o 9.");return;
+        }
+        writeChecklist(encoded,name);
+    }
     private void respond(String event,String data) {
         if(web!=null && HOME.equals(web.getUrl()))
             web.evaluateJavascript("window.aromaResult("+JSONObject.quote(event)+","+JSONObject.quote(data)+")",null);
@@ -54,23 +155,6 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if(request==5){
-            checklistPicker=false;
-            final File file=checklistFile();
-            if(result!=RESULT_OK||data==null){file.delete();respond("checklist_cancelled","");return;}
-            new Thread(()->{
-                try{
-                    if(data.getData()==null||!"content".equals(data.getData().getScheme()))throw new IOException();
-                    try(InputStream in=new FileInputStream(file);OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
-                        if(out==null)throw new IOException();
-                        byte[] buf=new byte[8192];int n;
-                        while((n=in.read(buf))!=-1)out.write(buf,0,n);
-                    }
-                    runOnUiThread(()->respond("checklist_saved",""));
-                }catch(Exception e){runOnUiThread(()->respond("checklist_error","No se pudo guardar el PNG."));}
-                finally{file.delete();}
-            }).start();return;
-        }
         final String backup=pendingSave;pendingSave=null;
         if(result!=RESULT_OK||data==null)return;
         new Thread(()->{
@@ -116,7 +200,6 @@ public final class MainActivity extends Activity {
     }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        checklistPicker=state!=null&&state.getBoolean("checklistPicker",false);
         applyTheme(getPreferences(0).getBoolean("dark",false));
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
@@ -145,30 +228,17 @@ public final class MainActivity extends Activity {
                 if(code>=1&&code<=4&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
             }
             @JavascriptInterface public void exportChecklist(String encoded,String name){
-                if(encoded==null||encoded.length()>24000000||name==null||!name.matches("checklist-[a-z0-9-]+[.]png")){
+                if(encoded==null||encoded.length()>24000000||name==null||name.length()>100||!name.matches("checklist-[a-z0-9-]+[.]png")){
                     runOnUiThread(()->respond("checklist_error","Checklist inválido o demasiado grande."));return;
                 }
                 runOnUiThread(()->{
-                    if(checklistPicker||checklistPreparing){respond("checklist_error","Ya hay un checklist en proceso.");return;}
+                    if(isFinishing()||isDestroyed())return;
+                    if(checklistPreparing)return;
                     checklistPreparing=true;
-                    new Thread(()->{
-                        try{
-                            byte[] png=Base64.decode(encoded,Base64.NO_WRAP);
-                            if(png.length<24||png.length>18000000||png[0]!=(byte)137||png[1]!=80||png[2]!=78||png[3]!=71||png[4]!=13||png[5]!=10||png[6]!=26||png[7]!=10)throw new IOException();
-                            BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
-                            BitmapFactory.decodeByteArray(png,0,png.length,options);
-                            if(options.outWidth<=0||options.outHeight<=0||(long)options.outWidth*options.outHeight>16000000L||!"image/png".equals(options.outMimeType))throw new IOException();
-                            try(OutputStream out=new FileOutputStream(checklistFile())){out.write(png);}
-                            runOnUiThread(()->{
-                                checklistPreparing=false;
-                                if(isFinishing()||isDestroyed()){checklistFile().delete();return;}
-                                Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                                i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("image/png");i.putExtra(Intent.EXTRA_TITLE,name);
-                                try{checklistPicker=true;startActivityForResult(i,5);}
-                                catch(RuntimeException e){checklistPicker=false;checklistFile().delete();respond("checklist_error","Selector de archivos no disponible.");}
-                            });
-                        }catch(Exception e){checklistFile().delete();runOnUiThread(()->{checklistPreparing=false;respond("checklist_error","No se pudo preparar el PNG.");});}
-                    }).start();
+                    if(Build.VERSION.SDK_INT<29&&checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)!=PackageManager.PERMISSION_GRANTED){
+                        pendingChecklistData=encoded;pendingChecklistName=name;
+                        requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},CHECKLIST_PERMISSION);
+                    }else writeChecklist(encoded,name);
                 });
             }
             @JavascriptInterface public void haptic(){runOnUiThread(()->web.performHapticFeedback(1));}
@@ -187,10 +257,6 @@ public final class MainActivity extends Activity {
         if (parent != null) parent.mkdirs();
         setContentView(web);
         web.loadUrl(HOME);
-    }
-    @Override protected void onSaveInstanceState(Bundle state){
-        state.putBoolean("checklistPicker",checklistPicker);
-        super.onSaveInstanceState(state);
     }
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.backToGenerations ? window.backToGenerations() : false", result -> {

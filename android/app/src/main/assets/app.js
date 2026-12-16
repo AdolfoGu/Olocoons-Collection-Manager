@@ -416,11 +416,11 @@ function mount(root) {
       choices.map(([title,subtitle,i])=>btn("cs"+i,icon(i===2?1:0,22)+'<span><b>'+esc(title)+'</b><small>'+esc(subtitle)+'</small></span><span class="choice-dot"></span>',"check-option",'aria-pressed="'+(checklistScope===i)+'" '+(checklistBusy?"disabled":""))).join("") +
       '</div><small>ESTILO DE LA IMAGEN</small><div class="grid checklist-styles">' +
       ["Check en las que tengo","Faltantes en gris"].map((label,i)=>btn("ct"+i,'<div class="style-sample '+(i?"gray":"checks")+'">'+Array.from({length:6},(_,n)=>'<span class="'+(n%3===1?"missing":"owned")+'">'+(i===0&&n%3!==1?"✓":"")+'</span>').join("")+'</div><b>'+label+'</b>',"check-style",'aria-pressed="'+(checklistStyle===i)+'" '+(checklistBusy?"disabled":""))).join("") +
-      '</div><p>Se genera un PNG local con las imágenes disponibles. Las piezas sin imagen conservan su nombre.</p><p>Si contiene recursos en revisión, la imagen es de uso privado.</p>' +
+      '</div><p>El PNG se guarda automáticamente en Descargas/Olocoons y después puedes compartirlo con las aplicaciones de tu dispositivo. Las piezas sin imagen conservan su nombre.</p><p>Si contiene recursos en revisión, la imagen es de uso privado.</p>' +
       '</div>';
   }
   function checklistFooter() {
-    return '<div class="checklist-footer">'+btn("exportcheck",checklistBusy?"Generando…":"Guardar checklist PNG","primary",checklistBusy||!checklistItems().length?"disabled":"")+'</div>';
+    return '<div class="checklist-footer">'+btn("exportcheck",checklistBusy?"Generando…":"Guardar y compartir PNG","primary",checklistBusy||!checklistItems().length?"disabled":"")+'</div>';
   }
   function checklistBack() {
     page=9;render(true);one("main").scrollTop=checklistY;
@@ -530,7 +530,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC7</p>"
+      "<p>AROMA · v0.3.0 RC8</p>"
     );
   }
   function sync() {
@@ -779,10 +779,10 @@ function mount(root) {
     return new Blob([bytes], { type: "image/" + kind });
   }
   window.aromaResult = (type, value) => {
-    if (["checklist_saved","checklist_cancelled","checklist_error"].includes(type)) {
+    if (["checklist_saved","checklist_share_error","checklist_error"].includes(type)) {
       checklistBusy=false;
       if(page===14)render();
-      if(type!=="checklist_cancelled")note(type==="checklist_saved"?"Checklist guardado":value);
+      note(type==="checklist_saved"?"Guardado en Descargas/Olocoons":value);
       return;
     }
     if (type === "error") return note(value);
@@ -846,7 +846,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC7<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC8<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -1008,9 +1008,11 @@ function mount(root) {
   }
   function note(t) {
     let el = one("[role=status]");
+    if (!el) { el = document.createElement("div"); el.setAttribute("role","status"); el.setAttribute("aria-live","polite"); one(".app").appendChild(el); }
     el.className = "notice";
     el.textContent = t;
-    setTimeout(() => el.remove(), 2500);
+    clearTimeout(clock);
+    clock = setTimeout(() => { el.className = ""; el.textContent = ""; }, 3500);
   }
   function ask(t, body, ok = "", fn = () => {}) {
     pending = fn;

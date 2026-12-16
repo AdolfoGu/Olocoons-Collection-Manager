@@ -83,3 +83,8 @@ La guía comunitaria de 23 figuras aportada por el coleccionista permite añadir
 ### v0.3.0 RC7 — checklist visual y navegación por presentación
 
 Catálogo sin buscador interno, filtros Todas/Adquiridas/Faltantes y avance global de la generación. Mi colección conserva su búsqueda. Navegador inferior solo cuando hay más de una presentación real, por ejemplo figuras/llaveros en O2 2023. El accesorio Olorroca sigue en la cuadrícula de O2 2004. Checklist PNG local: generación completa, presentación activa (si aplica) o faltantes; estilos check y faltantes en gris. Guardado por selector Android, sin permisos nuevos ni servicios externos. No modifica adquisiciones ni admite duplicados. Las imágenes pendientes de derechos llevan aviso de revisión privada. Incluye RC5/RC6. Validación de dispositivo pendiente.
+
+
+### v0.3.0 RC8 — guardar y compartir checklist
+
+El PNG se guarda automáticamente en Descargas/Olocoons con fecha y sufijo único, después se abre el selector nativo ACTION_SEND de Android con URI de contenido y permiso temporal de lectura. Cancelar compartir no elimina el PNG. Android 10+ usa MediaStore.Downloads e IS_PENDING, sin permisos de almacenamiento; Android 8/9 solicita únicamente WRITE_EXTERNAL_STORAGE con maxSdkVersion 28 y usa MediaScannerConnection. Si no se puede compartir, se conserva el archivo guardado. Sin servicios externos ni cambios en SQLite, SAV, catálogo o imágenes. Los avisos de revisión privada permanecen. Compilación y validación física pendientes.
