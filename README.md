@@ -78,3 +78,8 @@ La guía comunitaria de 23 figuras aportada por el coleccionista permite añadir
 ### v0.3.0 RC6 — Misión Tierra 07
 
 23 figuras según la guía comunitaria aportada por el coleccionista, con 14 nuevos IDs y los nueve anteriores intactos. Elektrón y Zotrón conservan los identificadores electron y zotron. Cuadrícula simplificada, contadores dinámicos y adquisiciones independientes de otras generaciones. 158 registros históricos y 155 tarjetas visibles. Imágenes locales privadas, no distribuidas por GitHub. Incluye RC5 de O3; validación física pendiente.
+
+
+### v0.3.0 RC7 — checklist visual y navegación por presentación
+
+Catálogo sin buscador interno, filtros Todas/Adquiridas/Faltantes y avance global de la generación. Mi colección conserva su búsqueda. Navegador inferior solo cuando hay más de una presentación real, por ejemplo figuras/llaveros en O2 2023. El accesorio Olorroca sigue en la cuadrícula de O2 2004. Checklist PNG local: generación completa, presentación activa (si aplica) o faltantes; estilos check y faltantes en gris. Guardado por selector Android, sin permisos nuevos ni servicios externos. No modifica adquisiciones ni admite duplicados. Las imágenes pendientes de derechos llevan aviso de revisión privada. Incluye RC5/RC6. Validación de dispositivo pendiente.

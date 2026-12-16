@@ -22,6 +22,9 @@ public final class MainActivity extends Activity {
     private WebView web;
     private static native boolean nativeSave(String path,String json);
     private String pendingSave;
+    private boolean checklistPicker;
+    private boolean checklistPreparing;
+    private File checklistFile(){ return new File(getCacheDir(),"aroma-checklist.png"); }
     private void respond(String event,String data) {
         if(web!=null && HOME.equals(web.getUrl()))
             web.evaluateJavascript("window.aromaResult("+JSONObject.quote(event)+","+JSONObject.quote(data)+")",null);
@@ -51,6 +54,23 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==5){
+            checklistPicker=false;
+            final File file=checklistFile();
+            if(result!=RESULT_OK||data==null){file.delete();respond("checklist_cancelled","");return;}
+            new Thread(()->{
+                try{
+                    if(data.getData()==null||!"content".equals(data.getData().getScheme()))throw new IOException();
+                    try(InputStream in=new FileInputStream(file);OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
+                        if(out==null)throw new IOException();
+                        byte[] buf=new byte[8192];int n;
+                        while((n=in.read(buf))!=-1)out.write(buf,0,n);
+                    }
+                    runOnUiThread(()->respond("checklist_saved",""));
+                }catch(Exception e){runOnUiThread(()->respond("checklist_error","No se pudo guardar el PNG."));}
+                finally{file.delete();}
+            }).start();return;
+        }
         final String backup=pendingSave;pendingSave=null;
         if(result!=RESULT_OK||data==null)return;
         new Thread(()->{
@@ -96,6 +116,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        checklistPicker=state!=null&&state.getBoolean("checklistPicker",false);
         applyTheme(getPreferences(0).getBoolean("dark",false));
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
@@ -123,6 +144,33 @@ public final class MainActivity extends Activity {
             @JavascriptInterface public void action(int code,String data){
                 if(code>=1&&code<=4&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
             }
+            @JavascriptInterface public void exportChecklist(String encoded,String name){
+                if(encoded==null||encoded.length()>24000000||name==null||!name.matches("checklist-[a-z0-9-]+[.]png")){
+                    runOnUiThread(()->respond("checklist_error","Checklist inválido o demasiado grande."));return;
+                }
+                runOnUiThread(()->{
+                    if(checklistPicker||checklistPreparing){respond("checklist_error","Ya hay un checklist en proceso.");return;}
+                    checklistPreparing=true;
+                    new Thread(()->{
+                        try{
+                            byte[] png=Base64.decode(encoded,Base64.NO_WRAP);
+                            if(png.length<24||png.length>18000000||png[0]!=(byte)137||png[1]!=80||png[2]!=78||png[3]!=71||png[4]!=13||png[5]!=10||png[6]!=26||png[7]!=10)throw new IOException();
+                            BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
+                            BitmapFactory.decodeByteArray(png,0,png.length,options);
+                            if(options.outWidth<=0||options.outHeight<=0||(long)options.outWidth*options.outHeight>16000000L||!"image/png".equals(options.outMimeType))throw new IOException();
+                            try(OutputStream out=new FileOutputStream(checklistFile())){out.write(png);}
+                            runOnUiThread(()->{
+                                checklistPreparing=false;
+                                if(isFinishing()||isDestroyed()){checklistFile().delete();return;}
+                                Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                                i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("image/png");i.putExtra(Intent.EXTRA_TITLE,name);
+                                try{checklistPicker=true;startActivityForResult(i,5);}
+                                catch(RuntimeException e){checklistPicker=false;checklistFile().delete();respond("checklist_error","Selector de archivos no disponible.");}
+                            });
+                        }catch(Exception e){checklistFile().delete();runOnUiThread(()->{checklistPreparing=false;respond("checklist_error","No se pudo preparar el PNG.");});}
+                    }).start();
+                });
+            }
             @JavascriptInterface public void haptic(){runOnUiThread(()->web.performHapticFeedback(1));}
             @JavascriptInterface public String reference(String name){
                 if(name==null||!name.matches("catalog-media/[a-f0-9]{64}[.](webp|jpg|png)")) return "";
@@ -139,6 +187,10 @@ public final class MainActivity extends Activity {
         if (parent != null) parent.mkdirs();
         setContentView(web);
         web.loadUrl(HOME);
+    }
+    @Override protected void onSaveInstanceState(Bundle state){
+        state.putBoolean("checklistPicker",checklistPicker);
+        super.onSaveInstanceState(state);
     }
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.backToGenerations ? window.backToGenerations() : false", result -> {

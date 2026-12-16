@@ -729,3 +729,33 @@ nav .lens[aria-current] span {
   .stats-metrics { grid-template-columns: 1fr; }
   .stats-hero-body { flex-wrap: wrap; }
 }
+
+
+/* RC7 — catalog controls and checklist, separate from the main navigation. */
+.catalog-controls .chips { margin: 0 0 10px; }
+.catalog-progress { display:flex; align-items:center; gap:10px; padding:11px; border:1px solid var(--line); border-radius:16px; background:var(--paper); }
+.catalog-progress-copy { flex:1; min-width:0; }
+.catalog-progress-copy .row { gap:6px; }
+.catalog-progress-copy b { font-variant-numeric:tabular-nums; font-size:.9rem; white-space:nowrap; }
+.catalog-progress-copy small { font-size:.73rem; }
+.checklist-button { border-radius:24px; background:var(--a); color:var(--on); padding:0 12px; flex:none; font-size:.78rem; }
+.catalog-count { margin:10px 0; }
+.section-nav { flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:8px 16px; border-top:1px solid var(--line); background:var(--bg); }
+.section-arrow { width:48px; flex:none; border-radius:50%; background:var(--paper); border:1px solid var(--line); }
+.section-label { flex:1; min-width:0; text-align:center; border-radius:24px; background:var(--paper); padding:6px; border:1px solid var(--line); }
+.checklist-page { display:grid; gap:12px; }
+.checklist-page > small { font-weight:750; letter-spacing:.05em; }
+.checklist-options { display:grid; gap:8px; }
+.check-option { width:100%; text-align:left; justify-content:flex-start; border:1px solid var(--line); background:var(--paper); border-radius:16px; padding:12px; gap:10px; }
+.check-option > span:nth-child(2) { flex:1; min-width:0; }
+.choice-dot { width:21px; height:21px; border:2px solid var(--dim); border-radius:50%; flex:none; }
+.check-option[aria-pressed=true], .check-style[aria-pressed=true] { border:2px solid var(--a); background:var(--soft); }
+.check-option[aria-pressed=true] .choice-dot { border:6px solid var(--a); }
+.check-style { flex-direction:column; align-items:stretch; justify-content:flex-start; text-align:left; padding:9px; background:var(--paper); border:1px solid var(--line); border-radius:16px; font-size:.78rem; }
+.style-sample { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:6px; border-radius:10px; background:var(--bg); }
+.style-sample span { aspect-ratio:1.2; border-radius:5px; background:#4eb590; color:#102721; display:grid; place-items:center; }
+.style-sample span:nth-child(2n) { background:#e8c875; }
+.style-sample.gray .missing { background:#7f918a; }
+.checklist-footer { flex:0 0 auto; background:var(--paper); padding:8px 16px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+.checklist-footer .primary { margin:0; }
+@container (max-width:20rem) { .catalog-progress { flex-wrap:wrap; } .catalog-progress-copy { min-width:130px; } }

@@ -141,6 +141,7 @@ function mount(root) {
       "Preparando",
       "Catálogo local",
       "Cámara",
+      "Generar checklist",
     ],
     kinds = {
       figura: "Figuras",
@@ -178,7 +179,8 @@ function mount(root) {
     msg = "",
     pending,
     clock,
-    homeY = 0;
+    homeY = 0,
+    sub = 0, checklistScope = 0, checklistStyle = 0, checklistBusy = false, checklistY = 0;
   const one = (x) => root.querySelector(x),
     on = (x) => s.ids.includes(x.id),
     count = (l) => l.filter(on).length,
@@ -317,34 +319,27 @@ function mount(root) {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
-  function results() {
-    let out = "";
-    for (let z of page === 9
-      ? [g]
-      : G.filter((z) => !group || z.id === group)) {
-      for (let k of simpleCatalog(z) ? [""] : Object.keys(kinds)) {
-        let list = z.items.filter(
-          (x) =>
-            (!k || x.kind === k) &&
-            (simpleCatalog(z) || !kind || kind === x.kind) &&
-            norm(x.name).includes(norm(q.trim())) &&
-            (page === 1 ? on(x) : !filter || on(x) === (filter === 1)),
-        );
-        if (!list.length) continue;
-        out +=
-          (simpleCatalog(z)
-            ? (page === 1 ? "<h2>" + esc(z.name) + " · " + z.year + "</h2>" : "")
-            : "<h2>" +
-              (page === 1 ? esc(z.name) + " · " + z.year + " / " : "") +
-              kinds[k] +
-              "</h2><small>" +
-              (list[0].ref ? "Referencias por confirmar" : "Piezas documentadas") +
-              "</small>") +
-          '<div style="margin-top:10px" class="grid pieces ' +
-          (s.large ? "large" : "") +
-          '">' +
-          list
-            .map((x) =>
+  // Presentations are derived from visible IDs, never from image counts.
+  function sections(z) {
+    const groups = [
+      { label: "Figuras", items: z.items.filter(x => ["personaje","figura","candidato"].includes(x.kind) || (z.id === "o2-2004" && x.kind === "accesorio")) },
+      { label: "Llaveros", items: z.items.filter(x => x.kind === "llavero") },
+      { label: "Megacocos", items: z.items.filter(x => x.kind === "megacoco") },
+      { label: "Accesorios", items: z.items.filter(x => x.kind === "accesorio" && z.id !== "o2-2004") }
+    ];
+    const rest = z.items.filter(x => !groups.some(t => t.items.includes(x)));
+    if (rest.length) groups.push({label:"Otras piezas",items:rest});
+    return groups.filter(t=>t.items.length);
+  }
+  function currentSection() {
+    return sections(g)[sub] || {label:"Piezas",items:[]};
+  }
+  function shownItems() {
+    return currentSection().items.filter(x=>!filter || on(x)===(filter===1));
+  }
+  function pieceGrid(list,z) {
+    return '<div class="grid pieces ' + (s.large ? "large" : "") + '">' +
+      list.map(x=>
               btn(
                 "x" + A.indexOf(x),
                 '<div class="stamp">' +
@@ -367,71 +362,112 @@ function mount(root) {
                   (on(x) ? "Adquirida" : "Faltante") +
                   '"',
               ),
-            )
-            .join("") +
-          "</div>";
+      ).join("") + '</div>';
+  }
+  function results() {
+    let out = "";
+    if (page === 9) {
+      const list = shownItems();
+      if (list.length) out = pieceGrid(list,g);
+    } else {
+      for (const z of G.filter(z=>!group || z.id===group)) {
+        for (const section of sections(z)) {
+          const list=section.items.filter(x=>on(x)&&norm(x.name).includes(norm(q.trim())));
+          if (list.length) out += '<h2>' + esc(z.name) + ' · ' + z.year +
+            (sections(z).length>1?' / '+esc(section.label):'') + '</h2>' + pieceGrid(list,z);
+        }
       }
     }
-    return (
-      out ||
-      '<div class="empty">' +
-        icon(1, 42) +
-        "<h2>" +
-        (page === 1 && !count(V)
-          ? "Tu colección empieza aquí"
-          : "Sin coincidencias") +
-        "</h2>" +
-        btn(
-          page === 1 && !count(V) ? "p0" : "clear",
-          page === 1 && !count(V)
-            ? "Explorar generaciones"
-            : "Limpiar filtros",
-        ) +
-        "</div>"
-    );
+    return out || '<div class="empty">' + icon(1,42) + '<h2>' +
+      (page===1&&!count(V)?"Tu colección empieza aquí":"Sin coincidencias") +
+      '</h2>' + btn(page===1&&!count(V)?"p0":"clear",page===1&&!count(V)?"Explorar generaciones":"Mostrar todas") + '</div>';
   }
   function catalog() {
-    let ks = [...new Set(g.items.map((x) => x.kind))];
-    return (
-      (page === 9
-        ? panel(
-            row(
-              g.year + " · " + count(g.items) + " de " + g.items.length,
-              "Marcados",
-            ) + bar(count(g.items), g.items.length),
-          )
-        : "<p>" + "Total de marcas · " + count(V) + "</p>") +
-      '<label class="search">' +
-      icon(9) +
-      '<input id="query" type="search" aria-label="Buscar nombre" placeholder="Buscar por nombre" value="' +
-      esc(q) +
-      '"></label>' +
-      (page === 9
-        ? chips("f", ["Todas", "Adquiridas", "Faltantes"], filter) +
-          (!simpleCatalog(g) && ks.length > 1
-            ? select(
-                "kind",
-                "Presentación",
-                [
-                  ["", "Todas las presentaciones"],
-                  ...ks.map((k) => [k, kinds[k]]),
-                ],
-                kind,
-              )
-            : "")
-        : select(
-            "group",
-            "Generación",
-            [
-              ["", "Todas las generaciones"],
-              ...G.map((z) => [z.id, z.name + " · " + z.year]),
-            ],
-            group,
-          )) +
-      '<div id="results">' +
-      results() +
-      "</div>"
-    );
+    if (page===9) {
+      const p=progress(g.items);
+      return '<div class="catalog-controls">' +
+        chips("f",["Todas","Adquiridas","Faltantes"],filter) +
+        '<section class="catalog-progress"><div class="catalog-progress-copy"><div class="row"><small>Progreso de la colección</small><b>' + p.owned + '/' + p.total + '</b></div>' +
+        bar(p.owned,p.total) + '</div>' +
+        btn("checklist",icon(11,18)+"Checklist","checklist-button") +
+        '</section><small class="catalog-count">Mostrando ' + shownItems().length + ' piezas</small></div><div id="results">' + results() + '</div>';
+    }
+    return '<p>Total de marcas · ' + count(V) + '</p><label class="search">' + icon(9) +
+      '<input id="query" type="search" aria-label="Buscar nombre" placeholder="Buscar por nombre" value="' + esc(q) + '"></label>' +
+      select("group","Generación",[["","Todas las generaciones"],...G.map(z=>[z.id,esc(z.name)+" · "+z.year])],group) +
+      '<div id="results">' + results() + '</div>';
+  }
+  function sectionNav() {
+    const list=sections(g);
+    if(list.length<2)return "";
+    const current=currentSection(), p=progress(current.items);
+    return '<div class="section-nav" role="group" aria-label="Presentaciones">' +
+      btn("subprev",icon(6),"section-arrow",'aria-label="Presentación anterior" '+(sub===0?"disabled":"")) +
+      '<div class="section-label"><b>'+esc(current.label)+'</b><small>'+p.owned+'/'+p.total+' · '+(sub+1)+' de '+list.length+'</small></div>' +
+      btn("subnext",icon(7),"section-arrow",'aria-label="Presentación siguiente" '+(sub===list.length-1?"disabled":""))+'</div>';
+  }
+  function checklistItems() {
+    return checklistScope===2?g.items.filter(x=>!on(x)):checklistScope===1?currentSection().items:g.items;
+  }
+  function checklistPage() {
+    const p=progress(g.items), current=currentSection(), cp=progress(current.items);
+    const choices=[["Colección completa",g.items.length+" piezas",0],...(sections(g).length>1?[[current.label,cp.owned+"/"+cp.total+" · presentación actual",1]]:[]),["Solo faltantes",p.missing+" piezas",2]];
+    return '<div class="checklist-page"><small>¿QUÉ QUIERES GENERAR?</small><div class="checklist-options">' +
+      choices.map(([title,subtitle,i])=>btn("cs"+i,icon(i===2?1:0,22)+'<span><b>'+esc(title)+'</b><small>'+esc(subtitle)+'</small></span><span class="choice-dot"></span>',"check-option",'aria-pressed="'+(checklistScope===i)+'" '+(checklistBusy?"disabled":""))).join("") +
+      '</div><small>ESTILO DE LA IMAGEN</small><div class="grid checklist-styles">' +
+      ["Check en las que tengo","Faltantes en gris"].map((label,i)=>btn("ct"+i,'<div class="style-sample '+(i?"gray":"checks")+'">'+Array.from({length:6},(_,n)=>'<span class="'+(n%3===1?"missing":"owned")+'">'+(i===0&&n%3!==1?"✓":"")+'</span>').join("")+'</div><b>'+label+'</b>',"check-style",'aria-pressed="'+(checklistStyle===i)+'" '+(checklistBusy?"disabled":""))).join("") +
+      '</div><p>Se genera un PNG local con las imágenes disponibles. Las piezas sin imagen conservan su nombre.</p><p>Si contiene recursos en revisión, la imagen es de uso privado.</p>' +
+      '</div>';
+  }
+  function checklistFooter() {
+    return '<div class="checklist-footer">'+btn("exportcheck",checklistBusy?"Generando…":"Guardar checklist PNG","primary",checklistBusy||!checklistItems().length?"disabled":"")+'</div>';
+  }
+  function checklistBack() {
+    page=9;render(true);one("main").scrollTop=checklistY;
+  }
+  async function exportChecklist() {
+    if(checklistBusy || !checklistItems().length)return;
+    const items=checklistItems().map(x=>({...x,owned:on(x),path:asset(x.id)}));
+    const style=checklistStyle, title=g.name+" · "+g.year, scope=checklistScope===1?currentSection().label:checklistScope===2?"Solo faltantes":"Colección completa";
+    const generation=g.id, p=progress(g.items);
+    checklistBusy=true;render();
+    try {
+      const width=1080, cell=244, gap=14, pad=31, top=172, cols=4, rows=Math.ceil(items.length/cols);
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=top+rows*(cell+gap)+70;
+      if(canvas.height>16000||canvas.width*canvas.height>16000000)throw Error("size");
+      const ctx=canvas.getContext("2d");if(!ctx)throw Error("canvas");
+      ctx.fillStyle="#f2f7f5";ctx.fillRect(0,0,width,canvas.height);
+      ctx.fillStyle="#005542";ctx.fillRect(0,0,width,top-18);
+      ctx.fillStyle="#ffffff";ctx.font="bold 38px sans-serif";ctx.fillText(title,pad,62,width-pad*2);
+      ctx.font="25px sans-serif";ctx.fillText(scope+" · "+p.owned+"/"+p.total+" adquiridas",pad,104,width-pad*2);
+      ctx.fillStyle="#397b6b";ctx.fillRect(pad,124,width-pad*2,9);ctx.fillStyle="#64e1b8";ctx.fillRect(pad,124,(width-pad*2)*p.owned/(p.total||1),9);
+      for(let i=0;i<items.length;i++){
+        const x=items[i], left=pad+(i%cols)*(cell+gap), y=top+Math.floor(i/cols)*(cell+gap);
+        ctx.fillStyle="#ffffff";ctx.fillRect(left,y,cell,cell);
+        ctx.strokeStyle=x.owned?"#006b57":"#d6e4df";ctx.lineWidth=3;ctx.strokeRect(left+1,y+1,cell-2,cell-2);
+        let loaded=false;
+        if(x.path){
+          try{
+            const b64=Olocoons.reference(x.path);
+            if(b64){
+              const img=new Image(), mime=x.path.endsWith(".jpg")?"jpeg":x.path.split(".").pop();
+              await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src="data:image/"+mime+";base64,"+b64;});
+              const scale=Math.min(210/img.width,190/img.height);
+              if(style===1&&!x.owned)ctx.filter="grayscale(1)";
+              ctx.drawImage(img,left+(cell-img.width*scale)/2,y+9+(190-img.height*scale)/2,img.width*scale,img.height*scale);
+              ctx.filter="none";loaded=true;
+            }
+          }catch(e){ctx.filter="none";}
+        }
+        if(!loaded){ctx.fillStyle="#d9e4df";ctx.fillRect(left+18,y+12,cell-36,185);ctx.fillStyle="#50665e";ctx.font="bold 58px sans-serif";ctx.textAlign="center";ctx.fillText(x.name.slice(0,2).toUpperCase(),left+cell/2,y+120);ctx.textAlign="left";}
+        if(x.owned){ctx.fillStyle="#006b57";ctx.beginPath();ctx.arc(left+cell-23,y+23,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(left+cell-31,y+23);ctx.lineTo(left+cell-25,y+29);ctx.lineTo(left+cell-15,y+17);ctx.stroke();}
+        ctx.fillStyle="#112e28";ctx.font="bold 21px sans-serif";ctx.textAlign="center";ctx.fillText(x.name,left+cell/2,y+228,cell-14);ctx.textAlign="left";
+      }
+      ctx.fillStyle="#50665e";ctx.font="20px sans-serif";ctx.fillText("AROMA · Olocoons Collection Manager"+(items.some(x=>media[x.id]?.rights==="pendiente")?" · Revisión privada, no distribuir":""),pad,canvas.height-24,width-pad*2);
+      const encoded=canvas.toDataURL("image/png").split(",")[1];
+      if(!encoded||encoded.length>24000000)throw Error("size");
+      Olocoons.exportChecklist(encoded,"checklist-"+generation+".png");
+    }catch(e){checklistBusy=false;if(page===14)render();note("No se pudo generar el checklist.");}
   }
   function stats() {
     const overall = progress(V);
@@ -494,7 +530,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC6</p>"
+      "<p>AROMA · v0.3.0 RC7</p>"
     );
   }
   function sync() {
@@ -743,6 +779,12 @@ function mount(root) {
     return new Blob([bytes], { type: "image/" + kind });
   }
   window.aromaResult = (type, value) => {
+    if (["checklist_saved","checklist_cancelled","checklist_error"].includes(type)) {
+      checklistBusy=false;
+      if(page===14)render();
+      if(type!=="checklist_cancelled")note(type==="checklist_saved"?"Checklist guardado":value);
+      return;
+    }
     if (type === "error") return note(value);
     if (type === "photo" && page === 13)
       return handleFiles("choose", [decodePic(value, "jpeg")]);
@@ -774,6 +816,7 @@ function mount(root) {
   };
   function content() {
     if (page === 13) return camera();
+    if (page === 14) return checklistPage();
     switch (page) {
       case 0:
         return home();
@@ -803,7 +846,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC6<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC7<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -922,7 +965,7 @@ function mount(root) {
                 ? btn("back", icon(6), "icon", 'aria-label="Volver"')
                 : "") +
               '<h1 style="flex:1" tabindex="-1">' +
-              (page === 9 ? g.name : titles[page]) +
+              (page === 9 ? esc(g.name) : titles[page]) +
               "</h1>") +
           btn(
             "theme",
@@ -936,7 +979,8 @@ function mount(root) {
         : "") +
       content() +
       "</main>" +
-      (welcome
+      (page === 9 ? sectionNav() : page === 14 ? checklistFooter() : "") +
+      (welcome || page === 14
         ? ""
         : '<nav aria-label="Secciones">' + navItems(tab) + "</nav>") +
       '<dialog aria-labelledby="question"></dialog><div role="status" aria-live="polite"></div></div>';
@@ -957,6 +1001,7 @@ function mount(root) {
     let restore = page === 9 && n === 0;
     page = n;
     filter = 0;
+    if (n === 9) sub = 0;
     q = group = kind = "";
     render(true);
     if (restore) one("main").scrollTop = homeY;
@@ -1025,6 +1070,16 @@ function mount(root) {
   }
 
   function act(a) {
+    if(page===14){
+      if(a==="back")return checklistBack();
+      if(a==="exportcheck")return exportChecklist();
+      if(/^cs[012]$/.test(a)&&!checklistBusy){checklistScope=Number(a.slice(2));return render();}
+      if(/^ct[01]$/.test(a)&&!checklistBusy){checklistStyle=Number(a.slice(2));return render();}
+    }
+    if(page===9){
+      if(a==="checklist"){checklistY=one("main").scrollTop;checklistScope=0;checklistStyle=0;page=14;return render(true);}
+      if(a==="subprev"||a==="subnext"){sub=Math.max(0,Math.min(sections(g).length-1,sub+(a==="subnext"?1:-1)));return render(true);}
+    }
     if (page === 13) {
       if (a === "back") return cameraBack();
       if (a === "take" || a === "choose")
@@ -1135,6 +1190,7 @@ function mount(root) {
     render();
   };
   root.onkeydown = (e) => {
+    if (e.key === "Escape" && page === 14) return checklistBack();
     if (e.key === "Escape" && page === 13) return cameraBack();
     if (e.key === "Escape" && !one("dialog").open && page)
       go(page === 9 || page < 4 ? 0 : 3);
@@ -1144,6 +1200,7 @@ function mount(root) {
       one("dialog").close();
       return true;
     }
+    if (page === 14) { checklistBack(); return true; }
     if (page === 13) {
       cameraBack();
       return true;
