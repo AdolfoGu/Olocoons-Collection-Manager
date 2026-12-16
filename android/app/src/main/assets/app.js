@@ -4,16 +4,16 @@ function mount(root) {
     data = JSON.parse(Olocoons.catalog());
   if (!data.generations) throw Error("catalog");
   // Keep historical records and their saved IDs, but suppress duplicate
-  // presentation cards in the 2004 collector-facing view.
-  const simpleCatalog = (z) => ["olorocos-2002", "o2-2004"].includes(z.id);
+  // presentation cards and the legacy combined Sipi/Nopo record.
+  const simpleCatalog = (z) => ["olorocos-2002", "o2-2004", "h2o-2005", "o3-2006"].includes(z.id);
   const G = data.generations.map((z) => {
     const allItems = z.entries.map((x) => ({ ...x, ref: x.status === "referencia" }));
     return {
       ...z,
       allItems,
-      items: z.id === "o2-2004"
-        ? allItems.filter((x) => x.kind !== "figura")
-        : allItems,
+      items: allItems.filter((x) =>
+        !(z.id === "o2-2004" && x.kind === "figura") &&
+        x.id !== "o3-2006/personaje/sipi-y-nopo"),
     };
   });
   const media = window.catalogMedia || {};
@@ -491,7 +491,10 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
-      "<p>AROMA · v0.3.0 RC4</p>"
+      (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
+        ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
+        : "") +
+      "<p>AROMA · v0.3.0 RC5</p>"
     );
   }
   function sync() {
@@ -800,7 +803,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC4<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC5<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +

@@ -68,3 +68,8 @@ Generaciones, estadísticas y perfil calculan el progreso sobre las tarjetas vis
 ### v0.3.0 RC4 — panel de Estadísticas AROMA
 
 El resumen global se traslada de Generaciones a Estadísticas, con anillo de avance, indicadores de adquiridas, faltantes y generaciones al día, y una cuadrícula de progreso por generación. Generaciones conserva portadas, nombres, año, orden y avance compacto. Ambos temas comparten componentes y cálculos dinámicos sobre las tarjetas visibles (138 actualmente). El catálogo sigue en ampliación; «Al día» no implica cobertura histórica completa. Sin cambios en SQLite, SAV, cámara ni imágenes. Validación física pendiente.
+
+
+### v0.3.0 RC5 — catálogo O3 2006
+
+La guía comunitaria de 23 figuras aportada por el coleccionista permite añadir Rabak, Gruba, Sipi y Nopo como IDs propios de 2006. Se conserva el ID legado `o3-2006/personaje/sipi-y-nopo` para compatibilidad con SQLite y SAV, sin mostrarlo ni contabilizarlo. Una marca combinada anterior no se convierte automáticamente en dos adquisiciones; el perfil muestra un aviso para marcar las figuras reales. H2O y O3 adoptan la cuadrícula simplificada de las dos primeras generaciones. 144 registros históricos, 141 tarjetas visibles. Las ilustraciones y la guía son recursos locales en revisión privada; no se publican en GitHub. Validación física pendiente.

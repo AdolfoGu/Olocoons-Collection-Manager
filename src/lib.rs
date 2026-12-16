@@ -103,7 +103,7 @@ mod tests {
         assert_eq!(ids.len(), 9);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
         assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),115);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),119);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
@@ -122,6 +122,26 @@ mod tests {
         assert_eq!(data["state"]["ids"],json!([old]));
         save_state(&mut db,&json!({"ids":[old,new]}).to_string()).unwrap();
         assert_eq!(catalog(&mut db).unwrap()["state"]["ids"],json!([old,new]));
+    }
+    #[test]
+    fn o3_individual_figures_preserve_legacy_marks() {
+        let mut db = Connection::open_in_memory().unwrap();
+        catalog(&mut db).unwrap();
+        let legacy = "o3-2006/personaje/sipi-y-nopo";
+        let other = "h2o-2005/personaje/rabak";
+        let ids = json!({"ids":[legacy,other],"theme":2});
+        save_state(&mut db,&ids.to_string()).unwrap();
+        let data = catalog(&mut db).unwrap();
+        let g = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="o3-2006").unwrap();
+        let entries = g["entries"].as_array().unwrap();
+        assert_eq!(entries.iter().filter(|r|r["id"]!=legacy).count(),23);
+        for id in ["o3-2006/personaje/rabak","o3-2006/personaje/gruba","o3-2006/personaje/sipi","o3-2006/personaje/nopo"] {
+            assert!(entries.iter().any(|r|r["id"]==id));
+        }
+        assert_eq!(data["state"],ids);
+        let updated = json!({"ids":[legacy,other,"o3-2006/personaje/sipi"]});
+        save_state(&mut db,&updated.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],updated);
     }
     #[test]
     fn upgrades_existing_generation_database() {
