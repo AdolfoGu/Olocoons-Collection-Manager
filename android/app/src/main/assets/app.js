@@ -3,10 +3,19 @@ function mount(root) {
   const shadow = document,
     data = JSON.parse(Olocoons.catalog());
   if (!data.generations) throw Error("catalog");
-  const G = data.generations.map((z) => ({
-    ...z,
-    items: z.entries.map((x) => ({ ...x, ref: x.status === "referencia" })),
-  }));
+  // Keep historical records and their saved IDs, but suppress duplicate
+  // presentation cards in the 2004 collector-facing view.
+  const simpleCatalog = (z) => ["olorocos-2002", "o2-2004"].includes(z.id);
+  const G = data.generations.map((z) => {
+    const allItems = z.entries.map((x) => ({ ...x, ref: x.status === "referencia" }));
+    return {
+      ...z,
+      allItems,
+      items: z.id === "o2-2004"
+        ? allItems.filter((x) => x.kind !== "figura")
+        : allItems,
+    };
+  });
   const media = window.catalogMedia || {};
   function asset(key) {
     const path = media[key]?.path;
@@ -115,7 +124,8 @@ function mount(root) {
       "</text></svg>"
     );
   }
-  const A = G.flatMap((g) => g.items),
+  const A = G.flatMap((g) => g.allItems),
+    V = G.flatMap((g) => g.items),
     titles = [
       "Generaciones",
       "Mi colección",
@@ -249,7 +259,7 @@ function mount(root) {
     return true;
   }
   function total() {
-    let docs = A.filter((x) => !x.ref),
+    let docs = V.filter((x) => !x.ref),
       n = count(docs);
     return (
       '<section class="hero"><small>Piezas documentadas</small><div class="row"><div><strong>' +
@@ -263,7 +273,7 @@ function mount(root) {
       "<p>" +
       (docs.length - n) +
       " faltantes · " +
-      (s.ids.length - n) +
+      (count(V) - n) +
       " referencias marcadas</p></section>"
     );
   }
@@ -322,12 +332,15 @@ function mount(root) {
         );
         if (!list.length) continue;
         out +=
-          "<h2>" +
-          (page === 1 ? z.name + " · " + z.year + " / " : "") +
-          kinds[k] +
-          "</h2><small>" +
-          (list[0].ref ? "Referencias por confirmar" : "Piezas documentadas") +
-          '</small><div style="margin-top:10px" class="grid pieces ' +
+          (simpleCatalog(z)
+            ? (page === 1 ? "<h2>" + esc(z.name) + " · " + z.year + "</h2>" : "")
+            : "<h2>" +
+              (page === 1 ? esc(z.name) + " · " + z.year + " / " : "") +
+              kinds[k] +
+              "</h2><small>" +
+              (list[0].ref ? "Referencias por confirmar" : "Piezas documentadas") +
+              "</small>") +
+          '<div style="margin-top:10px" class="grid pieces ' +
           (s.large ? "large" : "") +
           '">' +
           list
@@ -364,13 +377,13 @@ function mount(root) {
       '<div class="empty">' +
         icon(1, 42) +
         "<h2>" +
-        (page === 1 && !s.ids.length
+        (page === 1 && !count(V)
           ? "Tu colección empieza aquí"
           : "Sin coincidencias") +
         "</h2>" +
         btn(
-          page === 1 && !s.ids.length ? "p0" : "clear",
-          page === 1 && !s.ids.length
+          page === 1 && !count(V) ? "p0" : "clear",
+          page === 1 && !count(V)
             ? "Explorar generaciones"
             : "Limpiar filtros",
         ) +
@@ -387,7 +400,7 @@ function mount(root) {
               "Marcados",
             ) + bar(count(g.items), g.items.length),
           )
-        : "<p>" + "Total de marcas · " + s.ids.length + "</p>") +
+        : "<p>" + "Total de marcas · " + count(V) + "</p>") +
       '<label class="search">' +
       icon(9) +
       '<input id="query" type="search" aria-label="Buscar nombre" placeholder="Buscar por nombre" value="' +
@@ -415,7 +428,7 @@ function mount(root) {
             ],
             group,
           )) +
-      '<small>Un toque marca o desmarca. Las iniciales indican fotos pendientes.</small><div id="results">' +
+      '<div id="results">' +
       results() +
       "</div>"
     );
@@ -437,7 +450,7 @@ function mount(root) {
             " / " +
             z.items.length +
             " marcados · " +
-            Math.round((m * 100) / (s.ids.length || 1)) +
+            Math.round((m * 100) / (count(V) || 1)) +
             " % de tus marcas</p><small>" +
             count(d) +
             " de " +
@@ -466,8 +479,8 @@ function mount(root) {
     return (
       panel(
         '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>En este dispositivo</small></div></div>' +
-          row(s.ids.length + " en colección", "") +
-          bar(s.ids.length, A.length),
+          row(count(V) + " en colección", "") +
+          bar(count(V), V.length),
       ) +
       panel(
         menu(4, "Ajustes", 10) +
@@ -477,7 +490,7 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
-      "<p>AROMA · v0.3.0 RC1</p>"
+      "<p>AROMA · v0.3.0 RC2</p>"
     );
   }
   function sync() {
@@ -621,7 +634,7 @@ function mount(root) {
       btn("choose", "Elegir foto") +
       "</div>" +
       "<p>Comparación experimental · " +
-      A.filter((x) => asset(x.id)).length +
+      V.filter((x) => asset(x.id)).length +
       " imágenes disponibles. Las fotos se procesan en el dispositivo.</p>"
     );
   }
@@ -668,7 +681,7 @@ function mount(root) {
     scan = "busy";
     render(true);
     try {
-      for (const x of A) {
+      for (const x of V) {
         if (job !== version) return;
         const path = asset(x.id);
         if (!path || refs.has(x.id)) continue;
@@ -697,7 +710,7 @@ function mount(root) {
       if (photo && refs.size) {
         let target = targetPic;
         if (job !== version) return;
-        matches = A.filter((x) => refs.has(x.id))
+        matches = V.filter((x) => refs.has(x.id))
           .map((x) => ({
             x,
             d: Math.sqrt(
@@ -786,7 +799,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC2<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -809,7 +822,7 @@ function mount(root) {
               ) +
               faq(
                 "Historial",
-                "RC1 · auditoría del catálogo. RC2 · medios locales. RC3 · vista previa privada. RC1 de 0.3 · selección, cámara y respaldo local.",
+                "RC1 · auditoría del catálogo. RC2 · medios locales. RC3 · vista previa privada. RC1 de 0.3 · selección, cámara y respaldo local. RC2 de 0.3 · catálogo simplificado de 2002 y 2004.",
               ),
           )
         );
@@ -868,7 +881,7 @@ function mount(root) {
             G.map((z) =>
               faq(
                 z.name + " · " + z.year,
-                z.items
+                z.allItems
                   .map(
                     (x) =>
                       "<b>" +
@@ -977,7 +990,7 @@ function mount(root) {
             " · " +
             x.kind +
             " " +
-            G.find((z) => z.items.includes(x))?.year
+            G.find((z) => z.allItems.includes(x))?.year
           );
         })
         .join(", ") || "Ninguna";
@@ -1041,7 +1054,7 @@ function mount(root) {
         x.name +
         (on(x) ? " adquirida" : " faltante") +
         " · " +
-        s.ids.length +
+        count(V) +
         " marcas";
       return;
     }

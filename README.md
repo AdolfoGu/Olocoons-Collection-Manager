@@ -47,3 +47,12 @@ Esta base todavía requiere compilación y prueba física. No es una publicació
 ## Siguiente etapa
 
 Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizadas y medir la precisión de la cámara por generación.
+
+
+### v0.3.0 RC2 — catálogo simplificado
+
+- Olorocos 2002 y O2 2004: cuadrícula sin encabezados de tipo ni rótulos de evidencia.
+- Se retira la instrucción repetitiva de marcado de todos los catálogos (se mantiene en Ayuda).
+- O2 2004: las dos figuras documentadas se mantienen en el catálogo histórico y SAV, pero no aparecen como tarjetas adicionales, ni en Mi colección, cámara o contadores de colección. No se borran identificadores ni marcas previas.
+- Las imágenes locales se conservan; compilar con `-VistaPreviaImagenes`.
+- Validación física pendiente.
