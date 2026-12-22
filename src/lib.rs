@@ -55,7 +55,7 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
     for g in &mut rows {
         let id = g["id"].as_str().expect("generation id").to_owned();
         let mut items = conn.prepare("SELECT id,name,kind,source,status,note FROM catalog_records
-            WHERE generation=?1 ORDER BY kind,name,id")?;
+            WHERE generation=?1 AND status<>\'archivada\' ORDER BY kind,name,id")?;
         let entries = items.query_map([&id], |row| Ok(json!({
             "id":row.get::<_,String>(0)?,"name":row.get::<_,String>(1)?,
             "kind":row.get::<_,String>(2)?,"source":row.get::<_,String>(3)?,
@@ -70,7 +70,7 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
     conn.execute_batch("CREATE TABLE IF NOT EXISTS aroma_state (singleton INTEGER PRIMARY KEY CHECK(singleton=1), payload TEXT NOT NULL)")?;
     let raw:String = conn.query_row("SELECT COALESCE((SELECT payload FROM aroma_state WHERE singleton=1),'{}')", [], |r|r.get(0))?;
     let state:Value=serde_json::from_str(&raw).map_err(|_|rusqlite::Error::InvalidQuery)?;
-    let mut archived = conn.prepare("SELECT id FROM catalog_records WHERE generation IN (\'o2-2023\',\'nito-2025\') ORDER BY id")?;
+    let mut archived = conn.prepare("SELECT id FROM catalog_records WHERE generation IN (\'o2-2023\',\'nito-2025\') OR status=\'archivada\' ORDER BY id")?;
     let archived_ids = archived.query_map([], |row| row.get::<_,String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?;
     Ok(json!({"generations":rows,"state":state,"archived_ids":archived_ids}))
 }
@@ -109,8 +109,8 @@ mod tests {
         let ids: std::collections::HashSet<_> = rows.iter().map(|r| r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), 7);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
-        assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),9);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),137);
+        assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),4);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),148);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
@@ -181,6 +181,24 @@ mod tests {
         assert_eq!(catalog(&mut db).unwrap()["state"],updated);
     }
     #[test]
+    fn bosque_sizes_are_independent_and_old_marks_remain() {
+        let mut db=Connection::open_in_memory().unwrap();
+        catalog(&mut db).unwrap();
+        let old=json!({"ids":["bosque-2010/figura/azalea","bosque-2010/personaje/morfea","bosque-2010/personaje/ciado"],"theme":2});
+        save_state(&mut db,&old.to_string()).unwrap();
+        let data=catalog(&mut db).unwrap();
+        let g=data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="bosque-2010").unwrap();
+        let entries=g["entries"].as_array().unwrap();
+        assert_eq!(entries.len(),21);
+        assert_eq!(entries.iter().filter(|r|r["kind"]=="pequena").count(),12);
+        assert_eq!(entries.iter().filter(|r|r["kind"]=="grande").count(),9);
+        assert_eq!(data["state"],old);
+        assert!(data["archived_ids"].as_array().unwrap().iter().any(|x|x=="bosque-2010/figura/azalea"));
+        let updated=json!({"ids":["bosque-2010/figura/azalea","bosque-2010/personaje/morfea","bosque-2010/pequena/ciado","bosque-2010/grande/ciado"]});
+        save_state(&mut db,&updated.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+    }
+    #[test]
     fn upgrades_existing_generation_database() {
         let mut db = Connection::open_in_memory().unwrap();
         db.execute_batch("CREATE TABLE generations (id TEXT PRIMARY KEY, year INTEGER NOT NULL, name TEXT NOT NULL);
@@ -188,7 +206,7 @@ mod tests {
         let data = catalog(&mut db).unwrap();
         assert_eq!(data["generations"].as_array().unwrap().len(),7);
         assert!(data["generations"].as_array().unwrap().iter().all(|r| r["year"].as_i64().unwrap()<=2010));
-        assert_eq!(data["archived_ids"].as_array().unwrap().len(),31);
+        assert_eq!(data["archived_ids"].as_array().unwrap().len(),42);
         let old=json!({"ids":["o2-2023/llavero/gruba","nito-2025/candidato/batski","trilogia-2008/megacoco/gruba"],"theme":2});
         save_state(&mut db,&old.to_string()).unwrap();
         assert_eq!(catalog(&mut db).unwrap()["state"],old);

@@ -11,7 +11,7 @@ try {
     New-Item -ItemType Directory -Force -Path media-local/files,media-local/listas | Out-Null
     foreach ($gen in $generations) {
         $folder = Join-Path 'media-local/files' $gen
-        foreach ($kind in @('figura','personaje','llavero','megacoco','candidato','accesorio','extras')) {
+        foreach ($kind in @('figura','personaje','llavero','megacoco','candidato','accesorio','pequena','grande','extras')) {
             New-Item -ItemType Directory -Force -Path (Join-Path $folder $kind) | Out-Null
         }
         $rows = @([pscustomobject]@{id="cover/$gen"; nombre='Portada'; tipo_registro='portada'; estado='pendiente'; archivo_sugerido="$gen/portada.jpg"; file=''; kind='portada'; source=''; credit=''; rights=''})

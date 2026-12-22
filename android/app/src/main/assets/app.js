@@ -147,6 +147,8 @@ function mount(root) {
     ],
     kinds = {
       figura: "Figuras",
+      pequena: "Figura pequeña",
+      grande: "Figura grande",
       accesorio: "Accesorios",
       llavero: "Llaveros",
       megacoco: "Megacocos",
@@ -323,6 +325,7 @@ function mount(root) {
       .toLowerCase();
   // Presentations are derived from visible IDs, never from image counts.
   function sections(z) {
+    if(z.id==="bosque-2010")return [{label:"Figuras pequeñas",items:z.items.filter(x=>x.kind==="pequena")},{label:"Figuras grandes",items:z.items.filter(x=>x.kind==="grande")}].filter(t=>t.items.length);
     const groups = [
       { label: "Figuras", items: z.items.filter(x => ["personaje","figura","candidato"].includes(x.kind) || (z.id === "o2-2004" && x.kind === "accesorio")) },
       { label: "Llaveros", items: z.items.filter(x => x.kind === "llavero") },
@@ -357,7 +360,7 @@ function mount(root) {
                   '" aria-label="' +
                   esc(x.name) +
                   " · " +
-                  esc(x.kind) +
+                  esc(kinds[x.kind] || x.kind) +
                   " · " +
                   z.year +
                   " · " +
@@ -408,12 +411,25 @@ function mount(root) {
       '<div class="section-label"><b>'+esc(current.label)+'</b><small>'+p.owned+'/'+p.total+' · '+(sub+1)+' de '+list.length+'</small></div>' +
       btn("subnext",icon(7),"section-arrow",'aria-label="Presentación siguiente" '+(sub===list.length-1?"disabled":""))+'</div>';
   }
-  function checklistItems() {
-    return checklistScope===2?g.items.filter(x=>!on(x)):checklistScope===1?currentSection().items:g.items;
+  function checklistGroups() {
+    const list=sections(g);
+    if(checklistScope>=3)return list.slice(checklistScope-3,checklistScope-2);
+    if(checklistScope===1)return [currentSection()];
+    return list.map(t=>({label:t.label,items:checklistScope===2?t.items.filter(x=>!on(x)):t.items})).filter(t=>t.items.length);
+  }
+  function checklistItems(){return checklistGroups().flatMap(t=>t.items);}
+  function checklistLayout(groups,top,cols,cell,gap){
+    let y=top;const headers=[],cards=[];
+    for(const group of groups){
+      if(groups.length>1){headers.push({label:group.label,y,items:group.items});y+=48;}
+      group.items.forEach((x,i)=>cards.push({x,col:i%cols,y:y+Math.floor(i/cols)*(cell+gap)}));
+      y+=Math.ceil(group.items.length/cols)*(cell+gap);
+    }
+    return {headers,cards,height:y+70};
   }
   function checklistPage() {
     const p=progress(g.items), current=currentSection(), cp=progress(current.items);
-    const choices=[["Colección completa",g.items.length+" piezas",0],...(sections(g).length>1?[[current.label,cp.owned+"/"+cp.total+" · presentación actual",1]]:[]),["Solo faltantes",p.missing+" piezas",2]];
+    const choices=[["Colección completa",g.items.length+" piezas",0],...(sections(g).length>1?sections(g).map((t,i)=>[t.label,count(t.items)+"/"+t.items.length+" piezas",i+3]):[]),["Solo faltantes",p.missing+" piezas",2]];
     return '<div class="checklist-page"><small>¿QUÉ QUIERES GENERAR?</small><div class="checklist-options">' +
       choices.map(([title,subtitle,i])=>btn("cs"+i,icon(i===2?1:0,22)+'<span><b>'+esc(title)+'</b><small>'+esc(subtitle)+'</small></span><span class="choice-dot"></span>',"check-option",'aria-pressed="'+(checklistScope===i)+'" '+(checklistBusy?"disabled":""))).join("") +
       '</div><small>ESTILO DE LA IMAGEN</small><div class="grid checklist-styles">' +
@@ -430,12 +446,14 @@ function mount(root) {
   async function exportChecklist() {
     if(checklistBusy || !checklistItems().length)return;
     const items=checklistItems().map(x=>({...x,owned:on(x),path:asset(x.id)}));
-    const style=checklistStyle, title=g.name+" · "+g.year, scope=checklistScope===1?currentSection().label:checklistScope===2?"Solo faltantes":"Colección completa";
-    const generation=g.id, p=progress(g.items);
+    const groups=checklistGroups().map(t=>({label:t.label,items:t.items.map(x=>({...x,owned:on(x),path:asset(x.id)}))}));
+    const style=checklistStyle, title=g.name+" · "+g.year, scope=checklistScope===1||checklistScope>=3?groups[0].label:checklistScope===2?"Solo faltantes":"Colección completa";
+    const generation=g.id, p=progress(checklistScope>=3||checklistScope===1?checklistItems():g.items);
     checklistBusy=true;render();
     try {
-      const width=1080, cell=244, gap=14, pad=31, top=172, cols=4, rows=Math.ceil(items.length/cols);
-      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=top+rows*(cell+gap)+70;
+      const width=1080, cell=244, gap=14, pad=31, top=172, cols=4;
+      const layout=checklistLayout(groups,top,cols,cell,gap);
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=layout.height;
       if(canvas.height>16000||canvas.width*canvas.height>16000000)throw Error("size");
       const ctx=canvas.getContext("2d");if(!ctx)throw Error("canvas");
       ctx.fillStyle="#f2f7f5";ctx.fillRect(0,0,width,canvas.height);
@@ -443,8 +461,9 @@ function mount(root) {
       ctx.fillStyle="#ffffff";ctx.font="bold 38px sans-serif";ctx.fillText(title,pad,62,width-pad*2);
       ctx.font="25px sans-serif";ctx.fillText(scope+" · "+p.owned+"/"+p.total+" adquiridas",pad,104,width-pad*2);
       ctx.fillStyle="#397b6b";ctx.fillRect(pad,124,width-pad*2,9);ctx.fillStyle="#64e1b8";ctx.fillRect(pad,124,(width-pad*2)*p.owned/(p.total||1),9);
-      for(let i=0;i<items.length;i++){
-        const x=items[i], left=pad+(i%cols)*(cell+gap), y=top+Math.floor(i/cols)*(cell+gap);
+      for(const header of layout.headers){ctx.fillStyle="#005542";ctx.font="bold 27px sans-serif";ctx.fillText(header.label+" · "+header.items.length+" piezas",pad,header.y+30,width-pad*2);}
+      for(const card of layout.cards){
+        const x=card.x, left=pad+card.col*(cell+gap), y=card.y;
         ctx.fillStyle="#ffffff";ctx.fillRect(left,y,cell,cell);
         ctx.strokeStyle=x.owned?"#006b57":"#d6e4df";ctx.lineWidth=3;ctx.strokeRect(left+1,y+1,cell-2,cell-2);
         let loaded=false;
@@ -529,11 +548,11 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
-      (s.ids.some(id=>archivedIds.has(id)) ? panel("<small>Las marcas de 2023 y 2025 se conservan en tus partidas, pero no cuentan en el catálogo clásico.</small>") : "") +
+      (s.ids.some(id=>archivedIds.has(id)) ? panel("<small>Las marcas archivadas se conservan en tus partidas, pero no cuentan en el catálogo activo. Si tenías figuras de 2010 sin tamaño definido, marca ahora la presentación que realmente posees.</small>") : "") +
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC10</p>"
+      "<p>AROMA · v0.3.0 RC11</p>"
     );
   }
   function sync() {
@@ -632,7 +651,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC10<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC11<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -853,7 +872,7 @@ function mount(root) {
     if(page===14){
       if(a==="back")return checklistBack();
       if(a==="exportcheck")return exportChecklist();
-      if(/^cs[012]$/.test(a)&&!checklistBusy){checklistScope=Number(a.slice(2));return render();}
+      if(/^cs\d+$/.test(a)&&!checklistBusy){const n=Number(a.slice(2));if(n===0||n===2||(n>=3&&n<3+sections(g).length)){checklistScope=n;return render();}}
       if(/^ct[01]$/.test(a)&&!checklistBusy){checklistStyle=Number(a.slice(2));return render();}
     }
     if(page===9){

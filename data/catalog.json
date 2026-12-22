@@ -26,7 +26,7 @@
       "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon"
     },
     "bosque-2010": {
-      "note": "Bimbo confirma tres fases; cinco figuras identificadas por fuente comercial.",
+      "note": "21 piezas de referencia: 12 pequeñas y 9 grandes (incluye nave de Dodi). Guía comunitaria proporcionada por el usuario. Registros ambiguos anteriores archivados, sin asignar marcas a tamaños automáticamente.",
       "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-presenta-olocoons-secretos-del-bosque"
     }
   },
@@ -995,96 +995,6 @@
       "note": "Figura incluida en la guía comunitaria de 23 figuras de 2007. Verificación histórica independiente pendiente; ilustración local no es fotografía de la figura original."
     },
     {
-      "id": "bosque-2010/personaje/morfea",
-      "generation": "bosque-2010",
-      "name": "Morfea",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "bosque-2010/personaje/desgra",
-      "generation": "bosque-2010",
-      "name": "Desgra",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "bosque-2010/personaje/ciado",
-      "generation": "bosque-2010",
-      "name": "Ciado",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "bosque-2010/personaje/nectario",
-      "generation": "bosque-2010",
-      "name": "Nectario",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "bosque-2010/personaje/nectaria",
-      "generation": "bosque-2010",
-      "name": "Nectaria",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "Nombre en listado histórico; no acredita una pieza física."
-    },
-    {
-      "id": "bosque-2010/personaje/rocio",
-      "generation": "bosque-2010",
-      "name": "Rocío",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "El listado consultado indica sin figura; sujeto a auditoría."
-    },
-    {
-      "id": "bosque-2010/personaje/cicuto",
-      "generation": "bosque-2010",
-      "name": "Cicuto",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "El listado consultado indica sin figura; sujeto a auditoría."
-    },
-    {
-      "id": "bosque-2010/personaje/c44",
-      "generation": "bosque-2010",
-      "name": "C44",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "El listado consultado indica sin figura; sujeto a auditoría."
-    },
-    {
-      "id": "bosque-2010/personaje/c45",
-      "generation": "bosque-2010",
-      "name": "C45",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "El listado consultado indica sin figura; sujeto a auditoría."
-    },
-    {
-      "id": "bosque-2010/personaje/arbol-sabio",
-      "generation": "bosque-2010",
-      "name": "Árbol sabio",
-      "kind": "personaje",
-      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
-      "status": "referencia",
-      "note": "El listado consultado indica sin figura; sujeto a auditoría."
-    },
-    {
       "id": "o2-2004/figura/gruba",
       "generation": "o2-2004",
       "name": "Gruba",
@@ -1128,51 +1038,6 @@
       "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
       "status": "documentada",
       "note": "Lista comunitaria de megacocos; cobertura parcial."
-    },
-    {
-      "id": "bosque-2010/figura/azalea",
-      "generation": "bosque-2010",
-      "name": "Azalea",
-      "kind": "figura",
-      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
-      "status": "documentada",
-      "note": "Identidad reportada por vendedor; revisar presentación exacta."
-    },
-    {
-      "id": "bosque-2010/figura/tinjacoon",
-      "generation": "bosque-2010",
-      "name": "Tinjacoon",
-      "kind": "figura",
-      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
-      "status": "documentada",
-      "note": "Identidad reportada por vendedor; revisar presentación exacta."
-    },
-    {
-      "id": "bosque-2010/figura/pedro",
-      "generation": "bosque-2010",
-      "name": "Pedro",
-      "kind": "figura",
-      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
-      "status": "documentada",
-      "note": "Identidad reportada por vendedor; revisar presentación exacta."
-    },
-    {
-      "id": "bosque-2010/figura/lola",
-      "generation": "bosque-2010",
-      "name": "Lola",
-      "kind": "figura",
-      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
-      "status": "documentada",
-      "note": "Identidad reportada por vendedor; revisar presentación exacta."
-    },
-    {
-      "id": "bosque-2010/figura/tenoch",
-      "generation": "bosque-2010",
-      "name": "Tenoch",
-      "kind": "figura",
-      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
-      "status": "documentada",
-      "note": "Identidad reportada por vendedor; revisar presentación exacta."
     },
     {
       "id": "trilogia-2008/megacoco/begonia",
@@ -1344,6 +1209,195 @@
       "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
       "status": "referencia",
       "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "bosque-2010/pequena/dodi",
+      "generation": "bosque-2010",
+      "name": "Dodi",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/azalea",
+      "generation": "bosque-2010",
+      "name": "Azalea",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/tinjacoon",
+      "generation": "bosque-2010",
+      "name": "Tinjacoon",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/pedro",
+      "generation": "bosque-2010",
+      "name": "Pedro",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/lola",
+      "generation": "bosque-2010",
+      "name": "Lola",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/tenoch",
+      "generation": "bosque-2010",
+      "name": "Tenoch",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/ciado",
+      "generation": "bosque-2010",
+      "name": "Ciado",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/pequena/supremo",
+      "generation": "bosque-2010",
+      "name": "Supremo",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/personaje/morfea",
+      "generation": "bosque-2010",
+      "name": "Morfea",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original. Identificador anterior conservado por existir únicamente en formato pequeño."
+    },
+    {
+      "id": "bosque-2010/personaje/nectario",
+      "generation": "bosque-2010",
+      "name": "Nectario",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original. Identificador anterior conservado por existir únicamente en formato pequeño."
+    },
+    {
+      "id": "bosque-2010/personaje/nectaria",
+      "generation": "bosque-2010",
+      "name": "Nectaria",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original. Identificador anterior conservado por existir únicamente en formato pequeño."
+    },
+    {
+      "id": "bosque-2010/personaje/desgra",
+      "generation": "bosque-2010",
+      "name": "Desgra",
+      "kind": "pequena",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación pequena según guía comunitaria; ilustración local, no fotografía original. Identificador anterior conservado por existir únicamente en formato pequeño."
+    },
+    {
+      "id": "bosque-2010/grande/dodi",
+      "generation": "bosque-2010",
+      "name": "Dodi",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/azalea",
+      "generation": "bosque-2010",
+      "name": "Azalea",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/tinjacoon",
+      "generation": "bosque-2010",
+      "name": "Tinjacoon",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/pedro",
+      "generation": "bosque-2010",
+      "name": "Pedro",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/lola",
+      "generation": "bosque-2010",
+      "name": "Lola",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/tenoch",
+      "generation": "bosque-2010",
+      "name": "Tenoch",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/ciado",
+      "generation": "bosque-2010",
+      "name": "Ciado",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/supremo",
+      "generation": "bosque-2010",
+      "name": "Supremo",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
+    },
+    {
+      "id": "bosque-2010/grande/nave-de-dodi",
+      "generation": "bosque-2010",
+      "name": "Nave de Dodi",
+      "kind": "grande",
+      "source": "Guía de Comunidad Nostalgia Secretos del Bosque 2010 aportada por el usuario",
+      "status": "referencia",
+      "note": "Presentación grande según guía comunitaria; ilustración local, no fotografía original."
     }
   ],
   "archived_generations": {
@@ -1635,6 +1689,105 @@
       "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
       "status": "referencia",
       "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
+    },
+    {
+      "id": "bosque-2010/personaje/ciado",
+      "generation": "bosque-2010",
+      "name": "Ciado",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "Nombre en listado histórico; no acredita una pieza física. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/personaje/rocio",
+      "generation": "bosque-2010",
+      "name": "Rocío",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/personaje/cicuto",
+      "generation": "bosque-2010",
+      "name": "Cicuto",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/personaje/c44",
+      "generation": "bosque-2010",
+      "name": "C44",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/personaje/c45",
+      "generation": "bosque-2010",
+      "name": "C45",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/personaje/arbol-sabio",
+      "generation": "bosque-2010",
+      "name": "Árbol sabio",
+      "kind": "personaje",
+      "source": "https://es.wikipedia.org/w/index.php?title=Olocoons_(miniserie)&oldid=167750699",
+      "status": "archivada",
+      "note": "El listado consultado indica sin figura; sujeto a auditoría. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/figura/azalea",
+      "generation": "bosque-2010",
+      "name": "Azalea",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "archivada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/figura/tinjacoon",
+      "generation": "bosque-2010",
+      "name": "Tinjacoon",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "archivada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/figura/pedro",
+      "generation": "bosque-2010",
+      "name": "Pedro",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "archivada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/figura/lola",
+      "generation": "bosque-2010",
+      "name": "Lola",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "archivada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
+    },
+    {
+      "id": "bosque-2010/figura/tenoch",
+      "generation": "bosque-2010",
+      "name": "Tenoch",
+      "kind": "figura",
+      "source": "https://www.mercadolibre.com.mx/5-figuras-olocoons-secretos-del-bosque-promocionales-bimbo/up/MLMU2992507972",
+      "status": "archivada",
+      "note": "Identidad reportada por vendedor; revisar presentación exacta. Registro legado sin tamaño determinado o sin figura en la guía; conservar marca sin asignarla automáticamente."
     }
   ]
 }

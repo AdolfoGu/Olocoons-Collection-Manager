@@ -98,3 +98,8 @@ El PNG se guarda automáticamente en Descargas/Olocoons con fecha y sufijo únic
 ### v0.3.0 RC10 — alcance clásico 2002–2010
 
 Siete generaciones activas; 146 registros históricos del alcance y 143 tarjetas visibles. Las 31 referencias de 2023/2025 están archivadas para compatibilidad con SQLite y SAV y no se muestran ni cuentan. Se conservan sus marcas anteriores y se excluyen del empaquetado de medios. El reconocimiento fotográfico y las acciones nativas de cámara/selección de foto se retiran; la lectura de imágenes locales se mantiene para exportar checklists. Barra inferior de cuatro accesos: Generaciones, Colección, Estadísticas y Perfil. Sin cambios en guardado/compartición de PNG. Secretos del Bosque aún requiere recuperar imágenes y contrastar catálogo; Giracoons/DVD pendientes de la segunda etapa. Validación física pendiente.
+
+
+### v0.3.0 RC11 — Secretos del Bosque
+
+21 piezas según guía comunitaria: 12 pequeñas y 9 grandes, nave de Dodi incluida. Cuatro IDs de personajes exclusivos pequeños conservados, 17 nuevos y 11 IDs ambiguos/no confirmados archivados sin asignar sus marcas a tamaños. 152 registros activos (149 tarjetas visibles), 42 archivados. Checklist completo y faltantes agrupados por presentación, o selección explícita de cada tamaño. PNG guardado/compartido como antes. Ciado grande y pequeño comparten ilustración aportada, no identidad ni marca. 156 recursos visuales previstos para siete generaciones, excluidos Giracoons/DVD. Validación física pendiente.
