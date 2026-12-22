@@ -19,7 +19,6 @@ PAGES = {
     "tierra-2007": "Olocoons Misión Tierra '07",
     "trilogia-2008": "Trilogía Olocoon",
     "bosque-2010": "Olocoons Secretos del Bosque",
-    "o2-2023": "Olocoons O2 (2023)",
 }
 FIELDS = ["title", "url", "source", "mime", "pages"]
 APPROVED = ["id", "file", "kind", "source", "credit", "rights"]
@@ -88,6 +87,8 @@ def pack(root, catalog, output, preview=False):
     data=json.loads(catalog.read_text(encoding="utf-8"))
     allowed={r["id"]:r["kind"] for r in data["records"]}
     allowed.update({"cover/"+key:"portada" for key in data["generations"]})
+    archived={r["id"] for r in data.get("archived_records",[])}
+    archived.update("cover/"+key for key in data.get("archived_generations",{}))
     assets={}
     files=root/"files"
     manifests=[(root/"aprobadas.csv",False)]
@@ -106,6 +107,7 @@ def pack(root, catalog, output, preview=False):
                 if not any(row.get(k,"").strip() for k in APPROVED): continue
                 row={k:row[k].strip() for k in APPROVED}
                 key=row["id"]
+                if key in archived: continue  # outside the active catalog; keep local files unchanged
                 if is_preview and key in assets and assets[key]["rights"] != "pendiente":
                     continue  # A reviewed image takes precedence over a candidate.
                 if key not in allowed or key in assets:

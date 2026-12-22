@@ -11,7 +11,6 @@ import android.os.Environment;
 import android.media.MediaScannerConnection;
 import android.Manifest;
 import android.annotation.TargetApi;
-import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -143,23 +142,21 @@ public final class MainActivity extends Activity {
     }
     private void open(int code,String data){
         if(isFinishing()||isDestroyed()) return;
-        Intent i;
-        if(code==1) i=new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        else {
-            i=new Intent(code==3?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
-            i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.setType(code==2?"image/*":code==3?"application/octet-stream":"*/*");
-            if(code==3){pendingSave=data;i.putExtra(Intent.EXTRA_TITLE,"olocoons.sav");}
-        }
+        if(code!=3&&code!=4)return;
+        Intent i=new Intent(code==3?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType(code==3?"application/octet-stream":"*/*");
+        if(code==3){pendingSave=data;i.putExtra(Intent.EXTRA_TITLE,"olocoons.sav");}
         try{startActivityForResult(i,code);}catch(RuntimeException ex){pendingSave=null;respond("error","No hay una aplicación disponible para esta acción.");}
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request!=3&&request!=4)return;
         final String backup=pendingSave;pendingSave=null;
         if(result!=RESULT_OK||data==null)return;
         new Thread(()->{
             try{
-                if(request!=1 && (data.getData()==null || !"content".equals(data.getData().getScheme()))) throw new IOException();
+                if(data.getData()==null || !"content".equals(data.getData().getScheme())) throw new IOException();
                 if(request==3){
                     if(backup==null)throw new IOException();
                     try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
@@ -172,23 +169,7 @@ public final class MainActivity extends Activity {
                     String json=new String(read(getContentResolver().openInputStream(data.getData()),262144),"UTF-8");
                     runOnUiThread(()->respond("import",json));return;
                 }
-                Bitmap b;
-                if(request==1)b=(Bitmap)data.getParcelableExtra("data");
-                else{
-                    byte[] bytes=read(getContentResolver().openInputStream(data.getData()),16000000);
-                    BitmapFactory.Options opts=new BitmapFactory.Options();opts.inJustDecodeBounds=true;
-                    BitmapFactory.decodeByteArray(bytes,0,bytes.length,opts);
-                    opts.inSampleSize=1;
-                    while(Math.max(opts.outWidth,opts.outHeight)/opts.inSampleSize>1024)opts.inSampleSize*=2;
-                    opts.inJustDecodeBounds=false;
-                    b=BitmapFactory.decodeByteArray(bytes,0,bytes.length,opts);
-                }
-                if(b==null)throw new IOException();
-                ByteArrayOutputStream out=new ByteArrayOutputStream();
-                b.compress(Bitmap.CompressFormat.JPEG,88,out);
-                String image=Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
-                runOnUiThread(()->respond("photo",image));
-            }catch(Exception e){runOnUiThread(()->respond("error","No se pudo procesar la foto o la partida."));}
+            }catch(Exception e){runOnUiThread(()->respond("error","No se pudo procesar la partida."));}
         }).start();
     }
     private static final String HOME = "file:///android_asset/index.html";
@@ -225,7 +206,7 @@ public final class MainActivity extends Activity {
                 return nativeSave(getDatabasePath("olocoons.sqlite").getAbsolutePath(),state);
             }
             @JavascriptInterface public void action(int code,String data){
-                if(code>=1&&code<=4&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
+                if((code==3||code==4)&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
             }
             @JavascriptInterface public void exportChecklist(String encoded,String name){
                 if(encoded==null||encoded.length()>24000000||name==null||name.length()>100||!name.matches("checklist-[a-z0-9-]+[.]png")){

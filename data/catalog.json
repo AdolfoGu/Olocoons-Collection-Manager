@@ -28,14 +28,6 @@
     "bosque-2010": {
       "note": "Bimbo confirma tres fases; cinco figuras identificadas por fuente comercial.",
       "source": "https://www.grupobimbo.com/es/prensa/noticias/medio-ambiente/bimbo-presenta-olocoons-secretos-del-bosque"
-    },
-    "o2-2023": {
-      "note": "Se reportan seis figuras y diez llaveros. Variantes adicionales por revisar.",
-      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/"
-    },
-    "nito-2025": {
-      "note": "Fuentes difieren en fases y cantidades. 15 nombres distintos, sin acreditar variantes.",
-      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/"
     }
   },
   "records": [
@@ -1183,6 +1175,189 @@
       "note": "Identidad reportada por vendedor; revisar presentación exacta."
     },
     {
+      "id": "trilogia-2008/megacoco/begonia",
+      "generation": "trilogia-2008",
+      "name": "Begonia",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/florencio",
+      "generation": "trilogia-2008",
+      "name": "Florencio",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/plumetin",
+      "generation": "trilogia-2008",
+      "name": "Plumetin",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/lagetar",
+      "generation": "trilogia-2008",
+      "name": "Lagetar",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/squalion",
+      "generation": "trilogia-2008",
+      "name": "Squalion",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/nulbee",
+      "generation": "trilogia-2008",
+      "name": "Nulbee",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/azalea",
+      "generation": "trilogia-2008",
+      "name": "Azalea",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/dodi",
+      "generation": "trilogia-2008",
+      "name": "Dodi",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/quetzi",
+      "generation": "trilogia-2008",
+      "name": "Quetzi",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/gloson",
+      "generation": "trilogia-2008",
+      "name": "Gloson",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/rabak",
+      "generation": "trilogia-2008",
+      "name": "Rabak",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/supremo",
+      "generation": "trilogia-2008",
+      "name": "Supremo",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/zax",
+      "generation": "trilogia-2008",
+      "name": "Zax",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/nopo",
+      "generation": "trilogia-2008",
+      "name": "Nopo",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/b345",
+      "generation": "trilogia-2008",
+      "name": "B345",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/pedro",
+      "generation": "trilogia-2008",
+      "name": "Pedro",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/lola",
+      "generation": "trilogia-2008",
+      "name": "Lola",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/tenoch",
+      "generation": "trilogia-2008",
+      "name": "Tenoch",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    },
+    {
+      "id": "trilogia-2008/megacoco/cairel",
+      "generation": "trilogia-2008",
+      "name": "Cairel",
+      "kind": "megacoco",
+      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
+      "status": "referencia",
+      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
+    }
+  ],
+  "archived_generations": {
+    "o2-2023": {
+      "note": "Se reportan seis figuras y diez llaveros. Variantes adicionales por revisar.",
+      "source": "https://www.sdpnoticias.com/geek/olocoons-2023-de-bimbo-llegaron-a-nito-y-asi-se-ven-de-bonitos/"
+    },
+    "nito-2025": {
+      "note": "Fuentes difieren en fases y cantidades. 15 nombres distintos, sin acreditar variantes.",
+      "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/"
+    }
+  },
+  "archived_records": [
+    {
       "id": "o2-2023/figura/gruba",
       "generation": "o2-2023",
       "name": "Gruba",
@@ -1460,177 +1635,6 @@
       "source": "https://www.razon.com.mx/virales/2025/09/08/olocoons-2025-cuantos-son-y-cuando-salen-las-figuras-coleccionables/",
       "status": "referencia",
       "note": "Lista periodística con Manguiblur repetido; fase, formato y variantes por confirmar."
-    },
-    {
-      "id": "trilogia-2008/megacoco/begonia",
-      "generation": "trilogia-2008",
-      "name": "Begonia",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/florencio",
-      "generation": "trilogia-2008",
-      "name": "Florencio",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/plumetin",
-      "generation": "trilogia-2008",
-      "name": "Plumetin",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/lagetar",
-      "generation": "trilogia-2008",
-      "name": "Lagetar",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/squalion",
-      "generation": "trilogia-2008",
-      "name": "Squalion",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/nulbee",
-      "generation": "trilogia-2008",
-      "name": "Nulbee",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/azalea",
-      "generation": "trilogia-2008",
-      "name": "Azalea",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/dodi",
-      "generation": "trilogia-2008",
-      "name": "Dodi",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/quetzi",
-      "generation": "trilogia-2008",
-      "name": "Quetzi",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/gloson",
-      "generation": "trilogia-2008",
-      "name": "Gloson",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/rabak",
-      "generation": "trilogia-2008",
-      "name": "Rabak",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/supremo",
-      "generation": "trilogia-2008",
-      "name": "Supremo",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/zax",
-      "generation": "trilogia-2008",
-      "name": "Zax",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/nopo",
-      "generation": "trilogia-2008",
-      "name": "Nopo",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/b345",
-      "generation": "trilogia-2008",
-      "name": "B345",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/pedro",
-      "generation": "trilogia-2008",
-      "name": "Pedro",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/lola",
-      "generation": "trilogia-2008",
-      "name": "Lola",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/tenoch",
-      "generation": "trilogia-2008",
-      "name": "Tenoch",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
-    },
-    {
-      "id": "trilogia-2008/megacoco/cairel",
-      "generation": "trilogia-2008",
-      "name": "Cairel",
-      "kind": "megacoco",
-      "source": "https://olocoons.fandom.com/es/wiki/Trilog%C3%ADa_Olocoon",
-      "status": "referencia",
-      "note": "Nombre en el listado comunitario de Megacocos de 2008 utilizado como referencia de trabajo; ilustración local aportada por el usuario, no fotografía original. Verificación histórica independiente y variantes pendientes."
     }
   ]
 }

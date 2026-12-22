@@ -2,7 +2,7 @@ use rusqlite::Connection;
 use serde_json::{json, Value};
 use std::path::Path;
 
-const GENERATIONS: [(&str, i64, &str); 9] = [
+const GENERATIONS: [(&str, i64, &str); 7] = [
     ("olorocos-2002", 2002, "Olorocos"),
     ("o2-2004", 2004, "Olocoons O2"),
     ("h2o-2005", 2005, "Olocoons H2O"),
@@ -10,6 +10,10 @@ const GENERATIONS: [(&str, i64, &str); 9] = [
     ("tierra-2007", 2007, "Misión Tierra 07"),
     ("trilogia-2008", 2008, "Trilogía Olocoons"),
     ("bosque-2010", 2010, "Secretos del Bosque"),
+ ];
+
+// Retained solely for backward-compatible SAV and SQLite IDs.
+const ARCHIVED_GENERATIONS: [(&str, i64, &str); 2] = [
     ("o2-2023", 2023, "Olocoons O2 — Relanzamiento"),
     ("nito-2025", 2025, "Olocoons O2 — Nito Sorpresa"),
 ];
@@ -19,7 +23,7 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
         id TEXT PRIMARY KEY, year INTEGER NOT NULL, name TEXT NOT NULL
     );")?;
     let tx = conn.transaction()?;
-    for (id, year, name) in GENERATIONS {
+    for (id, year, name) in GENERATIONS.into_iter().chain(ARCHIVED_GENERATIONS) {
         tx.execute("INSERT INTO generations (id, year, name) VALUES (?1, ?2, ?3)
             ON CONFLICT(id) DO UPDATE SET year=excluded.year, name=excluded.name",
             rusqlite::params![id, year, name])?;
@@ -31,7 +35,8 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
     );")?;
     let seed: Value = serde_json::from_str(include_str!("../data/catalog.json"))
         .expect("catalog.json must be valid");
-    for item in seed["records"].as_array().expect("records must be an array") {
+    for item in seed["records"].as_array().expect("records must be an array").iter()
+        .chain(seed["archived_records"].as_array().expect("archived_records must be an array").iter()) {
         let field = |key: &str| item[key].as_str().expect("catalog field must be text");
         tx.execute("INSERT INTO catalog_records (id,generation,name,kind,source,status,note)
             VALUES (?1,?2,?3,?4,?5,?6,?7)
@@ -41,7 +46,7 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
                 field("source"),field("status"),field("note")])?;
     }
     tx.commit()?;
-    let mut stmt = conn.prepare("SELECT id,year,name FROM generations ORDER BY year,id")?;
+    let mut stmt = conn.prepare("SELECT id,year,name FROM generations WHERE year<=2010 ORDER BY year,id")?;
     let mut rows = stmt.query_map([], |row| {
         Ok(json!({"id":row.get::<_,String>(0)?,"year":row.get::<_,i64>(1)?,
             "name":row.get::<_,String>(2)?,"cover":null,"catalog_status":"partial"}))
@@ -65,7 +70,9 @@ fn catalog(conn: &mut Connection) -> rusqlite::Result<Value> {
     conn.execute_batch("CREATE TABLE IF NOT EXISTS aroma_state (singleton INTEGER PRIMARY KEY CHECK(singleton=1), payload TEXT NOT NULL)")?;
     let raw:String = conn.query_row("SELECT COALESCE((SELECT payload FROM aroma_state WHERE singleton=1),'{}')", [], |r|r.get(0))?;
     let state:Value=serde_json::from_str(&raw).map_err(|_|rusqlite::Error::InvalidQuery)?;
-    Ok(json!({"generations":rows,"state":state}))
+    let mut archived = conn.prepare("SELECT id FROM catalog_records WHERE generation IN (\'o2-2023\',\'nito-2025\') ORDER BY id")?;
+    let archived_ids = archived.query_map([], |row| row.get::<_,String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?;
+    Ok(json!({"generations":rows,"state":state,"archived_ids":archived_ids}))
 }
 
 pub fn catalog_json(path: &Path) -> rusqlite::Result<Value> {
@@ -92,18 +99,18 @@ pub extern "system" fn Java_mx_adolfogu_olocoons_MainActivity_nativeCatalog(
 mod tests {
     use super::*;
     #[test]
-    fn nine_distinct_generations_idempotent() {
+    fn seven_distinct_generations_idempotent() {
         let mut db = Connection::open_in_memory().unwrap();
         let first = catalog(&mut db).unwrap();
         let second = catalog(&mut db).unwrap();
         assert_eq!(first, second);
         let rows = first["generations"].as_array().unwrap();
-        assert_eq!(rows.len(), 9);
+        assert_eq!(rows.len(), 7);
         let ids: std::collections::HashSet<_> = rows.iter().map(|r| r["id"].as_str().unwrap()).collect();
-        assert_eq!(ids.len(), 9);
+        assert_eq!(ids.len(), 7);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
-        assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),152);
+        assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),9);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),137);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
@@ -179,10 +186,15 @@ mod tests {
         db.execute_batch("CREATE TABLE generations (id TEXT PRIMARY KEY, year INTEGER NOT NULL, name TEXT NOT NULL);
             INSERT INTO generations VALUES ('o2-2023',2023,'Old name');").unwrap();
         let data = catalog(&mut db).unwrap();
-        let g = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="o2-2023").unwrap();
-        assert_eq!(g["piece_count"],16);
-        assert_eq!(g["reference_count"],0);
-        assert_eq!(g["entries"].as_array().unwrap().iter().filter(|r|r["kind"]=="llavero").count(),10);
+        assert_eq!(data["generations"].as_array().unwrap().len(),7);
+        assert!(data["generations"].as_array().unwrap().iter().all(|r| r["year"].as_i64().unwrap()<=2010));
+        assert_eq!(data["archived_ids"].as_array().unwrap().len(),31);
+        let old=json!({"ids":["o2-2023/llavero/gruba","nito-2025/candidato/batski","trilogia-2008/megacoco/gruba"],"theme":2});
+        save_state(&mut db,&old.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],old);
+        let updated=json!({"ids":["o2-2023/llavero/gruba","nito-2025/candidato/batski","trilogia-2008/megacoco/gruba","tierra-2007/personaje/rabak"],"theme":2});
+        save_state(&mut db,&updated.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],updated);
     }
 }
 

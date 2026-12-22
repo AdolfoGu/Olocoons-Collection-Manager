@@ -1,6 +1,6 @@
 # Olocoons Collection Manager
 
-APK autónomo para Android. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
+APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 2002 a 2010, sin reconocimiento fotográfico. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
 ## v0.3.0 RC1 — AROMA
 
@@ -93,3 +93,8 @@ El PNG se guarda automáticamente en Descargas/Olocoons con fecha y sufijo únic
 ### v0.3.0 RC9 — Trilogía 2008 / Megacocos
 
 21 Megacocos en el catálogo de trabajo: 19 nuevos IDs de referencia y dos existentes conservados. 177 registros históricos, 174 tarjetas visibles; Giracoons y DVD quedan pendientes de inventario. Se preservan las marcas, el guardado SAV y la generación de checklist PNG. Importar el paquete privado `trilogia-2008` y compilar con `-VistaPreviaImagenes`. La navegación por presentaciones se habilitará al incorporar otro tipo de pieza. Validación física pendiente.
+
+
+### v0.3.0 RC10 — alcance clásico 2002–2010
+
+Siete generaciones activas; 146 registros históricos del alcance y 143 tarjetas visibles. Las 31 referencias de 2023/2025 están archivadas para compatibilidad con SQLite y SAV y no se muestran ni cuentan. Se conservan sus marcas anteriores y se excluyen del empaquetado de medios. El reconocimiento fotográfico y las acciones nativas de cámara/selección de foto se retiran; la lectura de imágenes locales se mantiene para exportar checklists. Barra inferior de cuatro accesos: Generaciones, Colección, Estadísticas y Perfil. Sin cambios en guardado/compartición de PNG. Secretos del Bosque aún requiere recuperar imágenes y contrastar catálogo; Giracoons/DVD pendientes de la segunda etapa. Validación física pendiente.

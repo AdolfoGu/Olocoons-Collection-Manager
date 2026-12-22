@@ -126,6 +126,8 @@ function mount(root) {
   }
   const A = G.flatMap((g) => g.allItems),
     V = G.flatMap((g) => g.items),
+    archivedIds = new Set(data.archived_ids || []),
+    validId = (id) => A.some(x => x.id === id) || archivedIds.has(id),
     titles = [
       "Generaciones",
       "Mi colección",
@@ -140,7 +142,7 @@ function mount(root) {
       "Bienvenida",
       "Preparando",
       "Catálogo local",
-      "Cámara",
+      "", // retired page 13; checklist keeps its existing route
       "Generar checklist",
     ],
     kinds = {
@@ -527,10 +529,11 @@ function mount(root) {
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
       ) +
+      (s.ids.some(id=>archivedIds.has(id)) ? panel("<small>Las marcas de 2023 y 2025 se conservan en tus partidas, pero no cuentan en el catálogo clásico.</small>") : "") +
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC9</p>"
+      "<p>AROMA · v0.3.0 RC10</p>"
     );
   }
   function sync() {
@@ -553,230 +556,16 @@ function mount(root) {
       btn("reset", "Restablecer colección", "danger")
     );
   }
-  const camIcon =
-    '<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2v-10q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>';
   function navItems(tab) {
-    return [0, 1, 13, 2, 3]
-      .map((i) =>
-        btn(
-          "p" + i,
-          "<span>" +
-            (i === 13 ? camIcon : icon(i)) +
-            "</span>" +
-            (i === 13 ? "Cámara" : i === 1 ? "Colección" : titles[i]),
-          i === 13 ? "lens" : "",
-          (tab === i ? 'aria-current="page" ' : "") +
-            'aria-label="' +
-            (i === 13 ? "Cámara" : titles[i]) +
-            '"',
-        ),
-      )
-      .join("");
-  }
-  const refs = new Map();
-  let targetPic = null;
-  let scan = "",
-    photo = "",
-    info = "",
-    matches = [],
-    job = 0,
-    returnPage = 0,
-    returnY = 0;
-  function clearScan() {
-    job++;
-    targetPic = null;
-    scan = photo = info = "";
-    matches = [];
-  }
-  function cameraBack() {
-    if (scan || photo) {
-      clearScan();
-      render(true);
-    } else {
-      clearScan();
-      page = returnPage;
-      render(true);
-      one("main").scrollTop = returnY;
-    }
+    return [0, 1, 2, 3].map(i => btn(
+      "p" + i, "<span>" + icon(i) + "</span>" + (i===1?"Colección":i===3?"Perfil":titles[i]), "",
+      (tab===i?'aria-current="page" ':'')+'aria-label="'+titles[i]+'"'
+    )).join("");
   }
   function photoFor(x, z) {
     return asset(x.id)
       ? '<img alt="" loading="lazy" src="' + asset(x.id) + '">'
       : stamp(esc(x.name), G.indexOf(z));
-  }
-  function camera() {
-    const inputs = "";
-
-    if (scan === "busy")
-      return '<div class="empty" role="status">Procesando imágenes en el dispositivo…</div>';
-    if (scan === "real") {
-      return (
-        inputs +
-        '<div class="shot">' +
-        ('<img alt="Tu foto" src="' + photo + '">') +
-        "</div><h2>" +
-        (matches.length
-          ? "Posibles coincidencias"
-          : "Sin coincidencias claras") +
-        "</h2><p>" +
-        ("Comparación experimental con " +
-          refs.size +
-          " fotos por color y forma.") +
-        " " +
-        (matches.length
-          ? "Toca una tarjeta para marcar o desmarcar."
-          : "Prueba otra vista con un fondo liso.") +
-        "</p>" +
-        matches
-          .map((x) => {
-            let z = G.find((v) => v.items.includes(x));
-            if (!z) return "";
-            return btn(
-              "x" + A.indexOf(x),
-              photoFor(x, z) +
-                "<div><b>" +
-                esc(x.name) +
-                "</b><small>" +
-                z.name +
-                " · " +
-                z.year +
-                "</small><small>" +
-                kinds[x.kind] +
-                (x.ref ? " · Por confirmar" : "") +
-                "</small><em>" +
-                (on(x) ? "Adquirida" : "Faltante") +
-                '</em></div><span class="tick">' +
-                (on(x) ? icon(8, 16) : "") +
-                "</span>",
-              "match",
-              'aria-pressed="' + on(x) + '"',
-            );
-          })
-          .join("") +
-        btn("rescan", "Escanear otra pieza", "primary") +
-        btn("p0", "Buscar por generación")
-      );
-    }
-    return (
-      inputs +
-      '<div class="tag">Identificar figura</div><p>Fotografía una sola pieza de frente, con buena luz y un fondo liso.</p><div class="finder">' +
-      (photo ? '<img alt="Foto seleccionada" src="' + photo + '">' : "") +
-      '<svg viewBox="0 0 240 210" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 45V23Q8 8 23 8H46 M194 8H217Q232 8 232 23V45M8 165V187Q8 202 23 202H46M194 202H217Q232 202 232 187V165"/>' +
-      (photo
-        ? ""
-        : '<g transform="translate(83 67) scale(3)" color="#c5e86c">' +
-          camIcon +
-          "</g>") +
-      "</svg></div>" +
-      (info ? '<p role="status">' + esc(info) + "</p>" : "") +
-      '<div class="scanActions">' +
-      btn("take", camIcon + "Tomar foto", "primary") +
-      btn("choose", "Elegir foto") +
-      "</div>" +
-      "<p>Comparación experimental · " +
-      V.filter((x) => asset(x.id)).length +
-      " imágenes disponibles. Las fotos se procesan en el dispositivo.</p>"
-    );
-  }
-  async function readPic(file) {
-    if (
-      !file ||
-      !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-      file.size > 15000000
-    )
-      throw Error();
-    const bitmap = await createImageBitmap(file);
-    const canvas = document.createElement("canvas"),
-      ctx = canvas.getContext("2d", { willReadFrequently: true });
-    canvas.width = canvas.height = 320;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, 320, 320);
-    const k = 320 / Math.max(bitmap.width, bitmap.height),
-      w = bitmap.width * k,
-      h = bitmap.height * k;
-    ctx.drawImage(bitmap, (320 - w) / 2, (320 - h) / 2, w, h);
-    bitmap.close();
-    const image = canvas.toDataURL("image/jpeg", 0.88);
-    const p = ctx.getImageData(0, 0, 320, 320).data;
-    let vec = [];
-    for (let j = 0; j < 16; j++)
-      for (let i = 0; i < 16; i++) {
-        let rgb = [0, 0, 0];
-        for (let y = j * 20; y < j * 20 + 20; y++)
-          for (let x = i * 20; x < i * 20 + 20; x++) {
-            let off = (320 * y + x) * 4;
-            for (let c = 0; c < 3; c++) rgb[c] += p[off + c] / 102000;
-          }
-        vec.push(...rgb);
-      }
-    let mean = vec.reduce((a, b) => a + b, 0) / vec.length;
-    let sd = Math.sqrt(
-      vec.reduce((a, b) => a + (b - mean) ** 2, 0) / vec.length,
-    );
-    if (sd < 0.025) throw Error();
-    return { image, vec };
-  }
-  async function handleFiles(id, files) {
-    const version = ++job;
-    scan = "busy";
-    render(true);
-    try {
-      for (const x of V) {
-        if (job !== version) return;
-        const path = asset(x.id);
-        if (!path || refs.has(x.id)) continue;
-        try {
-          const ref = await readPic(
-            decodePic(
-              Olocoons.reference(path),
-              path.endsWith(".webp")
-                ? "webp"
-                : path.endsWith(".png")
-                  ? "png"
-                  : "jpeg",
-            ),
-          );
-          refs.set(x.id, ref);
-        } catch {}
-      }
-
-      let shot = await readPic(files[0]);
-      if (job !== version) return;
-      targetPic = shot;
-      photo = shot.image;
-      info = "";
-
-      scan = "";
-      if (photo && refs.size) {
-        let target = targetPic;
-        if (job !== version) return;
-        matches = V.filter((x) => refs.has(x.id))
-          .map((x) => ({
-            x,
-            d: Math.sqrt(
-              refs
-                .get(x.id)
-                .vec.reduce((v, c, i) => v + (c - target.vec[i]) ** 2, 0) /
-                target.vec.length,
-            ),
-          }))
-          .filter((r) => r.d < 0.29)
-          .sort((a, b) => a.d - b.d)
-          .slice(0, 5)
-          .map((r) => r.x);
-        scan = "real";
-      } else if (photo)
-        info = "Faltan imágenes de referencia para comparar esta foto.";
-    } catch {
-      if (job !== version) return;
-      scan = "";
-      info = "Usa una imagen JPG, PNG o WebP con contraste, de hasta 15 MB.";
-    }
-    render(true);
-  }
-  function decodePic(raw, kind) {
-    const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
-    return new Blob([bytes], { type: "image/" + kind });
   }
   window.aromaResult = (type, value) => {
     if (["checklist_saved","checklist_share_error","checklist_error"].includes(type)) {
@@ -786,8 +575,6 @@ function mount(root) {
       return;
     }
     if (type === "error") return note(value);
-    if (type === "photo" && page === 13)
-      return handleFiles("choose", [decodePic(value, "jpeg")]);
     if (type === "saved") {
       s.backupTime = now();
       persist();
@@ -802,7 +589,7 @@ function mount(root) {
         if (
           !Array.isArray(r.ids) ||
           new Set(r.ids).size !== r.ids.length ||
-          !r.ids.every((id) => A.some((x) => x.id === id))
+          !r.ids.every(validId)
         )
           return note("Partida inválida o catálogo incompatible");
         compare({
@@ -815,7 +602,6 @@ function mount(root) {
     }
   };
   function content() {
-    if (page === 13) return camera();
     if (page === 14) return checklistPage();
     switch (page) {
       case 0:
@@ -846,7 +632,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC9<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC10<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -913,7 +699,7 @@ function mount(root) {
               G.length +
               " generaciones · " +
               A.length +
-              " registros</p><small>Actualización con el APK. Las marcas se conservan por identificador.</small>",
+              " registros del catálogo clásico (2002–2010)</p><small>Actualización con el APK. Las marcas se conservan por identificador.</small>",
           ) +
           panel(
             "<b>Imágenes · " +
@@ -949,7 +735,7 @@ function mount(root) {
   }
   function render(reset = false) {
     let y = reset ? 0 : one("main")?.scrollTop || 0,
-      tab = page === 13 ? 13 : page === 9 ? 0 : page > 3 ? 3 : page,
+      tab = page === 9 ? 0 : page > 3 ? 3 : page,
       welcome = [10, 11].includes(page);
     root.innerHTML =
       '<div lang="es" class="app ' +
@@ -988,15 +774,7 @@ function mount(root) {
     if (reset) (one("h1") || one("main")).focus({ preventScroll: true });
   }
   function go(n) {
-    if (n === 13) {
-      if (page === 13) return;
-      returnPage = page;
-      returnY = one("main").scrollTop;
-      page = 13;
-      render(true);
-      return;
-    }
-    if (page === 13) clearScan();
+    if (n === 13) return;
     if (page === 0) homeY = one("main").scrollTop;
     let restore = page === 9 && n === 0;
     page = n;
@@ -1035,7 +813,7 @@ function mount(root) {
         .filter((x) => !b.includes(x))
         .map((id) => {
           let x = A.find((v) => v.id === id);
-          if (!x) return "Registro pendiente";
+          if (!x) return archivedIds.has(id) ? "Registro fuera del alcance · " + esc(id) : "Registro pendiente";
           return (
             esc(x.name) +
             " · " +
@@ -1081,15 +859,6 @@ function mount(root) {
     if(page===9){
       if(a==="checklist"){checklistY=one("main").scrollTop;checklistScope=0;checklistStyle=0;page=14;return render(true);}
       if(a==="subprev"||a==="subnext"){sub=Math.max(0,Math.min(sections(g).length-1,sub+(a==="subnext"?1:-1)));return render(true);}
-    }
-    if (page === 13) {
-      if (a === "back") return cameraBack();
-      if (a === "take" || a === "choose")
-        return Olocoons.action(a === "take" ? 1 : 2, "");
-      if (a === "rescan") {
-        clearScan();
-        return render(true);
-      }
     }
     let n = Number(a.slice(1));
     if (/^p\d+$/.test(a)) return go(n);
@@ -1158,11 +927,11 @@ function mount(root) {
       case "reset":
         return ask(
           "¿Restablecer la colección?",
-          "Se quitarán todas tus marcas locales. Se conservará una copia anterior.",
+          "Se quitarán las marcas del catálogo clásico. Las marcas fuera del alcance se conservan, además de una copia anterior.",
           "Quitar todas las marcas",
           () => {
             s.previous = { ids: [...s.ids], time: now() };
-            s.ids = [];
+            s.ids = s.ids.filter(id=>archivedIds.has(id));
             if (!persist()) return;
             render();
             note("Colección restablecida");
@@ -1193,7 +962,6 @@ function mount(root) {
   };
   root.onkeydown = (e) => {
     if (e.key === "Escape" && page === 14) return checklistBack();
-    if (e.key === "Escape" && page === 13) return cameraBack();
     if (e.key === "Escape" && !one("dialog").open && page)
       go(page === 9 || page < 4 ? 0 : 3);
   };
@@ -1203,10 +971,6 @@ function mount(root) {
       return true;
     }
     if (page === 14) { checklistBack(); return true; }
-    if (page === 13) {
-      cameraBack();
-      return true;
-    }
     if (!page) return false;
     go(page === 9 || page < 4 ? 0 : 3);
     return true;
