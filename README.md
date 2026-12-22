@@ -33,7 +33,7 @@ Instala el APK directamente en tu dispositivo Android. Si actualizas desde una v
 
 No hay registro, autenticación, reconocimiento fotográfico, servidor, sincronización remota ni permiso INTERNET. Los enlaces externos y las aplicaciones elegidas para compartir pueden requerir conexión.
 
-<img width="1200" height="2670" alt="Screenshot_20261222-093745_Olocoons" src="https://github.com/user-attachments/assets/483e442f-1d14-42c7-983e-6016129e8ca4" />
+<p align="center"><img width="290" alt="Screenshot_20261222-093745_Olocoons" src="https://github.com/user-attachments/assets/483e442f-1d14-42c7-983e-6016129e8ca4" /></p>
 
 ## Catálogo clásico
 
