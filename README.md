@@ -10,6 +10,16 @@ Administrador de colecciones Olocoons para Android, dedicado a las generaciones 
 ![Version](https://img.shields.io/badge/Versi%C3%B3n-1.0.0-006B57)
 ![Offline](https://img.shields.io/badge/Modo-Offline-006B57)
 
+## Descargar
+
+| Plataforma | Paquete | Requisitos |
+| --- | --- | --- |
+| Android | [Descargar APK v1.0.0](https://github.com/AdolfoGu/Olocoons-Collection-Manager/releases/download/v1.0.0/Olocoons-Collection-Manager-v1.0.0-Android.apk) | Android 8.0 (API 26) o superior, ARM64 o x86-64 |
+
+[Ver release v1.0.0](https://github.com/AdolfoGu/Olocoons-Collection-Manager/releases/tag/v1.0.0) · [Verificar SHA-256](https://github.com/AdolfoGu/Olocoons-Collection-Manager/releases/download/v1.0.0/Olocoons-Collection-Manager-v1.0.0-Android.apk.sha256)
+
+Instala el APK directamente en tu dispositivo Android. Si actualizas desde una versión anterior, exporta primero tu partida SAV. Los recursos de revisión privada no están autorizados para distribución pública.
+
 ## Características
 
 - Catálogo de siete generaciones con 149 piezas visibles, organizado por presentación cuando corresponde.
