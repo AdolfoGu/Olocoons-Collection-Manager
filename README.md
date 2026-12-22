@@ -17,7 +17,7 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Foto de perfil opcional, seleccionada mediante el selector de imágenes de Android, con posibilidad de cambiarla o eliminarla. No reintroducir la cámara ni el reconocimiento fotográfico.
 - Guardar el nombre en las preferencias locales de SQLite y una copia optimizada de la foto en almacenamiento privado de la aplicación, sin depender de la ruta original de la galería. Mantener el avatar de iniciales como alternativa.
 - Persistir ambos datos al cerrar y reiniciar la aplicación y al actualizar el APK. Sin permiso INTERNET ni acceso general a la galería, cuentas o nube.
-- En v0.5.0 evaluar un respaldo local compatible que incluya opcionalmente el perfil, conservando la importación de las partidas SAV existentes. No cambiar el formato actual hasta diseñar y probar la migración.
+- v0.5.0 incorpora SAV v2 con perfil opcional y conserva la importación y exportación SAV v1.
 - Validar edición, cancelación, reemplazo, eliminación de foto, persistencia, funcionamiento offline y conservación de adquisiciones en ambos temas.
 - Estado: validada por el propietario y consolidada en v0.4.0 Stable.
 
@@ -71,7 +71,7 @@ Esta base todavía requiere compilación y prueba física. No es una publicació
 
 ## Siguiente etapa
 
-Mejorar la integridad y los respaldos locales en v0.5.0, con recuperación opcional del perfil. La cámara y la nube quedan fuera del alcance. Verificar derechos de las ilustraciones antes de cualquier distribución pública.
+Auditar seguridad, integridad, rendimiento y empaquetado en v0.9.0. La cámara y la nube quedan fuera del alcance. Verificar derechos de las ilustraciones antes de cualquier distribución pública.
 
 
 ### v0.3.0 RC2 — catálogo simplificado
@@ -163,3 +163,8 @@ RC4 validada por el propietario. Se consolida el perfil local, el pulido de AROM
 ### v0.5.0 RC1 — respaldo local con perfil opcional
 
 SAV v1 sigue disponible para exportar solo adquisiciones y para importar partidas anteriores. SAV v2 agrega `profile: {name, photo}` (JPEG base64, vacío si no hay foto); máximo de archivo 2 MB. El perfil puede excluirse durante la restauración. La foto privada existente migra a una tabla SQLite cuando se consulta; el archivo anterior solo se elimina tras confirmar la escritura. Restauración de nombre, avatar y adquisiciones mediante una única transacción. Se valida el archivo, los IDs y el JPEG (hasta 512 px); se rechazan incompatibilidades sin aplicar cambios. La copia anterior integrada conserva únicamente adquisiciones, no el perfil: exportar el perfil previo si se desea conservarlo. SAV sin cifrado, conservar en lugar seguro. Sin cuentas, nube ni nuevos permisos. Pruebas de Rust y Android pendientes de compilación local.
+
+
+### v0.5.0 Stable — Local Backup
+
+RC1 validada por el propietario. Se consolida SAV v1/v2, migración del avatar y restauración opcional del perfil. Solo cambia la versión (versionCode 50002), sus rótulos y documentación. Recompilación estable pendiente.
