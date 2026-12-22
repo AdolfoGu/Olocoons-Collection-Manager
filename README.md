@@ -9,7 +9,7 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Adquisiciones y preferencias en SQLite; exportación/importación manual de partidas SAV, con confirmación de reemplazo y copia anterior. Conservar una copia fuera del teléfono antes de desinstalar.
 - Checklist PNG generado localmente, guardado automático y compartir mediante el selector de Android. Las aplicaciones externas se eligen voluntariamente.
 - El APK no solicita permiso INTERNET. Los enlaces externos de ayuda y las apps externas pueden requerir conexión.
-- Roadmap: consolidación 0.3.0 estable; 0.4.0 auditoría UX/UI y personalización local del perfil; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
+- Roadmap: 0.3.0 estable consolidada a partir de RC12 validada; 0.4.0 auditoría UX/UI y personalización local del perfil; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
 
 ### v0.4.0 — Personalización del perfil (planificada)
 
@@ -19,7 +19,13 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Persistir ambos datos al cerrar y reiniciar la aplicación y al actualizar el APK. Sin permiso INTERNET ni acceso general a la galería, cuentas o nube.
 - En v0.5.0 evaluar un respaldo local compatible que incluya opcionalmente el perfil, conservando la importación de las partidas SAV existentes. No cambiar el formato actual hasta diseñar y probar la migración.
 - Validar edición, cancelación, reemplazo, eliminación de foto, persistencia, funcionamiento offline y conservación de adquisiciones en ambos temas.
-- Estado: planificada, no implementada en RC12.
+- Estado: planificada, no implementada en v0.3.0 Stable.
+
+## v0.3.0 Stable — Classic Local Edition
+
+Base funcional RC12 validada en dispositivo por el propietario. Siete generaciones, 149 piezas visibles, 156 imágenes previstas en el paquete privado. Guardado SQLite, partidas SAV, filtros y checklist PNG con guardado en Descargas y compartir nativo. Sin cámara, cuentas, nube ni permiso INTERNET.
+
+Esta consolidación cambia únicamente la versión de Android (versionCode 30013), los rótulos de versión y la documentación. Conserva el identificador, esquema de datos y flujo de firma. La nueva compilación estable debe comprobarse en el dispositivo. Los recursos con derechos pendientes continúan en revisión privada y no autorizan distribución.
 
 ## Historial: v0.3.0 RC1 — AROMA
 
@@ -65,7 +71,7 @@ Esta base todavía requiere compilación y prueba física. No es una publicació
 
 ## Siguiente etapa
 
-Verificar la interfaz y los respaldos en Android, recuperar imágenes autorizadas y medir la precisión de la cámara por generación.
+Desarrollar la personalización del perfil local y auditar la interfaz AROMA en v0.4.0. La cámara y la nube quedan fuera del alcance. Verificar derechos de las ilustraciones antes de cualquier distribución pública.
 
 
 ### v0.3.0 RC2 — catálogo simplificado
