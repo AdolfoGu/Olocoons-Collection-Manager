@@ -158,3 +158,8 @@ Se corrige la interpretación de RC3: el marco a retirar es la franja exterior d
 ### v0.4.0 Stable — AROMA My Profile
 
 RC4 validada por el propietario. Se consolida el perfil local, el pulido de AROMA y las cápsulas flotantes. Solo cambia la versión (versionCode 40005) y la documentación. Recompilación estable pendiente.
+
+
+### v0.5.0 RC1 — respaldo local con perfil opcional
+
+SAV v1 sigue disponible para exportar solo adquisiciones y para importar partidas anteriores. SAV v2 agrega `profile: {name, photo}` (JPEG base64, vacío si no hay foto); máximo de archivo 2 MB. El perfil puede excluirse durante la restauración. La foto privada existente migra a una tabla SQLite cuando se consulta; el archivo anterior solo se elimina tras confirmar la escritura. Restauración de nombre, avatar y adquisiciones mediante una única transacción. Se valida el archivo, los IDs y el JPEG (hasta 512 px); se rechazan incompatibilidades sin aplicar cambios. La copia anterior integrada conserva únicamente adquisiciones, no el perfil: exportar el perfil previo si se desea conservarlo. SAV sin cifrado, conservar en lugar seguro. Sin cuentas, nube ni nuevos permisos. Pruebas de Rust y Android pendientes de compilación local.

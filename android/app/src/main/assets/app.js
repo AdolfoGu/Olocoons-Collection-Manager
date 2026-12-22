@@ -579,19 +579,20 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.4.0 Stable</p>"
+      "<p>AROMA · v0.5.0 RC1</p>"
     );
   }
   function backup() {
     return (
       panel(
-        "<b>olocoons.sav</b><p>Tu colección se guarda en este dispositivo. Exporta una partida y conserva una copia en otra ubicación antes de desinstalar o cambiar de teléfono. Por ahora la partida SAV no contiene el nombre ni la foto del perfil.</p><p>Último respaldo · " +
+        "<b>olocoons.sav</b><p>Tu colección se guarda en este dispositivo. Exporta una partida y conserva una copia en otra ubicación antes de desinstalar o cambiar de teléfono. Puedes exportar solo tus adquisiciones o un respaldo que incluya tu nombre y fotografía. El archivo no está cifrado: guárdalo en un lugar seguro.</p><p>Último respaldo · " +
           esc(s.backupTime || "Sin respaldo") +
           "</p>" +
-          btn("save", "Exportar partida", "primary") +
+          btn("save", "Exportar colección y perfil", "primary") +
+          btn("savecollection", "Exportar solo colección") +
           btn("import", "Importar partida"),
       ) +
-      (s.previous ? btn("undo", "Revisar copia anterior") : "") +
+      (s.previous ? btn("undo", "Revisar adquisiciones anteriores") : "") +
       btn("reset", "Restablecer colección", "danger")
     );
   }
@@ -627,19 +628,9 @@ function mount(root) {
     }
     if (type === "import") {
       try {
-        const r = JSON.parse(value);
-        if (r.format !== "olocoons" || r.version !== 1)
-          return note("Partida incompatible");
-        if (
-          !Array.isArray(r.ids) ||
-          new Set(r.ids).size !== r.ids.length ||
-          !r.ids.every(validId)
-        )
-          return note("Partida inválida o catálogo incompatible");
-        compare({
-          ids: r.ids,
-          time: typeof r.time === "string" ? r.time.slice(0, 45) : "",
-        });
+        const r = parseBackup(value);
+        if (!r) return note("Partida inválida o catálogo incompatible. No se modificaron tus datos.");
+        compare(r);
       } catch {
         return note("Archivo inválido");
       }
@@ -674,7 +665,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 Stable<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.5.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -718,7 +709,7 @@ function mount(root) {
               ) +
               faq(
                 "¿Necesito internet?",
-                "No. El catálogo, las adquisiciones, los respaldos y los checklists funcionan localmente, sin cuenta ni conexión. Solo los enlaces externos y las aplicaciones elegidas al compartir pueden requerir internet.",
+                "No. El catálogo, las adquisiciones, el perfil, los respaldos y los checklists funcionan localmente, sin cuenta ni conexión. Solo los enlaces externos y las aplicaciones elegidas al compartir pueden requerir internet.",
               ) +
               faq(
                 "¿Qué significa referencia?",
@@ -848,9 +839,26 @@ function mount(root) {
       (ok ? btn("confirm", ok, "primary") : "");
     d.showModal();
   }
+  function parseBackup(raw) {
+    const r=JSON.parse(raw);
+    if(!r||r.format!=="olocoons"||![1,2].includes(r.version)||!Array.isArray(r.ids)||new Set(r.ids).size!==r.ids.length||!r.ids.every(id=>typeof id==="string"&&validId(id)))return null;
+    const result={ids:[...r.ids],time:typeof r.time==="string"?r.time.slice(0,45):""};
+    if(r.version===2){
+      const p=r.profile;
+      if(!p||typeof p.name!=="string"||p.name.length>60||/[\u0000-\u001f\u007f-\u009f]/u.test(p.name)||typeof p.photo!=="string"||p.photo.length>1333336||!Olocoons.validBackupAvatar(p.photo))return null;
+      result.profile={name:p.name.trim(),photo:p.photo};
+    }
+    return result;
+  }
+  function createBackup(includeProfile) {
+    const result={format:"olocoons",version:includeProfile?2:1,ids:[...s.ids],time:now()};
+    if(includeProfile)result.profile={name:profileName(),photo:Olocoons.profilePhoto()};
+    return JSON.stringify(result);
+  }
   function compare(r) {
     if (!r) return note("Primero genera un respaldo");
-    if (same(r.ids, s.ids)) return note("Partida idéntica. Sin cambios.");
+    const profileChanged=!!r.profile&&(r.profile.name!==profileName()||r.profile.photo!==Olocoons.profilePhoto());
+    if (same(r.ids, s.ids)&&!profileChanged) return note("Partida idéntica. Sin cambios.");
     let diff = (a, b) =>
       a
         .filter((x) => !b.includes(x))
@@ -867,7 +875,7 @@ function mount(root) {
         })
         .join(", ") || "Ninguna";
     ask(
-      "Partida diferente",
+      "Revisar restauración",
       "olocoons.sav · " +
         esc(r.time) +
         "<br>Local · " +
@@ -880,12 +888,20 @@ function mount(root) {
         diff(r.ids, s.ids) +
         "<br>Se quitan · " +
         diff(s.ids, r.ids) +
-        "<br>Guardaremos una copia anterior.",
+        (r.profile?'<div class="panel"><b>Perfil del respaldo</b><p>'+esc(r.profile.name||"Sin nombre")+' · '+(r.profile.photo?"Con fotografía":"Sin fotografía")+'</p><label class="row">Restaurar también el perfil<input type="checkbox" id="restore-profile" checked></label><small>Si lo desmarcas, conservarás el nombre y la foto actuales. La copia anterior integrada solo guarda adquisiciones; exporta tu perfil actual antes de reemplazarlo si quieres conservarlo.</small></div>':"<br>El perfil local no cambiará.")+
+        "<br>Guardaremos las adquisiciones anteriores.",
       "Reemplazar local",
       () => {
+        const include=!!r.profile&&!!one("#restore-profile")?.checked;
+        const old={...s};
         s.previous = { ids: [...s.ids], time: now() };
         s.ids = [...r.ids];
-        if (!persist()) return;
+        if(include){
+          s.profileName=r.profile.name;
+          const next=JSON.stringify(s);
+          if(!Olocoons.restoreProfile(next,r.profile.photo)){s=old;render();return note("No se pudo restaurar. No se modificaron tus datos.");}
+          last=next;volatile=false;
+        }else if (!persist()) return;
         render();
         note("Recuperación exitosa");
       },
@@ -963,15 +979,9 @@ function mount(root) {
         return pending?.();
 
       case "save":
-        return Olocoons.action(
-          3,
-          JSON.stringify({
-            format: "olocoons",
-            version: 1,
-            ids: s.ids,
-            time: now(),
-          }),
-        );
+        return Olocoons.action(3,createBackup(true));
+      case "savecollection":
+        return Olocoons.action(3,createBackup(false));
       case "import":
         return Olocoons.action(4, "");
       case "undo":

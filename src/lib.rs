@@ -216,7 +216,26 @@ mod tests {
     }
 }
 
+fn avatar_table(db:&Connection)->rusqlite::Result<()> {
+    db.execute_batch("CREATE TABLE IF NOT EXISTS profile_avatar (singleton INTEGER PRIMARY KEY CHECK(singleton=1), photo TEXT NOT NULL)")
+}
+fn avatar_read(db:&Connection)->rusqlite::Result<Option<String>> {
+    use rusqlite::OptionalExtension;
+    avatar_table(db)?;
+    db.query_row("SELECT photo FROM profile_avatar WHERE singleton=1",[],|r|r.get(0)).optional()
+}
+fn avatar_write(db:&Connection, photo:&str)->rusqlite::Result<()> {
+    if photo.len()>1333336 || !photo.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'+'||b==b'/'||b==b'=') {
+        return Err(rusqlite::Error::InvalidQuery);
+    }
+    avatar_table(db)?;
+    db.execute("INSERT INTO profile_avatar VALUES(1,?1) ON CONFLICT(singleton) DO UPDATE SET photo=excluded.photo",[photo])?;
+    Ok(())
+}
 fn save_state(db: &mut Connection, raw: &str) -> rusqlite::Result<()> {
+    save_state_with_avatar(db,raw,None)
+}
+fn save_state_with_avatar(db: &mut Connection, raw: &str, avatar:Option<&str>) -> rusqlite::Result<()> {
     use rusqlite::Error::InvalidQuery;
     if raw.len()>262144 {return Err(InvalidQuery);}
     let value:Value=serde_json::from_str(raw).map_err(|_|InvalidQuery)?;
@@ -237,7 +256,46 @@ fn save_state(db: &mut Connection, raw: &str) -> rusqlite::Result<()> {
         }
     }
     tx.execute("INSERT INTO aroma_state(singleton,payload) VALUES(1,?1) ON CONFLICT(singleton) DO UPDATE SET payload=excluded.payload",[raw])?;
+    if let Some(photo)=avatar { avatar_write(&tx,photo)?; }
     tx.commit()
+}
+
+#[cfg(target_os="android")]
+#[no_mangle]
+pub extern "system" fn Java_mx_adolfogu_olocoons_MainActivity_nativeReadAvatar(
+    mut env:jni::JNIEnv, _class:jni::objects::JClass, path:jni::objects::JString
+) -> jni::sys::jstring {
+    let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+        let file:String=env.get_string(&path).ok()?.into();
+        avatar_read(&Connection::open(file).ok()?).ok().flatten()
+    })).ok().flatten();
+    match result {
+        Some(photo)=>env.new_string(photo).map(|s|s.into_raw()).unwrap_or(std::ptr::null_mut()),
+        None=>std::ptr::null_mut(),
+    }
+}
+#[cfg(target_os="android")]
+#[no_mangle]
+pub extern "system" fn Java_mx_adolfogu_olocoons_MainActivity_nativeWriteAvatar(
+    mut env:jni::JNIEnv, _class:jni::objects::JClass, path:jni::objects::JString, photo:jni::objects::JString
+) -> jni::sys::jboolean {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+        let file:String=env.get_string(&path).ok()?.into();
+        let image:String=env.get_string(&photo).ok()?.into();
+        avatar_write(&Connection::open(file).ok()?,&image).ok()
+    })).ok().flatten().is_some() as jni::sys::jboolean
+}
+#[cfg(target_os="android")]
+#[no_mangle]
+pub extern "system" fn Java_mx_adolfogu_olocoons_MainActivity_nativeRestoreProfile(
+    mut env:jni::JNIEnv, _class:jni::objects::JClass, path:jni::objects::JString, data:jni::objects::JString, photo:jni::objects::JString
+) -> jni::sys::jboolean {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+        let file:String=env.get_string(&path).ok()?.into();
+        let raw:String=env.get_string(&data).ok()?.into();
+        let image:String=env.get_string(&photo).ok()?.into();
+        save_state_with_avatar(&mut Connection::open(file).ok()?,&raw,Some(&image)).ok()
+    })).ok().flatten().is_some() as jni::sys::jboolean
 }
 
 #[cfg(target_os="android")]
@@ -284,4 +342,25 @@ fn local_profile_name_is_optional_and_preserves_collection() {
     updated["profileName"]=json!("");
     save_state(&mut db,&updated.to_string()).unwrap();
     assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+}
+
+#[test]
+fn restore_profile_and_collection_are_atomic() {
+    let mut db=Connection::open_in_memory().unwrap();
+    catalog(&mut db).unwrap();
+    assert_eq!(avatar_read(&db).unwrap(),None);
+    avatar_write(&db,"YWJj").unwrap();
+    let old=json!({"ids":["olorocos-2002/personaje/acibio"],"profileName":"Anterior"});
+    save_state(&mut db,&old.to_string()).unwrap();
+    let updated=json!({"ids":[],"profileName":"Nuevo"});
+    assert!(save_state_with_avatar(&mut db,&updated.to_string(),Some("!")).is_err());
+    assert_eq!(catalog(&mut db).unwrap()["state"],old);
+    assert_eq!(avatar_read(&db).unwrap().as_deref(),Some("YWJj"));
+    assert!(save_state_with_avatar(&mut db,r#"{"ids":["inexistente"]}"#,Some("")).is_err());
+    assert_eq!(avatar_read(&db).unwrap().as_deref(),Some("YWJj"));
+    save_state_with_avatar(&mut db,&updated.to_string(),Some("")).unwrap();
+    assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+    assert_eq!(avatar_read(&db).unwrap().as_deref(),Some(""));
+    save_state(&mut db,&old.to_string()).unwrap();
+    assert_eq!(avatar_read(&db).unwrap().as_deref(),Some(""));
 }

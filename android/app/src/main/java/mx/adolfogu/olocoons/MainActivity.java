@@ -34,24 +34,59 @@ public final class MainActivity extends Activity {
     private static native String nativeCatalog(String path);
     private WebView web;
     private static native boolean nativeSave(String path,String json);
+    private static native String nativeReadAvatar(String path);
+    private static native boolean nativeWriteAvatar(String path,String photo);
+    private static native boolean nativeRestoreProfile(String path,String json,String photo);
+    private static final int SAV_LIMIT=2000000;
+    private String databasePath(){return getDatabasePath("olocoons.sqlite").getAbsolutePath();}
     private String pendingSave;
     private static final int PROFILE_PICKER=61;
     private static final Object PROFILE_LOCK=new Object();
-    private boolean profilePicking;
-    private boolean profileProcessing;
+    private volatile boolean profilePicking;
+    private volatile boolean profileProcessing;
     private AtomicFile profileFile(){return new AtomicFile(new File(getFilesDir(),"profile-avatar.jpg"));}
     private String profilePhoto(){
         synchronized(PROFILE_LOCK){
-            try{return Base64.encodeToString(read(profileFile().openRead(),1000000),Base64.NO_WRAP);}
-            catch(IOException e){return "";}
+            String stored=nativeReadAvatar(databasePath());
+            if(stored!=null)return stored;
+            // Upgrade the existing private avatar only after a successful SQLite write.
+            try{
+                String legacy=Base64.encodeToString(read(profileFile().openRead(),1000000),Base64.NO_WRAP);
+                if(nativeWriteAvatar(databasePath(),legacy))profileFile().delete();
+                return legacy;
+            }catch(IOException e){return "";}
         }
     }
     private boolean removeProfilePhoto(){
         synchronized(PROFILE_LOCK){
-            AtomicFile file=profileFile();
-            file.delete();
-            File base=file.getBaseFile();
-            return !base.exists()&&!new File(base.getPath()+".bak").exists()&&!new File(base.getPath()+".new").exists();
+            if(!nativeWriteAvatar(databasePath(),""))return false;
+            profileFile().delete();
+            return true;
+        }
+    }
+    private static boolean validBackupAvatar(String photo){
+        if(photo==null||photo.length()>1333336)return false;
+        if(photo.isEmpty())return true;
+        try{
+            if(!photo.matches("[A-Za-z0-9+/]+={0,2}"))return false;
+            byte[] bytes=Base64.decode(photo,Base64.NO_WRAP);
+            if(bytes.length<4||bytes.length>1000000||bytes[0]!=(byte)255||bytes[1]!=(byte)216)return false;
+            if(!Base64.encodeToString(bytes,Base64.NO_WRAP).equals(photo))return false;
+            BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
+            BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);
+            if(!"image/jpeg".equals(options.outMimeType)||options.outWidth<1||options.outHeight<1||options.outWidth>512||options.outHeight>512)return false;
+            Bitmap decoded=BitmapFactory.decodeByteArray(bytes,0,bytes.length);
+            if(decoded==null)return false;
+            decoded.recycle();return true;
+        }catch(RuntimeException|OutOfMemoryError e){return false;}
+    }
+    private boolean restoreProfile(String json,String photo){
+        if(json==null||json.length()>262144||!validBackupAvatar(photo))return false;
+        synchronized(PROFILE_LOCK){
+            if(profileProcessing||profilePicking)return false;
+            if(!nativeRestoreProfile(databasePath(),json,photo))return false;
+            profileFile().delete();
+            return true;
         }
     }
     private void chooseProfilePhoto(){
@@ -114,10 +149,8 @@ public final class MainActivity extends Activity {
                 byte[] bytes=read(getContentResolver().openInputStream(uri),20000000);
                 byte[] photo=optimizeProfilePhoto(bytes);
                 synchronized(PROFILE_LOCK){
-                    AtomicFile file=profileFile();
-                    FileOutputStream out=null;
-                    try{out=file.startWrite();out.write(photo);file.finishWrite(out);out=null;}
-                    finally{if(out!=null)file.failWrite(out);}
+                    if(!nativeWriteAvatar(databasePath(),Base64.encodeToString(photo,Base64.NO_WRAP)))throw new IOException();
+                    profileFile().delete();
                 }
                 success=true;
             }catch(IOException|RuntimeException|OutOfMemoryError ignored){}
@@ -271,7 +304,7 @@ public final class MainActivity extends Activity {
                     runOnUiThread(()->respond("saved",""));return;
                 }
                 if(request==4){
-                    String json=new String(read(getContentResolver().openInputStream(data.getData()),262144),"UTF-8");
+                    String json=new String(read(getContentResolver().openInputStream(data.getData()),SAV_LIMIT),"UTF-8");
                     runOnUiThread(()->respond("import",json));return;
                 }
             }catch(Exception e){runOnUiThread(()->respond("error","No se pudo procesar la partida."));}
@@ -312,9 +345,11 @@ public final class MainActivity extends Activity {
                 return nativeSave(getDatabasePath("olocoons.sqlite").getAbsolutePath(),state);
             }
             @JavascriptInterface public void action(int code,String data){
-                if((code==3||code==4)&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
+                if((code==3||code==4)&&data!=null&&data.length()<=SAV_LIMIT)runOnUiThread(()->open(code,data));
             }
             @JavascriptInterface public String profilePhoto(){return MainActivity.this.profilePhoto();}
+            @JavascriptInterface public boolean validBackupAvatar(String photo){return MainActivity.validBackupAvatar(photo);}
+            @JavascriptInterface public boolean restoreProfile(String state,String photo){return MainActivity.this.restoreProfile(state,photo);}
             @JavascriptInterface public void chooseProfilePhoto(){runOnUiThread(()->MainActivity.this.chooseProfilePhoto());}
             @JavascriptInterface public boolean removeProfilePhoto(){return MainActivity.this.removeProfilePhoto();}
             @JavascriptInterface public void exportChecklist(String encoded,String name){
