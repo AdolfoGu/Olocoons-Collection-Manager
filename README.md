@@ -9,7 +9,17 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Adquisiciones y preferencias en SQLite; exportación/importación manual de partidas SAV, con confirmación de reemplazo y copia anterior. Conservar una copia fuera del teléfono antes de desinstalar.
 - Checklist PNG generado localmente, guardado automático y compartir mediante el selector de Android. Las aplicaciones externas se eligen voluntariamente.
 - El APK no solicita permiso INTERNET. Los enlaces externos de ayuda y las apps externas pueden requerir conexión.
-- Roadmap: consolidación 0.3.0 estable; 0.4.0 auditoría UX/UI; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
+- Roadmap: consolidación 0.3.0 estable; 0.4.0 auditoría UX/UI y personalización local del perfil; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
+
+### v0.4.0 — Personalización del perfil (planificada)
+
+- Nombre de usuario editable y opcional, sin registro ni autenticación.
+- Foto de perfil opcional, seleccionada mediante el selector de imágenes de Android, con posibilidad de cambiarla o eliminarla. No reintroducir la cámara ni el reconocimiento fotográfico.
+- Guardar el nombre en las preferencias locales de SQLite y una copia optimizada de la foto en almacenamiento privado de la aplicación, sin depender de la ruta original de la galería. Mantener el avatar de iniciales como alternativa.
+- Persistir ambos datos al cerrar y reiniciar la aplicación y al actualizar el APK. Sin permiso INTERNET ni acceso general a la galería, cuentas o nube.
+- En v0.5.0 evaluar un respaldo local compatible que incluya opcionalmente el perfil, conservando la importación de las partidas SAV existentes. No cambiar el formato actual hasta diseñar y probar la migración.
+- Validar edición, cancelación, reemplazo, eliminación de foto, persistencia, funcionamiento offline y conservación de adquisiciones en ambos temas.
+- Estado: planificada, no implementada en RC12.
 
 ## Historial: v0.3.0 RC1 — AROMA
 
