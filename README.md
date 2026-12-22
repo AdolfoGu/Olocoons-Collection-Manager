@@ -143,3 +143,8 @@ Perfil local con nombre opcional (hasta 60 unidades UTF-16), iniciales y fotogra
 ### v0.4.0 RC2 — pulido AROMA
 
 RC1 validada por el propietario. Revisión estática de interfaz: estados vacíos específicos, indicador de presentación activa, conteo de exportación y mensajes separados de adquisición y aviso visible; controles responsivos, indicadores accesibles, orden cronológico explícito y edición de nombre con Enter. Sin cambios al catálogo, SQLite, código nativo, formato SAV, imágenes ni permisos. Pruebas de renderizado lógico y sintaxis realizadas; validación visual y compilación Android pendientes.
+
+
+### v0.4.0 RC3 — navegación de presentaciones sin marco
+
+RC2 validada por el propietario salvo la preferencia visual del indicador central. Se retira el fondo y el borde visible de la cápsula central de navegación entre figuras pequeñas y grandes. Se conserva el espacio, las flechas, el texto, el progreso y los estados de navegación en ambos temas. Sin cambios funcionales, de datos, imágenes ni respaldos. Validación visual en Android pendiente.
