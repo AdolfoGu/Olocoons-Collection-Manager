@@ -168,3 +168,8 @@ SAV v1 sigue disponible para exportar solo adquisiciones y para importar partida
 ### v0.5.0 Stable — Local Backup
 
 RC1 validada por el propietario. Se consolida SAV v1/v2, migración del avatar y restauración opcional del perfil. Solo cambia la versión (versionCode 50002), sus rótulos y documentación. Recompilación estable pendiente.
+
+
+### v0.9.0 RC1 — auditoría de lanzamiento
+
+Base v0.5.0 validada. Pruebas de regresión JavaScript incorporadas al Docker existente: catálogo de 149 piezas, presentaciones 12/9, checklist, iniciales, SAV v1/v2 y partidas archivadas. Compilación Rust con lockfile; verificación del APK firmado, permisos, mapa de imágenes y SHA-256 de cada recurso. En modo privado se exige cobertura de 156/156; en modo normal se permite excluir imágenes no autorizadas. Se rechazan SAV malformados y UTF-8 inválido, y se evitan callbacks sobre WebView destruida. Sin cambios a IDs, esquema, UI ni formato SAV. La auditoría no sustituye la prueba física, ni certifica seguridad o derechos de las imágenes. No se publica APK ni recursos privados.

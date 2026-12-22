@@ -258,7 +258,7 @@ public final class MainActivity extends Activity {
         writeChecklist(encoded,name);
     }
     private void respond(String event,String data) {
-        if(web!=null && HOME.equals(web.getUrl()))
+        if(!isFinishing() && !isDestroyed() && web!=null && HOME.equals(web.getUrl()))
             web.evaluateJavascript("window.aromaResult("+JSONObject.quote(event)+","+JSONObject.quote(data)+")",null);
     }
     private static byte[] read(InputStream stream,int limit) throws IOException {
@@ -296,7 +296,7 @@ public final class MainActivity extends Activity {
             try{
                 if(data.getData()==null || !"content".equals(data.getData().getScheme())) throw new IOException();
                 if(request==3){
-                    if(backup==null)throw new IOException();
+                    if(backup==null||backup.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>SAV_LIMIT)throw new IOException();
                     try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
                         if(out==null)throw new IOException();
                         out.write(backup.getBytes("UTF-8"));
@@ -304,7 +304,7 @@ public final class MainActivity extends Activity {
                     runOnUiThread(()->respond("saved",""));return;
                 }
                 if(request==4){
-                    String json=new String(read(getContentResolver().openInputStream(data.getData()),SAV_LIMIT),"UTF-8");
+                    String json=java.nio.charset.StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(read(getContentResolver().openInputStream(data.getData()),SAV_LIMIT))).toString();
                     runOnUiThread(()->respond("import",json));return;
                 }
             }catch(Exception e){runOnUiThread(()->respond("error","No se pudo procesar la partida."));}
@@ -393,7 +393,7 @@ public final class MainActivity extends Activity {
         });
     }
     @Override protected void onDestroy() {
-        if (web != null) { web.removeJavascriptInterface("Olocoons"); web.destroy(); }
+        if (web != null) { WebView old=web; web=null; old.removeJavascriptInterface("Olocoons"); old.destroy(); }
         super.onDestroy();
     }
 }

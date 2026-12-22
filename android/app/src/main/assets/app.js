@@ -579,7 +579,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.5.0 Stable</p>"
+      "<p>AROMA · v0.9.0 RC1</p>"
     );
   }
   function backup() {
@@ -665,7 +665,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.5.0 Stable<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.9.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -840,7 +840,9 @@ function mount(root) {
     d.showModal();
   }
   function parseBackup(raw) {
-    const r=JSON.parse(raw);
+    if(typeof raw!=="string"||raw.length>2000000)return null;
+    let r;
+    try{r=JSON.parse(raw);}catch{return null;}
     if(!r||r.format!=="olocoons"||![1,2].includes(r.version)||!Array.isArray(r.ids)||new Set(r.ids).size!==r.ids.length||!r.ids.every(id=>typeof id==="string"&&validId(id)))return null;
     const result={ids:[...r.ids],time:typeof r.time==="string"?r.time.slice(0,45):""};
     if(r.version===2){
