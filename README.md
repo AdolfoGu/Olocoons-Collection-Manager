@@ -138,3 +138,8 @@ Retira el apartado de sincronización, su ruta y estados de cuenta no utilizados
 ### v0.4.0 RC1 — AROMA My Profile
 
 Perfil local con nombre opcional (hasta 60 unidades UTF-16), iniciales y fotografía seleccionada mediante ACTION_OPEN_DOCUMENT. La foto se copia y recorta al centro, se corrige la orientación EXIF cuando es compatible y se guarda como JPEG de hasta 512 px mediante AtomicFile en almacenamiento privado; se eliminan los metadatos originales. Reemplazo y eliminación independientes del nombre. Cancelar el selector no cambia la foto. El nombre se valida y persiste en SQLite. El SAV v1 conserva su formato y no incluye aún el perfil. No hay reconocimiento, captura de cámara, permisos nuevos, cuentas ni nube. Actualización in situ con la firma habitual. Pruebas Rust y Android pendientes.
+
+
+### v0.4.0 RC2 — pulido AROMA
+
+RC1 validada por el propietario. Revisión estática de interfaz: estados vacíos específicos, indicador de presentación activa, conteo de exportación y mensajes separados de adquisición y aviso visible; controles responsivos, indicadores accesibles, orden cronológico explícito y edición de nombre con Enter. Sin cambios al catálogo, SQLite, código nativo, formato SAV, imágenes ni permisos. Pruebas de renderizado lógico y sintaxis realizadas; validación visual y compilación Android pendientes.

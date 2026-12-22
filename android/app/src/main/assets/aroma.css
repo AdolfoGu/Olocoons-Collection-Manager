@@ -665,3 +665,50 @@ nav span {
 .profile-card .bar { margin-top:14px; }
 .profile-input-label { display:block; text-align:left; font-size:.82rem; font-weight:650; color:var(--ink); }
 .profile-input { width:100%; border:1px solid var(--line); background:var(--bg); border-radius:12px; padding:10px 12px; margin:8px 0; cursor:text; }
+
+
+/* RC2 — consistent controls, narrow screens and accessible feedback */
+.top > h1 { min-width:0; overflow-wrap:anywhere; }
+.generations-heading { align-items:center; gap:8px; }
+.generations-heading h1 { min-width:0; font-size:1.38rem; }
+.sort-button { color:var(--a); border:1px solid var(--line); background:var(--paper); border-radius:14px; padding:0 10px; flex:none; font-size:.78rem; }
+.catalog-count { gap:8px; margin:12px 0; align-items:baseline; }
+.catalog-count small:first-child { min-width:0; font-weight:650; }
+.catalog-count small:last-child { white-space:nowrap; }
+.catalog-controls .chips { flex-wrap:nowrap; }
+.catalog-controls .chips button { min-width:0; }
+.catalog-progress-copy .row { flex-wrap:wrap; }
+.section-label { overflow-wrap:anywhere; }
+.section-label b { display:block; line-height:1.25; font-size:.88rem; }
+.section-label small { font-variant-numeric:tabular-nums; }
+.checklist-summary { text-align:center; margin:0 0 6px; }
+.check-option { border:2px solid var(--line); }
+.check-style { border:2px solid var(--line); }
+.check-option[aria-pressed=true],.check-style[aria-pressed=true] { border-color:var(--a); }
+.check-option > span:nth-child(2) { overflow-wrap:anywhere; }
+.dialog-body { color:var(--dim); font-size:.86rem; line-height:1.5; margin:10px 0; }
+dialog { max-height:calc(100% - 24px); }
+.profile-input { font-size:1rem; color:var(--ink); }
+.notice { z-index:4; bottom:calc(92px + env(safe-area-inset-bottom)); overflow-wrap:anywhere; }
+#notice:empty { display:none; }
+.empty h2 { margin:14px 0 6px; }
+.empty p { margin:0 auto 14px; max-width:32ch; }
+.tile > span:not(.tick) { min-width:0; max-width:100%; padding:0 3px; overflow-wrap:anywhere; }
+.tile .tick { box-shadow:0 0 0 1px var(--paper); }
+.stats-metric strong,.stats-numbers strong { overflow-wrap:normal; }
+@container (max-width:20rem) {
+  .catalog-progress-copy { flex-basis:100%; }
+  .checklist-button { width:100%; }
+  .section-nav { padding-inline:10px; gap:6px; }
+  .section-arrow { width:48px; }
+  .profile-action { flex:1 1 110px; }
+  .catalog-count small { font-size:.73rem; }
+}
+@container (max-width:17rem) {
+  .generations-heading { flex-wrap:wrap; }
+  nav button { min-width:0; font-size:.58rem; }
+  nav button span { width:100%; }
+  .catalog-controls .chips { flex-wrap:wrap; }
+  .catalog-controls .chips button { flex-basis:30%; }
+  .stats-numbers { flex-wrap:wrap; }
+}

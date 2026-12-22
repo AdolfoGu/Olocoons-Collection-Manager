@@ -184,7 +184,8 @@ function mount(root) {
       return { total, owned, missing: total - owned, percent: total ? Math.round(100 * owned / total) : 0 };
     },
     bar = (n, m) =>
-      '<div class="bar"><i style="width:' +
+      '<div class="bar" role="progressbar" aria-label="Progreso de adquisición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+      Math.round(100*n/(m||1)) + '" aria-valuetext="' + n + ' de ' + m + ' piezas"><i style="width:' +
       (100 * n) / (m || 1) +
       '%"></i></div>',
     btn = (a, t, c = "soft", attrs = "") =>
@@ -279,7 +280,7 @@ function mount(root) {
   function home() {
     return (
       '<div class="row generations-heading"><h1>Generaciones</h1>' +
-      btn("sort", icon(15) + (rev ? "Recientes" : "Por año"), "accent") +
+      btn("sort", icon(15) + (rev ? "Recientes" : "Antiguas"), "sort-button", 'aria-label="Cambiar orden cronológico" aria-pressed="' + rev + '"') +
       '</div><div class="grid">' +
       (rev ? [...G].reverse() : G)
         .map((z) => {
@@ -293,7 +294,7 @@ function mount(root) {
               '<span class="year">' +
               z.year +
               '</span></div><div class="body"><b>' +
-              z.name +
+              esc(z.name) +
               "</b><small>" +
               (m > 0 && n === m ? "✓ " : "") +
               n +
@@ -374,21 +375,26 @@ function mount(root) {
         }
       }
     }
-    return out || '<div class="empty">' + icon(1,42) + '<h2>' +
-      (page===1&&!count(V)?"Tu colección empieza aquí":"Sin coincidencias") +
-      '</h2>' + btn(page===1&&!count(V)?"p0":"clear",page===1&&!count(V)?"Explorar generaciones":"Mostrar todas") + '</div>';
+    if(out)return out;
+    const emptyCollection=page===1&&!count(V);
+    const title=emptyCollection?"Tu colección empieza aquí":page===9&&filter===1?"Todavía no tienes piezas de esta presentación":page===9&&filter===2?"¡Tienes todas las piezas de esta presentación!":"Sin coincidencias";
+    const help=emptyCollection?"Toca una tarjeta en Generaciones para registrar tu primera pieza.":page===9&&filter===1?"Selecciona una pieza en Todas para marcarla como adquirida.":page===9&&filter===2?"Puedes revisar todas tus piezas o generar un checklist.":"Cambia el filtro o el nombre de búsqueda.";
+    return '<div class="empty">' + icon(1,42) + '<h2>'+title+'</h2><p>'+help+'</p>' +
+      btn(emptyCollection?"p0":"clear",emptyCollection?"Explorar generaciones":"Mostrar todas") + '</div>';
   }
   function catalog() {
     if (page===9) {
-      const p=progress(g.items);
+      const p=progress(g.items), section=currentSection(), cp=progress(section.items);
       return '<div class="catalog-controls">' +
         chips("f",["Todas","Adquiridas","Faltantes"],filter) +
         '<section class="catalog-progress"><div class="catalog-progress-copy"><div class="row"><small>Progreso de la colección</small><b>' + p.owned + '/' + p.total + '</b></div>' +
         bar(p.owned,p.total) + '</div>' +
         btn("checklist",icon(11,18)+"Checklist","checklist-button") +
-        '</section><small class="catalog-count">Mostrando ' + shownItems().length + ' piezas</small></div><div id="results">' + results() + '</div>';
+        '</section><div class="catalog-count row"><small>' +
+        (sections(g).length>1?esc(section.label)+' · '+cp.owned+'/'+cp.total:'Piezas de la colección') +
+        '</small><small>Mostrando '+shownItems().length+'</small></div></div><div id="results">' + results() + '</div>';
     }
-    return '<p>Total de marcas · ' + count(V) + '</p><label class="search">' + icon(9) +
+    return '<p>'+count(V)+' piezas adquiridas de '+V.length+'</p><label class="search">' + icon(9) +
       '<input id="query" type="search" aria-label="Buscar nombre" placeholder="Buscar por nombre" value="' + esc(q) + '"></label>' +
       select("group","Generación",[["","Todas las generaciones"],...G.map(z=>[z.id,esc(z.name)+" · "+z.year])],group) +
       '<div id="results">' + results() + '</div>';
@@ -429,7 +435,10 @@ function mount(root) {
       '</div>';
   }
   function checklistFooter() {
-    return '<div class="checklist-footer">'+btn("exportcheck",checklistBusy?"Generando…":"Guardar y compartir PNG","primary",checklistBusy||!checklistItems().length?"disabled":"")+'</div>';
+    const n=checklistItems().length;
+    return '<div class="checklist-footer"><small class="checklist-summary" aria-live="polite">'+
+      (checklistBusy?"Preparando imagen…":n===0?"No hay piezas para exportar":n+" "+(n===1?"pieza":"piezas")+" para exportar")+
+      '</small>'+btn("exportcheck",checklistBusy?"Generando…":"Guardar y compartir PNG","primary",checklistBusy||!n?"disabled":"")+'</div>';
   }
   function checklistBack() {
     page=9;render(true);one("main").scrollTop=checklistY;
@@ -570,7 +579,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.4.0 RC1</p>"
+      "<p>AROMA · v0.4.0 RC2</p>"
     );
   }
   function backup() {
@@ -665,7 +674,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 RC2<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -802,7 +811,7 @@ function mount(root) {
       (welcome || page === 14
         ? ""
         : '<nav aria-label="Secciones">' + navItems(tab) + "</nav>") +
-      '<dialog aria-labelledby="question"></dialog><div role="status" aria-live="polite"></div></div>';
+      '<dialog aria-labelledby="question"></dialog><div class="sr-only" id="acquisition-status" role="status" aria-live="polite"></div><div id="notice" role="status" aria-live="polite"></div></div>';
     one("main").scrollTop = y;
     if (reset) (one("h1") || one("main")).focus({ preventScroll: true });
   }
@@ -818,8 +827,8 @@ function mount(root) {
     if (restore) one("main").scrollTop = homeY;
   }
   function note(t) {
-    let el = one("[role=status]");
-    if (!el) { el = document.createElement("div"); el.setAttribute("role","status"); el.setAttribute("aria-live","polite"); one(".app").appendChild(el); }
+    let el = one("#notice");
+    if (!el) return;
     el.className = "notice";
     el.textContent = t;
     clearTimeout(clock);
@@ -831,9 +840,9 @@ function mount(root) {
     d.innerHTML =
       '<h2 id="question">' +
       t +
-      "</h2><p>" +
+      '</h2><div class="dialog-body">' +
       body +
-      "</p>" +
+      "</div>" +
       btn("cancel", ok ? "Cancelar" : "Cerrar") +
       (ok ? btn("confirm", ok, "primary") : "");
     d.showModal();
@@ -908,12 +917,10 @@ function mount(root) {
       let focused = shadow.activeElement?.dataset.act === a;
       render();
       if (focused)
-        (one('[data-act="' + a + '"]') || one(".tile") || one("h1")).focus({
+        (one('[data-act="' + a + '"]') || one(".tile") || one("h1") || one("main")).focus({
           preventScroll: true,
         });
-      one("[role=status]").style.cssText =
-        "position:absolute;clip-path:inset(100%)";
-      one("[role=status]").textContent =
+      one("#acquisition-status").textContent =
         x.name +
         (on(x) ? " adquirida" : " faltante") +
         " · " +
@@ -1006,6 +1013,7 @@ function mount(root) {
     render();
   };
   root.onkeydown = (e) => {
+    if(e.key==="Enter" && e.target.id==="profile-name" && one("dialog")?.open && !e.isComposing){e.preventDefault();return act("confirm");}
     if (e.key === "Escape" && page === 14) return checklistBack();
     if (e.key === "Escape" && !one("dialog").open && page)
       go(page === 9 || page < 4 ? 0 : 3);
