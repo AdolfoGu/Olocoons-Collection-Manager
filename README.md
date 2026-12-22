@@ -92,7 +92,7 @@ Cada compilación genera también `Olocoons.apk.sha256`. Conserva la firma local
 
 La compilación ejecuta pruebas de medios, regresión JavaScript, pruebas Rust con Cargo.lock, lint Android, comprobación de firma y alineación, ABIs, permisos y hashes de recursos empaquetados. Solo copia una APK nueva si pasan los controles; si falla, una APK anterior podría seguir en la carpeta de salida.
 
-La v0.9.0 RC1 fue validada por el propietario. La v1.0.0 consolida esa base y requiere su comprobación final en el dispositivo.
+La v0.9.0 RC1 y la compilación final v1.0.0 fueron validadas por el propietario. La edición estable se publicó en GitHub Releases con su APK y archivo SHA-256. Esta validación no certifica todos los dispositivos Android ni los derechos de redistribución de recursos de terceros.
 
 - [Checklist de lanzamiento](docs/release-checklist.md)
 - [Gestión de imágenes locales](docs/catalog-media.md)

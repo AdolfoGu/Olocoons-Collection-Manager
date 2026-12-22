@@ -1,4 +1,6 @@
-# Fuentes alternativas de medios
+# Fuentes alternativas de medios — archivo histórico
+
+**Nota de alcance (22 de diciembre de 2026):** se conservan estas referencias de la investigación inicial. Las colecciones 2023 y 2025 están archivadas y no forman parte de Classic Edition v1.0.0. No se planifica incorporarlas. Para el alcance vigente, consultar [auditoría del catálogo](catalog-audit.md).
 
 Índice de páginas candidatas consultadas el 15 de diciembre de 2026. La Wiki se usa para identificación, no como única fuente de medios. No hay descarga, recorte, asignación automática ni permiso de redistribución confirmado. Cada página se cotejará con generación y presentación; las fotografías de lotes no acreditan por sí solas cada pieza. Grupo Arco muestra botargas, no figuras físicas.
 
@@ -14,4 +16,4 @@
 - nito-2025 — [Mercado Libre](https://www.mercadolibre.com.mx/coleccion-olocoons-02--edicion-especial-2025-bimbo-nito-18-p/up/MLMU3391764875): Lote translúcido de 18; verificar fases.
 - bosque-2010 — [Grupo Arco](https://www.grupoarco.com.mx/portfolio-items/olocoons-secretos-del-bosque-2/): Galería de botargas, no de figuras coleccionables.
 
-Priorizar URI Collector para contrastar 2023/2025; solicitar permiso al autor antes de reutilizar sus checklist o imágenes. No modificar conteos históricos hasta verificar las piezas. El APK sigue offline y la fase de importación local sólo empaqueta imágenes expresamente aprobadas.
+En la investigación inicial se propuso URI Collector para contrastar 2023/2025; no es una tarea pendiente de Classic Edition. Solicitar permiso al autor antes de reutilizar sus checklist o imágenes. No modificar conteos históricos hasta verificar las piezas. El APK sigue offline y la fase de importación local sólo empaqueta imágenes expresamente aprobadas.
