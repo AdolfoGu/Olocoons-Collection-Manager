@@ -27,4 +27,4 @@
 - RC de auditoría y compilación final v1.0.0 validadas por el propietario en su dispositivo.
 - Etiqueta Git v1.0.0 y [release estable](https://github.com/AdolfoGu/Olocoons-Collection-Manager/releases/tag/v1.0.0) publicados; APK y archivo SHA-256 disponibles. Repositorio público con rama main.
 - El APK publicado tiene 9,497,482 bytes según los metadatos del release (aprox. 9.5 MB). No se ha verificado independientemente su contenido ni comparado el archivo SHA-256 con los bytes descargados en esta revisión documental.
-- La autorización de redistribución de todas las imágenes e iconos, la licencia del código y los avisos de dependencias requieren revisión separada. No se presume que el APK publicado sea la modalidad normal ni que sus recursos estén autorizados.
+- El código y la documentación originales se publican bajo MIT; ver [LICENSE](../LICENSE) y [NOTICE.md](../NOTICE.md). La autorización de redistribución de todas las imágenes e iconos y los avisos de dependencias requieren revisión separada. No se presume que el APK publicado sea la modalidad normal ni que sus recursos estén autorizados.

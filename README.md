@@ -9,6 +9,7 @@ Administrador de colecciones Olocoons para Android, dedicado a las generaciones 
 ![SQLite](https://img.shields.io/badge/SQLite-Local-003B57?logo=sqlite&logoColor=white)
 ![Version](https://img.shields.io/badge/Versi%C3%B3n-1.0.0-006B57)
 ![Offline](https://img.shields.io/badge/Modo-Offline-006B57)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## Descargar
 
@@ -99,9 +100,11 @@ La v0.9.0 RC1 y la compilación final v1.0.0 fueron validadas por el propietario
 - [Auditoría de catálogo](docs/catalog-audit.md)
 - [Historial de cambios](CHANGELOG.md)
 
-## Créditos y derechos
+## Licencia y créditos
 
-Proyecto independiente de coleccionismo, sin afiliación oficial con Grupo Bimbo, Marinela ni los titulares de Olocoons. Las marcas y personajes pertenecen a sus respectivos titulares. Los recursos visuales privados no forman parte del repositorio; su inclusión en una compilación local no acredita autorización para redistribuirlos. Las dependencias mantienen sus licencias respectivas. No se concede una licencia general sobre este proyecto ni sus recursos por el mero hecho de publicar el código; revisar los derechos y créditos antes de distribuir cualquier APK.
+El código y la documentación originales que el mantenedor tiene derecho a licenciar se publican bajo la [licencia MIT](LICENSE), para que la comunidad pueda utilizarlos, modificarlos y compartirlos conservando los avisos de copyright y licencia. Consulta [NOTICE.md](NOTICE.md) para conocer los límites relativos a recursos de terceros.
+
+Proyecto independiente de coleccionismo, sin afiliación oficial con Grupo Bimbo, Marinela ni los titulares de Olocoons. Las marcas y personajes pertenecen a sus respectivos titulares. Los recursos visuales privados no forman parte del repositorio; su inclusión en una compilación local no acredita autorización para redistribuirlos. Las dependencias mantienen sus licencias respectivas. La licencia MIT no se extiende a marcas, personajes, diseños, fotografías, ilustraciones, datos externos ni demás recursos de terceros. Revisar los derechos y créditos antes de distribuir cualquier APK.
 
 ## Estado del proyecto
 
