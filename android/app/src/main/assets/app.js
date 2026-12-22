@@ -524,13 +524,41 @@ function mount(root) {
       '<div class="brand"><img width="40" height="40" alt="" src="' +
       logo +
       '">Olocoons</div>';
+  function profileName(value=s.profileName) {
+    return typeof value==="string" ? value.trim() : "";
+  }
+  function profileInitials(name) {
+    const words=name.trim().split(/\s+/u).filter(Boolean);
+    return (words.length>1 ? Array.from(words[0])[0]+Array.from(words[words.length-1])[0] : Array.from(words[0]||"MC").slice(0,2).join("")).toLocaleUpperCase("es-MX");
+  }
+  function profileAvatar() {
+    const raw=Olocoons.profilePhoto();
+    const photo=typeof raw==="string" && raw.length>0 && raw.length<=1400000 && /^[A-Za-z0-9+/]+={0,2}$/.test(raw);
+    return {photo,html:'<div class="profile-avatar">'+(photo?'<img alt="Foto de perfil" src="data:image/jpeg;base64,'+raw+'">':'<span aria-hidden="true">'+esc(profileInitials(profileName()))+'</span>')+'</div>'};
+  }
+  function editProfileName() {
+    ask("Editar nombre de usuario",'<label class="profile-input-label" for="profile-name">Nombre de usuario (opcional)</label><input type="text" id="profile-name" class="profile-input" maxlength="60" autocomplete="off" placeholder="Mi colección" value="'+esc(profileName())+'"><small>Se guarda únicamente en este dispositivo.</small>',"Guardar",()=>{
+      const name=profileName(one("#profile-name")?.value);
+      if(name.length>60 || /[\u0000-\u001f\u007f-\u009f]/u.test(name))return note("Nombre no válido.");
+      s.profileName=name;
+      if(!persist())return;
+      render();
+      note("Nombre guardado");
+    });
+    one("#profile-name")?.focus();
+  }
   function profile() {
+    const avatar=profileAvatar(), p=progress(V);
+    const name=profileName()||"Mi colección";
     return (
-      panel(
-        '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>Almacenamiento local · Sin cuenta</small></div></div>' +
-          row(progress(V).owned + " en colección", progress(V).total + " piezas") +
-          bar(progress(V).owned, progress(V).total),
-      ) +
+      '<section class="panel profile-card">'+avatar.html+
+        '<h2>'+esc(name)+'</h2><small>Coleccionista Olocoons</small>'+
+        '<div class="profile-local">Perfil local · Sin cuenta</div>'+
+        '<div class="profile-actions">'+btn("editname","Editar nombre","profile-action")+
+        btn("chooseavatar",avatar.photo?"Cambiar foto":"Agregar foto","profile-action")+
+        (avatar.photo?btn("removeavatar","Eliminar foto","profile-remove"):"")+'</div>'+
+        '<div class="profile-metrics"><div><strong>'+G.length+'</strong><small>Generaciones</small></div><div><strong>'+p.owned+'/'+p.total+'</strong><small>Piezas adquiridas</small></div></div>'+
+        bar(p.owned,p.total)+'</section>'+
       panel(
         menu(4, "Ajustes", 10) +
           menu(5, "Datos y respaldo", 11) +
@@ -542,13 +570,13 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 Stable</p>"
+      "<p>AROMA · v0.4.0 RC1</p>"
     );
   }
   function backup() {
     return (
       panel(
-        "<b>olocoons.sav</b><p>Tu colección se guarda en este dispositivo. Exporta una partida y conserva una copia en otra ubicación antes de desinstalar o cambiar de teléfono.</p><p>Último respaldo · " +
+        "<b>olocoons.sav</b><p>Tu colección se guarda en este dispositivo. Exporta una partida y conserva una copia en otra ubicación antes de desinstalar o cambiar de teléfono. Por ahora la partida SAV no contiene el nombre ni la foto del perfil.</p><p>Último respaldo · " +
           esc(s.backupTime || "Sin respaldo") +
           "</p>" +
           btn("save", "Exportar partida", "primary") +
@@ -574,6 +602,11 @@ function mount(root) {
       checklistBusy=false;
       if(page===14)render();
       note(type==="checklist_saved"?"Guardado en Descargas/Olocoons":value);
+      return;
+    }
+    if (["profile_photo_saved","profile_photo_error","profile_photo_cancelled"].includes(type)) {
+      if(page===3 && !one("dialog")?.open)render();
+      if(type!=="profile_photo_cancelled")note(type==="profile_photo_saved"?"Foto de perfil guardada":value);
       return;
     }
     if (type === "error") return note(value);
@@ -632,7 +665,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 Stable<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 RC1<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -891,6 +924,18 @@ function mount(root) {
     if (/^f\d$/.test(a)) filter = n;
     if (/^t\d$/.test(a)) s.theme = n;
     switch (a) {
+      case "editname":
+        if(page===3)return editProfileName();
+        return;
+      case "chooseavatar":
+        if(page===3)Olocoons.chooseProfilePhoto();
+        return;
+      case "removeavatar":
+        if(page!==3)return;
+        return ask("¿Eliminar foto de perfil?","Volverás a utilizar el avatar con tus iniciales. Tu colección y nombre no cambian.","Eliminar foto",()=>{
+          if(!Olocoons.removeProfilePhoto())return note("No se pudo eliminar la foto. Intenta de nuevo.");
+          render();note("Foto eliminada");
+        });
       case "theme":
         s.theme = dark() ? 1 : 2;
         break;

@@ -220,6 +220,12 @@ fn save_state(db: &mut Connection, raw: &str) -> rusqlite::Result<()> {
     use rusqlite::Error::InvalidQuery;
     if raw.len()>262144 {return Err(InvalidQuery);}
     let value:Value=serde_json::from_str(raw).map_err(|_|InvalidQuery)?;
+    if let Some(name)=value.get("profileName") {
+        let name=name.as_str().ok_or(InvalidQuery)?;
+        if name.encode_utf16().count()>60 || name.chars().any(char::is_control) {
+            return Err(InvalidQuery);
+        }
+    }
     let ids=value["ids"].as_array().ok_or(InvalidQuery)?;
     let tx=db.transaction()?;
     {
@@ -256,4 +262,26 @@ fn collection_persists_and_rejects_bad_ids(){
     assert_eq!(catalog(&mut db).unwrap()["state"],data);
     save_state(&mut db,r#"{"ids":[]}"#).unwrap();
     assert_eq!(catalog(&mut db).unwrap()["state"]["ids"],json!([]));
+}
+
+
+#[test]
+fn local_profile_name_is_optional_and_preserves_collection() {
+    let mut db=Connection::open_in_memory().unwrap();
+    catalog(&mut db).unwrap();
+    let old=json!({"ids":["olorocos-2002/personaje/acibio"],"theme":2});
+    save_state(&mut db,&old.to_string()).unwrap();
+    let mut updated=old.clone();
+    updated["profileName"]=json!("Adolfo 🌿");
+    save_state(&mut db,&updated.to_string()).unwrap();
+    assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+    let mut bad=updated.clone();
+    for name in [json!("a".repeat(61)),json!("bad\nname"),json!(123)] {
+        bad["profileName"]=name;
+        assert!(save_state(&mut db,&bad.to_string()).is_err());
+        assert_eq!(catalog(&mut db).unwrap()["state"],updated);
+    }
+    updated["profileName"]=json!("");
+    save_state(&mut db,&updated.to_string()).unwrap();
+    assert_eq!(catalog(&mut db).unwrap()["state"],updated);
 }

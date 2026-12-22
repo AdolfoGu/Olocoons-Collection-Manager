@@ -12,6 +12,11 @@ import android.media.MediaScannerConnection;
 import android.Manifest;
 import android.annotation.TargetApi;
 import android.graphics.BitmapFactory;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.util.AtomicFile;
 import android.provider.MediaStore;
 import android.util.Base64;
 import java.io.*;
@@ -30,6 +35,100 @@ public final class MainActivity extends Activity {
     private WebView web;
     private static native boolean nativeSave(String path,String json);
     private String pendingSave;
+    private static final int PROFILE_PICKER=61;
+    private static final Object PROFILE_LOCK=new Object();
+    private boolean profilePicking;
+    private boolean profileProcessing;
+    private AtomicFile profileFile(){return new AtomicFile(new File(getFilesDir(),"profile-avatar.jpg"));}
+    private String profilePhoto(){
+        synchronized(PROFILE_LOCK){
+            try{return Base64.encodeToString(read(profileFile().openRead(),1000000),Base64.NO_WRAP);}
+            catch(IOException e){return "";}
+        }
+    }
+    private boolean removeProfilePhoto(){
+        synchronized(PROFILE_LOCK){
+            AtomicFile file=profileFile();
+            file.delete();
+            File base=file.getBaseFile();
+            return !base.exists()&&!new File(base.getPath()+".bak").exists()&&!new File(base.getPath()+".new").exists();
+        }
+    }
+    private void chooseProfilePhoto(){
+        if(isFinishing()||isDestroyed()||profilePicking||profileProcessing)return;
+        Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("image/*");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try{profilePicking=true;startActivityForResult(intent,PROFILE_PICKER);}
+        catch(RuntimeException e){profilePicking=false;respond("profile_photo_error","No hay un selector de imágenes disponible.");}
+    }
+    private static byte[] optimizeProfilePhoto(byte[] bytes) throws IOException{
+        BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;
+        BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
+        if(bounds.outWidth<=0||bounds.outHeight<=0||bounds.outWidth>30000||bounds.outHeight>30000||(long)bounds.outWidth*bounds.outHeight>100000000L)throw new IOException();
+        int orientation=ExifInterface.ORIENTATION_NORMAL;
+        try{orientation=new ExifInterface(new ByteArrayInputStream(bytes)).getAttributeInt(ExifInterface.TAG_ORIENTATION,ExifInterface.ORIENTATION_NORMAL);}
+        catch(IOException|RuntimeException ignored){}
+        BitmapFactory.Options options=new BitmapFactory.Options();
+        options.inPreferredConfig=Bitmap.Config.ARGB_8888;
+        options.inSampleSize=1;
+        while(Math.max(bounds.outWidth,bounds.outHeight)/options.inSampleSize>2048)options.inSampleSize*=2;
+        Bitmap source=null,square=null,oriented=null,scaled=null,opaque=null;
+        try{
+            source=BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);
+            if(source==null)throw new IOException();
+            int side=Math.min(source.getWidth(),source.getHeight());
+            if(side<1)throw new IOException();
+            square=Bitmap.createBitmap(source,(source.getWidth()-side)/2,(source.getHeight()-side)/2,side,side);
+            Matrix matrix=new Matrix();
+            switch(orientation){
+                case ExifInterface.ORIENTATION_FLIP_HORIZONTAL:matrix.setScale(-1,1);break;
+                case ExifInterface.ORIENTATION_ROTATE_180:matrix.setRotate(180);break;
+                case ExifInterface.ORIENTATION_FLIP_VERTICAL:matrix.setScale(1,-1);break;
+                case ExifInterface.ORIENTATION_TRANSPOSE:matrix.setRotate(90);matrix.postScale(-1,1);break;
+                case ExifInterface.ORIENTATION_ROTATE_90:matrix.setRotate(90);break;
+                case ExifInterface.ORIENTATION_TRANSVERSE:matrix.setRotate(-90);matrix.postScale(-1,1);break;
+                case ExifInterface.ORIENTATION_ROTATE_270:matrix.setRotate(-90);break;
+                default:break;
+            }
+            oriented=matrix.isIdentity()?square:Bitmap.createBitmap(square,0,0,side,side,matrix,true);
+            int size=Math.min(512,side);
+            scaled=Bitmap.createScaledBitmap(oriented,size,size,true);
+            opaque=Bitmap.createBitmap(size,size,Bitmap.Config.ARGB_8888);
+            Canvas canvas=new Canvas(opaque);canvas.drawColor(Color.WHITE);canvas.drawBitmap(scaled,0,0,null);
+            ByteArrayOutputStream out=new ByteArrayOutputStream();
+            if(!opaque.compress(Bitmap.CompressFormat.JPEG,88,out)||out.size()==0||out.size()>1000000)throw new IOException();
+            return out.toByteArray();
+        }finally{
+            java.util.Set<Bitmap> images=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Bitmap,Boolean>());
+            for(Bitmap b:new Bitmap[]{source,square,oriented,scaled,opaque})if(b!=null&&images.add(b))b.recycle();
+        }
+    }
+    private void saveProfilePhoto(Uri uri){
+        profileProcessing=true;
+        new Thread(()->{
+            boolean success=false;
+            try{
+                if(uri==null||!"content".equals(uri.getScheme()))throw new IOException();
+                byte[] bytes=read(getContentResolver().openInputStream(uri),20000000);
+                byte[] photo=optimizeProfilePhoto(bytes);
+                synchronized(PROFILE_LOCK){
+                    AtomicFile file=profileFile();
+                    FileOutputStream out=null;
+                    try{out=file.startWrite();out.write(photo);file.finishWrite(out);out=null;}
+                    finally{if(out!=null)file.failWrite(out);}
+                }
+                success=true;
+            }catch(IOException|RuntimeException|OutOfMemoryError ignored){}
+            final boolean saved=success;
+            runOnUiThread(()->{
+                profileProcessing=false;
+                if(isFinishing()||isDestroyed())return;
+                respond(saved?"profile_photo_saved":"profile_photo_error",saved?"":"No se pudo guardar la foto. Elige una imagen compatible de hasta 20 MB.");
+            });
+        }).start();
+    }
     private boolean checklistPreparing;
     private String pendingChecklistData;
     private String pendingChecklistName;
@@ -151,6 +250,12 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==PROFILE_PICKER){
+            profilePicking=false;
+            if(result!=RESULT_OK||data==null){respond("profile_photo_cancelled","");return;}
+            saveProfilePhoto(data.getData());
+            return;
+        }
         if(request!=3&&request!=4)return;
         final String backup=pendingSave;pendingSave=null;
         if(result!=RESULT_OK||data==null)return;
@@ -181,6 +286,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        profilePicking=state!=null&&state.getBoolean("profilePicking",false);
         applyTheme(getPreferences(0).getBoolean("dark",false));
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
@@ -208,6 +314,9 @@ public final class MainActivity extends Activity {
             @JavascriptInterface public void action(int code,String data){
                 if((code==3||code==4)&&data!=null&&data.length()<262144)runOnUiThread(()->open(code,data));
             }
+            @JavascriptInterface public String profilePhoto(){return MainActivity.this.profilePhoto();}
+            @JavascriptInterface public void chooseProfilePhoto(){runOnUiThread(()->MainActivity.this.chooseProfilePhoto());}
+            @JavascriptInterface public boolean removeProfilePhoto(){return MainActivity.this.removeProfilePhoto();}
             @JavascriptInterface public void exportChecklist(String encoded,String name){
                 if(encoded==null||encoded.length()>24000000||name==null||name.length()>100||!name.matches("checklist-[a-z0-9-]+[.]png")){
                     runOnUiThread(()->respond("checklist_error","Checklist inválido o demasiado grande."));return;
@@ -238,6 +347,10 @@ public final class MainActivity extends Activity {
         if (parent != null) parent.mkdirs();
         setContentView(web);
         web.loadUrl(HOME);
+    }
+    @Override protected void onSaveInstanceState(Bundle state){
+        state.putBoolean("profilePicking",profilePicking);
+        super.onSaveInstanceState(state);
     }
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.backToGenerations ? window.backToGenerations() : false", result -> {

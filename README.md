@@ -19,7 +19,7 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Persistir ambos datos al cerrar y reiniciar la aplicación y al actualizar el APK. Sin permiso INTERNET ni acceso general a la galería, cuentas o nube.
 - En v0.5.0 evaluar un respaldo local compatible que incluya opcionalmente el perfil, conservando la importación de las partidas SAV existentes. No cambiar el formato actual hasta diseñar y probar la migración.
 - Validar edición, cancelación, reemplazo, eliminación de foto, persistencia, funcionamiento offline y conservación de adquisiciones en ambos temas.
-- Estado: planificada, no implementada en v0.3.0 Stable.
+- Estado: implementada en v0.4.0 RC1, pendiente de validación física.
 
 ## v0.3.0 Stable — Classic Local Edition
 
@@ -133,3 +133,8 @@ Siete generaciones activas; 146 registros históricos del alcance y 143 tarjetas
 ### v0.3.0 RC12 — experiencia exclusivamente local
 
 Retira el apartado de sincronización, su ruta y estados de cuenta no utilizados; actualiza Perfil, Ayuda y documentación de respaldos. No modifica SQLite, IDs, catálogo, imágenes, formato SAV, exportación PNG ni permisos. Incluye RC9–RC11. Pruebas físicas pendientes.
+
+
+### v0.4.0 RC1 — AROMA My Profile
+
+Perfil local con nombre opcional (hasta 60 unidades UTF-16), iniciales y fotografía seleccionada mediante ACTION_OPEN_DOCUMENT. La foto se copia y recorta al centro, se corrige la orientación EXIF cuando es compatible y se guarda como JPEG de hasta 512 px mediante AtomicFile en almacenamiento privado; se eliminan los metadatos originales. Reemplazo y eliminación independientes del nombre. Cancelar el selector no cambia la foto. El nombre se valida y persiste en SQLite. El SAV v1 conserva su formato y no incluye aún el perfil. No hay reconocimiento, captura de cámara, permisos nuevos, cuentas ni nube. Actualización in situ con la firma habitual. Pruebas Rust y Android pendientes.
