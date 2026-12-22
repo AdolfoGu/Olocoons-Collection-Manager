@@ -88,3 +88,8 @@ Catálogo sin buscador interno, filtros Todas/Adquiridas/Faltantes y avance glob
 ### v0.3.0 RC8 — guardar y compartir checklist
 
 El PNG se guarda automáticamente en Descargas/Olocoons con fecha y sufijo único, después se abre el selector nativo ACTION_SEND de Android con URI de contenido y permiso temporal de lectura. Cancelar compartir no elimina el PNG. Android 10+ usa MediaStore.Downloads e IS_PENDING, sin permisos de almacenamiento; Android 8/9 solicita únicamente WRITE_EXTERNAL_STORAGE con maxSdkVersion 28 y usa MediaScannerConnection. Si no se puede compartir, se conserva el archivo guardado. Sin servicios externos ni cambios en SQLite, SAV, catálogo o imágenes. Los avisos de revisión privada permanecen. Compilación y validación física pendientes.
+
+
+### v0.3.0 RC9 — Trilogía 2008 / Megacocos
+
+21 Megacocos en el catálogo de trabajo: 19 nuevos IDs de referencia y dos existentes conservados. 177 registros históricos, 174 tarjetas visibles; Giracoons y DVD quedan pendientes de inventario. Se preservan las marcas, el guardado SAV y la generación de checklist PNG. Importar el paquete privado `trilogia-2008` y compilar con `-VistaPreviaImagenes`. La navegación por presentaciones se habilitará al incorporar otro tipo de pieza. Validación física pendiente.

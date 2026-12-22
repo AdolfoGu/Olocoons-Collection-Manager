@@ -103,7 +103,7 @@ mod tests {
         assert_eq!(ids.len(), 9);
         assert!(rows.iter().all(|r| r["catalog_status"] == "partial"));
         assert_eq!(rows.iter().map(|r|r["piece_count"].as_u64().unwrap()).sum::<u64>(),25);
-        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),133);
+        assert_eq!(rows.iter().map(|r|r["reference_count"].as_u64().unwrap()).sum::<u64>(),152);
         let ids: Vec<_> = rows.iter().flat_map(|r|r["entries"].as_array().unwrap())
             .map(|r|r["id"].as_str().unwrap()).collect();
         assert_eq!(ids.len(), ids.iter().collect::<std::collections::HashSet<_>>().len());
@@ -156,6 +156,22 @@ mod tests {
         let selected = json!({"ids":["tierra-2007/personaje/electron","o3-2006/personaje/rabak","tierra-2007/personaje/rabak","tierra-2007/personaje/sipi","tierra-2007/personaje/nopo"]});
         save_state(&mut db,&selected.to_string()).unwrap();
         assert_eq!(catalog(&mut db).unwrap()["state"],selected);
+    }
+    #[test]
+    fn trilogia_megacocos_preserve_old_ids_and_marks() {
+        let mut db = Connection::open_in_memory().unwrap();
+        catalog(&mut db).unwrap();
+        let prior = json!({"ids":["trilogia-2008/megacoco/gruba","o2-2004/personaje/gruba"],"theme":2});
+        save_state(&mut db,&prior.to_string()).unwrap();
+        let data = catalog(&mut db).unwrap();
+        let g = data["generations"].as_array().unwrap().iter().find(|r|r["id"]=="trilogia-2008").unwrap();
+        let entries = g["entries"].as_array().unwrap();
+        assert_eq!(entries.len(),21);
+        assert!(entries.iter().all(|r|r["kind"]=="megacoco"));
+        assert_eq!(data["state"],prior);
+        let updated = json!({"ids":["trilogia-2008/megacoco/gruba","trilogia-2008/megacoco/begonia","o2-2004/personaje/gruba"]});
+        save_state(&mut db,&updated.to_string()).unwrap();
+        assert_eq!(catalog(&mut db).unwrap()["state"],updated);
     }
     #[test]
     fn upgrades_existing_generation_database() {
