@@ -11,7 +11,7 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - El APK no solicita permiso INTERNET. Los enlaces externos de ayuda y las apps externas pueden requerir conexión.
 - Roadmap: 0.3.0 estable consolidada a partir de RC12 validada; 0.4.0 auditoría UX/UI y personalización local del perfil; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
 
-### v0.4.0 — Personalización del perfil (planificada)
+### v0.4.0 — Personalización del perfil (validada)
 
 - Nombre de usuario editable y opcional, sin registro ni autenticación.
 - Foto de perfil opcional, seleccionada mediante el selector de imágenes de Android, con posibilidad de cambiarla o eliminarla. No reintroducir la cámara ni el reconocimiento fotográfico.
@@ -19,7 +19,7 @@ APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 200
 - Persistir ambos datos al cerrar y reiniciar la aplicación y al actualizar el APK. Sin permiso INTERNET ni acceso general a la galería, cuentas o nube.
 - En v0.5.0 evaluar un respaldo local compatible que incluya opcionalmente el perfil, conservando la importación de las partidas SAV existentes. No cambiar el formato actual hasta diseñar y probar la migración.
 - Validar edición, cancelación, reemplazo, eliminación de foto, persistencia, funcionamiento offline y conservación de adquisiciones en ambos temas.
-- Estado: implementada en v0.4.0 RC1, pendiente de validación física.
+- Estado: validada por el propietario y consolidada en v0.4.0 Stable.
 
 ## v0.3.0 Stable — Classic Local Edition
 
@@ -71,7 +71,7 @@ Esta base todavía requiere compilación y prueba física. No es una publicació
 
 ## Siguiente etapa
 
-Desarrollar la personalización del perfil local y auditar la interfaz AROMA en v0.4.0. La cámara y la nube quedan fuera del alcance. Verificar derechos de las ilustraciones antes de cualquier distribución pública.
+Mejorar la integridad y los respaldos locales en v0.5.0, con recuperación opcional del perfil. La cámara y la nube quedan fuera del alcance. Verificar derechos de las ilustraciones antes de cualquier distribución pública.
 
 
 ### v0.3.0 RC2 — catálogo simplificado
@@ -153,3 +153,8 @@ RC2 validada por el propietario salvo la preferencia visual del indicador centra
 ### v0.4.0 RC4 — cápsulas flotantes de presentación
 
 Se corrige la interpretación de RC3: el marco a retirar es la franja exterior de ancho completo, no la cápsula central. Se restauran el fondo y borde de la cápsula central y se conservan las flechas circulares. La navegación se superpone sobre el contenido, anclada encima de la barra principal, con fondo transparente y sin separador exterior; las cápsulas mantienen su área táctil. Se añade espacio de desplazamiento para acceder a la última fila. Sin cambios de datos, catálogo, perfil o respaldos. Validación visual en Android pendiente.
+
+
+### v0.4.0 Stable — AROMA My Profile
+
+RC4 validada por el propietario. Se consolida el perfil local, el pulido de AROMA y las cápsulas flotantes. Solo cambia la versión (versionCode 40005) y la documentación. Recompilación estable pendiente.
