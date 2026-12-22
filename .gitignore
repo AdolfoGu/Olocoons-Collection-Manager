@@ -8,3 +8,7 @@
 local.properties
 
 /media-local/
+
+# Partidas personales y copias de seguridad
+*.sav
+*.sav.bak

@@ -22,3 +22,7 @@
 - La publicación de código y la distribución de APK con imágenes son decisiones distintas.
 - No incluir media-local, firmas privadas, perfiles ni partidas en GitHub.
 - La compilación normal puede no incluir todas las imágenes hasta resolver permisos de uso.
+
+## Estado de v1.0.0
+- RC de auditoría validada por el propietario. La etiqueta de versión 1.0.0 y la compilación final requieren comprobación local.
+- No se han resuelto automáticamente los derechos de imágenes ni publicado un APK de revisión.
