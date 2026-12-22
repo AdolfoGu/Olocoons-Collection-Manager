@@ -579,7 +579,7 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.4.0 RC3</p>"
+      "<p>AROMA · v0.4.0 RC4</p>"
     );
   }
   function backup() {
@@ -674,7 +674,7 @@ function mount(root) {
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 RC3<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.4.0 RC4<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -778,12 +778,13 @@ function mount(root) {
   function render(reset = false) {
     let y = reset ? 0 : one("main")?.scrollTop || 0,
       tab = page === 9 ? 0 : page > 3 ? 3 : page,
-      welcome = [10, 11].includes(page);
+      welcome = [10, 11].includes(page),
+      presentationNav = page === 9 ? sectionNav() : "";
     root.innerHTML =
       '<div lang="es" class="app ' +
       (dark() ? "dark " : "") +
       (s.reduce ? "reduce" : "") +
-      '"><main tabindex="-1">' +
+      '"><main tabindex="-1"' + (presentationNav ? ' class="has-presentations"' : '') + '>' +
       (page === 11
         ? ""
         : '<div class="top">' +
@@ -807,10 +808,10 @@ function mount(root) {
         : "") +
       content() +
       "</main>" +
-      (page === 9 ? sectionNav() : page === 14 ? checklistFooter() : "") +
+      (page === 14 ? checklistFooter() : "") +
       (welcome || page === 14
         ? ""
-        : '<nav aria-label="Secciones">' + navItems(tab) + "</nav>") +
+        : '<div class="bottom-navigation">' + presentationNav + '<nav aria-label="Secciones">' + navItems(tab) + "</nav></div>") +
       '<dialog aria-labelledby="question"></dialog><div class="sr-only" id="acquisition-status" role="status" aria-live="polite"></div><div id="notice" role="status" aria-live="polite"></div></div>';
     one("main").scrollTop = y;
     if (reset) (one("h1") || one("main")).focus({ preventScroll: true });

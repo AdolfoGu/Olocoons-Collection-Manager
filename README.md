@@ -148,3 +148,8 @@ RC1 validada por el propietario. Revisión estática de interfaz: estados vacío
 ### v0.4.0 RC3 — navegación de presentaciones sin marco
 
 RC2 validada por el propietario salvo la preferencia visual del indicador central. Se retira el fondo y el borde visible de la cápsula central de navegación entre figuras pequeñas y grandes. Se conserva el espacio, las flechas, el texto, el progreso y los estados de navegación en ambos temas. Sin cambios funcionales, de datos, imágenes ni respaldos. Validación visual en Android pendiente.
+
+
+### v0.4.0 RC4 — cápsulas flotantes de presentación
+
+Se corrige la interpretación de RC3: el marco a retirar es la franja exterior de ancho completo, no la cápsula central. Se restauran el fondo y borde de la cápsula central y se conservan las flechas circulares. La navegación se superpone sobre el contenido, anclada encima de la barra principal, con fondo transparente y sin separador exterior; las cápsulas mantienen su área táctil. Se añade espacio de desplazamiento para acceder a la última fila. Sin cambios de datos, catálogo, perfil o respaldos. Validación visual en Android pendiente.
