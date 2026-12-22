@@ -2,7 +2,16 @@
 
 APK autónomo para Android. Alcance vigente: siete generaciones clásicas de 2002 a 2010, sin reconocimiento fotográfico. Núcleo Rust y SQLite, integración JNI/WebView, interfaz AROMA. Sin servidor web, permisos de internet ni GitHub Actions.
 
-## v0.3.0 RC1 — AROMA
+## Alcance vigente — Classic Edition, 100% local
+
+- Siete generaciones de 2002 a 2010; 149 piezas visibles y 156 recursos visuales previstos (incluye siete portadas). Giracoons y DVD de 2008 no integrados.
+- Cuatro apartados: Generaciones, Colección, Estadísticas y Perfil. Sin reconocimiento fotográfico, registro de usuarios, autenticación, Google Drive, sincronización remota ni backend.
+- Adquisiciones y preferencias en SQLite; exportación/importación manual de partidas SAV, con confirmación de reemplazo y copia anterior. Conservar una copia fuera del teléfono antes de desinstalar.
+- Checklist PNG generado localmente, guardado automático y compartir mediante el selector de Android. Las aplicaciones externas se eligen voluntariamente.
+- El APK no solicita permiso INTERNET. Los enlaces externos de ayuda y las apps externas pueden requerir conexión.
+- Roadmap: consolidación 0.3.0 estable; 0.4.0 auditoría UX/UI; 0.5.0 integridad y copias locales; 0.9.0 pruebas integrales, rendimiento y licencias; 1.0.0 Classic Edition. No se contempla nube ni cuentas.
+
+## Historial: v0.3.0 RC1 — AROMA
 
 - Cinco accesos alineados. Generaciones, Colección, Cámara, Estadísticas y Mi perfil.
 - Cada tarjeta alterna una adquisición. Rust valida los IDs y guarda la colección y las preferencias en SQLite. Las referencias históricas tienen un conteo separado.
@@ -103,3 +112,8 @@ Siete generaciones activas; 146 registros históricos del alcance y 143 tarjetas
 ### v0.3.0 RC11 — Secretos del Bosque
 
 21 piezas según guía comunitaria: 12 pequeñas y 9 grandes, nave de Dodi incluida. Cuatro IDs de personajes exclusivos pequeños conservados, 17 nuevos y 11 IDs ambiguos/no confirmados archivados sin asignar sus marcas a tamaños. 152 registros activos (149 tarjetas visibles), 42 archivados. Checklist completo y faltantes agrupados por presentación, o selección explícita de cada tamaño. PNG guardado/compartido como antes. Ciado grande y pequeño comparten ilustración aportada, no identidad ni marca. 156 recursos visuales previstos para siete generaciones, excluidos Giracoons/DVD. Validación física pendiente.
+
+
+### v0.3.0 RC12 — experiencia exclusivamente local
+
+Retira el apartado de sincronización, su ruta y estados de cuenta no utilizados; actualiza Perfil, Ayuda y documentación de respaldos. No modifica SQLite, IDs, catálogo, imágenes, formato SAV, exportación PNG ni permisos. Incluye RC9–RC11. Pruebas físicas pendientes.

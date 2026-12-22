@@ -135,7 +135,7 @@ function mount(root) {
       "Mi perfil",
       "Ajustes",
       "Datos y respaldo",
-      "Sincronización",
+      "", // retired page 6; preserve route numbering
       "Información",
       "Ayuda",
       "Catálogo",
@@ -156,15 +156,6 @@ function mount(root) {
       candidato: "Candidatos",
     },
     themes = ["Sistema", "Claro", "Oscuro"],
-    states = [
-      "Modo local",
-      "Vinculada",
-      "Sesión caducada",
-      "Cuenta desconectada",
-      "Sin conexión",
-      "Error de sincronización",
-      "Conflicto de versiones",
-    ],
     repo = "https://github.com/AdolfoGu/Olocoons-Collection-Manager";
   let s = Object.assign(
       { ids: [], theme: Olocoons.dark() ? 2 : 0 },
@@ -536,14 +527,13 @@ function mount(root) {
   function profile() {
     return (
       panel(
-        '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>En este dispositivo</small></div></div>' +
+        '<div class="line"><span class="avatar">MC</span><div><b>Mi colección local</b><small>Almacenamiento local · Sin cuenta</small></div></div>' +
           row(progress(V).owned + " en colección", progress(V).total + " piezas") +
           bar(progress(V).owned, progress(V).total),
       ) +
       panel(
         menu(4, "Ajustes", 10) +
           menu(5, "Datos y respaldo", 11) +
-          menu(6, "Sincronización", 12) +
           menu(12, "Catálogo local", 0) +
           menu(7, "Información", 13) +
           menu(8, "Ayuda y soporte", 14),
@@ -552,20 +542,13 @@ function mount(root) {
       (s.ids.includes("o3-2006/personaje/sipi-y-nopo")
         ? panel("<small>La marca anterior de Sipi y Nopo se conserva en tu partida. En O3, marca por separado las figuras que realmente tienes.</small>")
         : "") +
-      "<p>AROMA · v0.3.0 RC11</p>"
+      "<p>AROMA · v0.3.0 RC12</p>"
     );
   }
-  function sync() {
-    return panel(
-      "<b>Modo local</b><p>Google Drive aún no está disponible. Puedes guardar una partida en tu dispositivo.</p>" +
-        btn("p5", "Datos y respaldo"),
-    );
-  }
-
   function backup() {
     return (
       panel(
-        "<b>olocoons.sav</b><p>Último respaldo · " +
+        "<b>olocoons.sav</b><p>Tu colección se guarda en este dispositivo. Exporta una partida y conserva una copia en otra ubicación antes de desinstalar o cambiar de teléfono.</p><p>Último respaldo · " +
           esc(s.backupTime || "Sin respaldo") +
           "</p>" +
           btn("save", "Exportar partida", "primary") +
@@ -645,13 +628,11 @@ function mount(root) {
         );
       case 5:
         return backup();
-      case 6:
-        return sync();
       case 7:
         return (
           panel(
             brand +
-              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC11<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
+              "<h2>Olocoons Collection Manager</h2><p>v0.3.0 RC12<br>Catálogo · esquema 1, sin versión independiente<br>Desarrollo · AdolfoGu</p>" +
               link(repo, "Repositorio") +
               "<p>Proyecto independiente de coleccionismo. Sin afiliación oficial con Grupo Bimbo. Las marcas pertenecen a sus titulares.</p>",
           ) +
@@ -674,7 +655,7 @@ function mount(root) {
               ) +
               faq(
                 "Historial",
-                "RC1 · auditoría del catálogo. RC2 · medios locales. RC3 · vista previa privada. RC1 de 0.3 · selección, cámara y respaldo local. RC2 de 0.3 · catálogo simplificado de 2002 y 2004.",
+                "AROMA · selección y respaldo local. RC10 · catálogo clásico sin reconocimiento fotográfico. RC11 · Secretos del Bosque por tamaño. RC12 · experiencia exclusivamente local.",
               ),
           )
         );
@@ -695,7 +676,7 @@ function mount(root) {
               ) +
               faq(
                 "¿Necesito internet?",
-                "Puedes consultar y marcar sin cuenta. Drive aún no está disponible.",
+                "No. El catálogo, las adquisiciones, los respaldos y los checklists funcionan localmente, sin cuenta ni conexión. Solo los enlaces externos y las aplicaciones elegidas al compartir pueden requerir internet.",
               ) +
               faq(
                 "¿Qué significa referencia?",
@@ -793,7 +774,7 @@ function mount(root) {
     if (reset) (one("h1") || one("main")).focus({ preventScroll: true });
   }
   function go(n) {
-    if (n === 13) return;
+    if (n === 6 || n === 13) return;
     if (page === 0) homeY = one("main").scrollTop;
     let restore = page === 9 && n === 0;
     page = n;
